@@ -1,0 +1,24 @@
+# Leak checks (a) to (c) of docs/04 1.9 item 7 on the K = 5 pilot with ego streams and N5
+# (experiments/E3_openloop/pilot_k5_ego.yaml: the identity plus seeds 0 to 4 of N5, N1 and N3c, ties_fixed,
+# nominal, T4.1, ego/nominal and ego/T4.1): a smoke of the D2 shape on simulated replay, not a result;
+# every value is a stand-in for an open PI decision, nothing is a gate decision. (c) is formed: I - I_ego is
+# the H1 statistic. T4.4 grey states on the CPU (the GPU's one run of the sprint is the pilot). The script
+# reuses a grey file only at states_grey/<role>/<block>.npz inside its own output directory; the existing
+# grey states of 13 instances (the 11 of leak_checks/5a05f071061b7035 and N5-a9f549, N5-695045 of
+# leak_checks/d6c34e5e924d6a4e, same instance, seeds, g_fe and engine inputs) are hard-linked into the
+# output directory before the run (no copy, nothing overwritten); N5 seeds 2 to 4 are computed here. Run with
+#   scripts/polite_run.sh -c 6 -m 32G -g none -t grey-k5-ego -- uv run --frozen --extra frontend python -I \
+#       scripts/run_leak_checks.py --config experiments/E3_openloop/leak_checks_k5_ego.yaml
+# Record: docs/decisions/wp3-d2-stats-k5-ego.md.
+run_id: d2-leak-checks-k5-ego
+paper: A
+experiment: E3
+seed: 0                       # unused: the pilot's seeds (seed + block index) are reused
+engine: torch_csr
+dt: 1.0
+
+pilot: data/derived/openloop_pilot/96de8aa9cbfbd787
+grey_condition: T4.4          # all cameras grey (sprint 9 cache); RE0 is the pilot's only range input
+delta: 0.01                   # stand-in, as in sprints 11 and 16 (the SESOI output is not fed back)
+device: cpu                   # grey states not already in the output directory
+figures: E3_d2_stats

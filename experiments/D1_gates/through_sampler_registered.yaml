@@ -1,0 +1,30 @@
+# D1 gate (a) through the eye sampler for the gate set (a) to (d) at the operating point of PI decision 1 of
+# 2026-10-12 (docs/decisions/pi-decisions-2026-10-12.md; sweep record docs/decisions/
+# wp1-operating-point-sweep.md: g_fe 0.0125, Poisson gain 0.06875 mV, rate 1 Hz, deterministic GPU step).
+# A decision, not yet the OSF registration: every number this run gives is a smoke until the registration
+# note is filed; not a gate decision. Two caveats the PI has not answered: (1) the visual drive is weak (VPNs
+# about 5 Hz against the old 30 Hz target); (2) the point is a drive-alone pass. Neither enters gate (a):
+# it reads T4/T5 direction selectivity of the front end alone (flyvis, CPU), with no core, g_fe or drive, so
+# this config is through_sampler.yaml unchanged but for run_id; its run sits beside
+# gates_abcd_30_registered.yaml (gates (b) to (d)). Listed in docs/decisions/wp1-registered-point-configs.md.
+# Validated by ThroughSamplerConfig (flybrain/frontend/stimuli.py); run (sprint 26; about 3.5 min CPU) with
+#   scripts/polite_run.sh -c 6 -m 32G -g none -- uv run --frozen --extra frontend python -I \
+#       scripts/run_d1_stimuli.py --through-sampler \
+#       --sampler-config experiments/D1_gates/through_sampler_registered.yaml
+run_id: d1-sampler-registered-smoke
+stimuli_config: experiments/D1_gates/stimuli.yaml
+directions: [eyemap, analytic]  # first = the gate reading (eye map, run time only, GPL); analytic = control
+eyes: [R, L]                    # first = the gate reading; L is R mirrored (docs/05 1.1)
+direct: [eyemap]                # also run these directions without the sampler (no render, no W)
+supersample: 3                  # rays per pixel side in the fisheye render
+fwhm_deg: 5.0                   # sampler kernel (docs/05 2.3)
+centre_region_hex_radius: 2     # secondary readout: median DSI over the 19 central columns (covered only)
+check_frames: [0, 7, 33]        # frames after onset re-rendered one at a time against the quadrature frames
+figure_frame: 10                # frame after onset shown in a_sampler_stimulus_*
+
+movies:
+  directions: eyemap
+  eye: R
+  fps: 25                       # every 20 ms frame shown, so 0.5x real time
+  size: [1280, 720]
+  stimuli: [a_grating_d0_v30, a_grating_d180_v30, a_grating_d90_v30, a_static_o0, a_counterphase_o0_v30]

@@ -1,0 +1,13 @@
+# E3 batched closed loop (docs/06 section 3.1 mode 2): N rooms of the twin batch in lockstep through one
+# controller. A smoke, not a result; every value is a stand-in for an open PI decision. Read by
+# sim/tasks/closed_loop_batch.py (runs in the Isaac venv with the overlay; see its docstring).
+# Record: docs/decisions/wp3-closed-loop-batched.md.
+closed_loop: experiments/E3_closedloop/closed_loop.yaml   # arms, operating point, law, delay (the bundle's config)
+bundle: data/derived/closed_loop_bundle/12939da8702f1ac1
+twin_batch: data/derived/twin_batches/20261009T083448Z    # the 16 rooms (nominal, seed 100)
+arm: connectome               # the connectome core with the bundle's RO-lin readout
+condition: nominal
+seconds: 30.0
+flyvis_device: cuda:0
+seen: []                      # the seen conditions by name (PI decision 45; the T4.S family, docs/04 1.7): DAgger
+                              # data take nominal and these only (sim/tasks/dagger.seen); none declared yet

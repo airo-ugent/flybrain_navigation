@@ -1,0 +1,114 @@
+# D2 sensitivity run (docs/06 principle 6 and section 6; docs/04 E3 pilot): a random pilot instance plays
+# the connectome through the unchanged open-loop pipeline, the identity joins that instance's rung as a
+# null. Everything else is blocks.yaml (the sprint 8 GPU pilot, run 5a875502d72c72ad). A smoke of the D2
+# shape on simulated replay (twin batch 20261009T083448Z), not a result; the real pilot session does not
+# exist. Stand-ins for the PI's open decisions as in blocks.yaml. Validated by PilotConfig in
+# scripts/run_openloop_pilot.py; run with
+#   scripts/polite_run.sh -c 4 -m 16G -g 0 -t sensitivity -- uv run --frozen --extra frontend python -I \
+#       scripts/run_openloop_pilot.py --config experiments/E3_openloop/sensitivity.yaml
+# Record: docs/decisions/wp3-sensitivity-run.md.
+run_id: d2-sensitivity
+paper: A
+experiment: D2               # MLflow "D2-pilot", figures data/figures/D2_pilot/
+seed: 0                       # core seed of scene block i is seed + i, shared by every instance and stream
+engine: torch_csr
+dt: 1.0                       # ms (docs/05 1.2)
+device: cuda                  # the compiled, graph-captured sync-free step, one chunk per 20 ms frame
+
+# Scene blocks: one nominal episode each (16 rooms x 30 s, twin batch 20261009T083448Z).
+episodes:
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e00
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e01
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e02
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e03
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e04
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e05
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e06
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e07
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e08
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e09
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e10
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e11
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e12
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e13
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e14
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e15
+# Other renders of these episodes, paired by room and people seeds (same trajectory, same labels), all in the
+# nominal batch's environment slots (texture-matched, docs/decisions/wp2-render-parity.md): the shifted
+# lighting condition (one per run) and the ego-motion-only re-render (clutter and people hidden).
+shifted:
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e00
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e01
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e02
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e03
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e04
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e05
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e06
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e07
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e08
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e09
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e10
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e11
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e12
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e13
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e14
+  - data/derived/twin_batches/20261009T125456Z/20261009T125456Z-e15
+ego:
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e00-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e01-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e02-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e03-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e04-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e05-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e06-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e07-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e08-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e09-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e10-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e11-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e12-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e13-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e14-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e15-ego
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:                   # condition -> lost camera (docs/04 1.7; docs/05 2.8), on nominal and ego renders
+  nominal: null
+  T4.1: C01
+
+# Instances: ladder/0.3, ties_fixed (the open tie rule's stand-in); the identity instance is the connectome.
+# Two pilot instances each of N5, N1 and N3c (the type-level rung stand-in, change share 0.82).
+weights_variant: all          # no synapse threshold (open)
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N5/a9f549648f7e40d5
+  - data/derived/ladder/N5/695045d3bf22fafb
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N1/af82dc0027836858
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+  - data/derived/ladder/N3c/6b2b2ce3aa42bd2b
+# The subject (ranked as "connectome"): drawn among the six pilot instances above in list order by
+# numpy.random.default_rng(20261010).integers(6) -> 1. The identity becomes "N5-abdbef", a null of N5.
+subject: data/derived/ladder/N5/695045d3bf22fafb
+
+# Operating point: the Poisson background stand-in at the regime grid's best point (gain 0.06875 mV,
+# 2 Hz into every core neuron; docs/decisions/wp1-regime-fallback.md), not registered.
+gain_mv: 0.06875
+drive_hz: 2.0
+warmup_ms: 300.0              # under the grey steady-state currents
+s: 1.0                        # time scaling not applied (s open)
+
+# g_fe (docs/05 2.5) with central-to-VPN edges cut, on the first block's nominal currents; 30 Hz is the
+# unregistered stand-in target.
+g_fe_target_hz: 30.0
+g_fe_grid: [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05,
+            0.1, 0.2, 0.5, 1.0]
+
+teacher_seeds: [0, 1]         # labels from seed 0; seed 1 for the noise ceiling
+label_lag_steps: 0            # stand-in until E1 measures the lag (docs/04 1.13)
+# Baselines on the same cache; N6 always. ESN left out: its inputs (nominal and T4.1 currents, labels) are
+# those of run 361533f973205254 (ESN I 0.110 and 0.130 there), and it does not fit in 16 GB beside the
+# states; NG-RC left out for wall time (36 of 59 min at 3,000 samples).
+baselines: []

@@ -1,0 +1,77 @@
+# E3 open-loop pilot states for the K = 5 closed-loop smoke (experiments/E3_closedloop/directional_k5.yaml):
+# blocks.yaml (the sprint 8 GPU pilot, data/derived/openloop_pilot/5a875502d72c72ad) with 5 instances each of
+# N1 and N3c and the nominal and T4.1 streams only. Its stored nominal DN states feed the RO-lin refits of the
+# bundle (closed_loop_k5.yaml). A smoke, not a result; every value is a stand-in for an open PI decision.
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -- uv run --frozen --extra frontend python -I \
+#       scripts/run_openloop_pilot.py --config experiments/E3_closedloop/pilot_k5.yaml
+# Record: docs/decisions/wp3-closed-loop-k5.md.
+run_id: e3-openloop-k5
+paper: A
+experiment: E3
+seed: 0                       # core seed of scene block i is seed + i, shared by every instance and stream
+engine: torch_csr
+dt: 1.0                       # ms (docs/05 1.2)
+device: cuda                  # the compiled, graph-captured sync-free step, one chunk per 20 ms frame
+
+# Scene blocks: one nominal episode each (16 rooms x 30 s, twin batch 20261009T083448Z).
+episodes:
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e00
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e01
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e02
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e03
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e04
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e05
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e06
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e07
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e08
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e09
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e10
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e11
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e12
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e13
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e14
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e15
+shifted: []                   # nominal and T4.1 only: the bundle reads the nominal stream
+ego: []
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:                   # condition -> lost camera (docs/04 1.7; docs/05 2.8)
+  nominal: null
+  T4.1: C01
+
+# Instances: ladder/0.3, ties_fixed (stand-in tie rule): the identity (the connectome, listed first; g_fe is
+# set on the VPN-to-VPN interface block, identical in every instance, read from the first listed instance)
+# and seeds 0 to 4 of N1 and of N3c (the type-level rung stand-in). Seeds 0 and 1 are the sprint 8
+# pilot's instances; seeds 2 to 4 have no stored pilot states before this run.
+weights_variant: all          # no synapse threshold (open)
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N1/af82dc0027836858
+  - data/derived/ladder/N1/c11471884d0c87ec
+  - data/derived/ladder/N1/e9af504248e4542d
+  - data/derived/ladder/N1/95ca00ab4a416b1c
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+  - data/derived/ladder/N3c/6b2b2ce3aa42bd2b
+  - data/derived/ladder/N3c/f8fe9ca7a9475f22
+  - data/derived/ladder/N3c/02df611aed5c0077
+  - data/derived/ladder/N3c/3dc1cbc06e4b8c30
+
+# Operating point: the Poisson background stand-in at the regime grid's best point (gain 0.06875 mV,
+# 2 Hz into every core neuron; docs/decisions/wp1-regime-fallback.md), not registered.
+gain_mv: 0.06875
+drive_hz: 2.0
+warmup_ms: 300.0              # under the grey steady-state currents
+s: 1.0                        # time scaling not applied (s open)
+
+# g_fe (docs/05 2.5) with central-to-VPN edges cut, on the first block's nominal currents; 30 Hz is the
+# unregistered stand-in target.
+g_fe_target_hz: 30.0
+g_fe_grid: [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05,
+            0.1, 0.2, 0.5, 1.0]
+
+teacher_seeds: [0, 1]         # labels from seed 0; seed 1 for the noise ceiling
+label_lag_steps: 0            # stand-in until E1 measures the lag (docs/04 1.13)
+baselines: []                 # N6 always; no other baseline (only the states are needed here)

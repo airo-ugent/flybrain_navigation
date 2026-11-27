@@ -1,0 +1,48 @@
+# D1 gates (b) to (d) through the whole chain on CPU: a smoke, not a gate decision (docs/04 E1 gate rows
+# (b) to (d); stimulus hygiene, docs/04 section 1.9 item 5). Validated by GatesConfig in
+# scripts/run_d1_gates.py; run detached with
+#   scripts/polite_run.sh -c 16 -m 64G -t d1-chain -- uv run --frozen --extra frontend python -I \
+#       scripts/run_d1_gates.py --config experiments/D1_gates/gates_bcd.yaml
+# The chain is described in the script's docstring and docs/decisions/wp1-d1-chain-smoke.md.
+# Model time throughout: the time-scaling factor s is not applied (s = 1; s is not fixed yet).
+run_id: d1-gates-bcd
+paper: A
+experiment: E1
+seed: 0                       # core initial states; trial i starts from the same state for every stimulus
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+trials: 3                     # smoke; the gate run is trials: 30 (docs/04 E1: thirty 1 s trials)
+
+stimuli_config: experiments/D1_gates/stimuli.yaml   # registered set; the gate (b)/(c) and (d) stimuli are used
+supersample: 3                # rays per pixel side in the fisheye render
+
+input_map: data/derived/input_map/68d9cf1e77830221  # frozen; W, column directions, column_to_vpn, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+ol_units: data/derived/ol_units/bc1d85f8e6f52494    # LPi and Li units (docs/05 2.5), frozen
+ol_units_sha256: bc1d85f8e6f52494afc5f2b789c307d619576b0c9195d47d904edf767fa4a99f
+unit_multiples: [1.0]         # variants with units, after the variant without; gate order is 1, 0.5, 2
+
+# Core: E1 regime-check grid's best point on the connectome (data/derived/E1_regime_check/f226dce771b0434b:
+# the only point under 1% of neurons above 100 Hz). The regime check failed, so this point is a stand-in.
+weights_variant: all
+gain_mv: 0.06875
+drive_mv: 7.14
+warmup_ms: 300.0              # core under the grey-steady-state currents before the stimulus timeline
+baseline_ms: 300.0            # end of the 0.5 s grey lead-in; a response is window mean minus this
+
+# g_fe (docs/05 2.5): set with every central-to-VPN edge cut so that the mean VPN rate under the D1
+# stimuli reaches a preset target. NOT REGISTERED: the plan does not set the target, and 30 Hz was chosen
+# after a first run at 20 Hz had seen the VPNs fire about 21 Hz on the drive alone (g_fe -> 0); docs/04
+# 1.3 and docs/06 principle 6 need it a priori. Dated amendment 2026-10-07 in
+# docs/decisions/wp1-d1-chain-smoke.md. No further gate run until the PI registers the target and the E1
+# regime fallback drive is chosen (at this supra-threshold constant drive g_fe is undefined).
+# mV per synapse per unit of f(V).
+g_fe_target_hz: 30.0
+g_fe_grid: [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05,
+            0.1, 0.2, 0.5, 1.0]
+
+movie_fps: 25                 # every 20 ms frame shown, so 0.5x real time
+movie_size: [1280, 720]
+movies: [bc_loom_lv40ms, bc_recede_lv40ms, bc_translate_lv40ms, bc_dim_lv40ms, d_panorama_d0_v30,
+         d_static_o0, d_counterphase_o0_v30]

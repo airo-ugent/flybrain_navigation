@@ -1,0 +1,66 @@
+# The GPU step's batch-shape spread in the pilot statistic (sprint 21; docs/decisions/wp1-gpu-step-spread.md):
+# the connectome's DN states on every scene block of the open-loop pilots, nominal and T4.1 streams, through
+# the CPU step (the deterministic reference) and the GPU step at the batch shapes the three pilots used, each
+# twice, then I as the pilot computes it. A smoke under the stand-ins, not a gate decision or a registration.
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t gpu-spread -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py states --device cuda
+#   scripts/polite_run.sh -c 6 -m 32G -g none -t spread-cpu -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py states --device cpu
+#   scripts/polite_run.sh -c 6 -m 32G -g none -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py report
+run_id: e1-gpu-step-spread
+paper: A
+experiment: E1
+seed: 0                       # unused: the core seed of block i is the material's seed + i (+ an arm's offset)
+engine: torch_csr
+dt: 1.0
+
+# The sprint 8 pilot config: every block holds all five streams the pilots batched (nominal, T4.1,
+# T4.7-dim-warm, ego/nominal, ego/T4.1); its operating point equals the three pilots' (checked).
+material: experiments/E3_openloop/blocks.yaml
+# The three pilots (read only; their stored states are compared as they are), keyed by the batch they used.
+pilots:
+  s8-b5: data/derived/openloop_pilot/5a875502d72c72ad
+  s14-b2: data/derived/openloop_pilot/820e04cfee7f207d
+  s20-b4: data/derived/openloop_pilot/96de8aa9cbfbd787
+reference_pilot: s20-b4       # g_fe (0.05 in all three) and the teacher labels come from it
+instance: data/derived/ladder/identity/abdbef8fd7035e0b   # the connectome
+scored: [nominal, T4.1]
+
+# Batch shapes: the engines per block and the streams of each (the pilots' stream order).
+shapes:
+  b1: [[nominal], [T4.1]]
+  b2: [[nominal, T4.1]]
+  b4: [[nominal, T4.1, ego/nominal, ego/T4.1]]
+  b5: [[nominal, T4.1, T4.7-dim-warm, ego/nominal, ego/T4.1]]
+
+# Arms: a shape on a device; repeat only names a second identical run; seed_offset changes the Poisson kicks
+# and the initial state (a fresh realization); deterministic runs the step under
+# torch.use_deterministic_algorithms (the scatter-add without atomics); batch_invariant sets inductor's
+# batch-invariant mode; compile: false steps without torch.compile; blocks: block indices (null: all). The
+# output key leaves the arms out: arms are added to the run under their names.
+arms:
+  cpu-b2: {shape: b2, device: cpu}
+  cuda-b1-r0: {shape: b1, device: cuda}
+  cuda-b1-r1: {shape: b1, device: cuda, repeat: 1}
+  cuda-b2-r0: {shape: b2, device: cuda}
+  cuda-b2-r1: {shape: b2, device: cuda, repeat: 1}
+  cuda-b4-r0: {shape: b4, device: cuda}
+  cuda-b4-r1: {shape: b4, device: cuda, repeat: 1}
+  cuda-b5-r0: {shape: b5, device: cuda}
+  cuda-b5-r1: {shape: b5, device: cuda, repeat: 1}
+  cuda-b2-seed1000: {shape: b2, device: cuda, seed_offset: 1000}
+  cuda-b2-seed2000: {shape: b2, device: cuda, seed_offset: 2000}  # added after the first report (disk: one more)
+  cuda-det-b1-r0: {shape: b1, device: cuda, deterministic: true, blocks: [0, 1]}
+  cuda-det-b1-r1: {shape: b1, device: cuda, deterministic: true, repeat: 1, blocks: [0, 1]}
+  cuda-det-b4-r0: {shape: b4, device: cuda, deterministic: true, blocks: [0, 1]}
+  cuda-det-b4-r1: {shape: b4, device: cuda, deterministic: true, repeat: 1, blocks: [0, 1]}
+  # second probe (after the first showed the deterministic step repeats bit for bit but still moves with the
+  # shape): inductor's batch-invariant mode, and the deterministic step without torch.compile
+  cuda-inv-b1: {shape: b1, device: cuda, batch_invariant: true, blocks: [0, 1]}
+  cuda-inv-b4: {shape: b4, device: cuda, batch_invariant: true, blocks: [0, 1]}
+  cuda-eager-det-b1: {shape: b1, device: cuda, deterministic: true, compile: false, blocks: [0, 1]}
+  cuda-eager-det-b4: {shape: b4, device: cuda, deterministic: true, compile: false, blocks: [0, 1]}
+
+delta: 0.01                   # Delta of leak check (b), the D2 config's stand-in
+pilot_gap: 0.012              # the largest pilot-to-pilot difference of the connectome's I seen (sprint 20)

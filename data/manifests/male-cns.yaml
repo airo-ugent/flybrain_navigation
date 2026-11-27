@@ -1,0 +1,65 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "male-cns"
+version: "v1.0"
+source: "gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/ (public bucket, HTTPS)"
+source_url: "https://storage.googleapis.com/storage/v1/b/flyem-male-cns/o?prefix=v1.0/connectome-data/flat-connectome/"
+licence: "CC-BY-4.0"
+licence_url: "https://creativecommons.org/licenses/by/4.0/"
+fetched: "2026-10-07T09:11:56+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/male-cns/v1.0"
+file_count: 10
+total_bytes: 18257194300
+notes: "flat-connectome tables only; syn-points excluded (docs/06 4.1: column mapping only)."
+files:
+  - path: "raw/male-cns/v1.0/body-annotations-male-cns-v1.0-minconf-0.5.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-annotations-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 14483314
+    sha256: "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2"
+    upstream_checksum: "md5:50a7718770c57220f160ba4f431ab89e"
+  - path: "raw/male-cns/v1.0/body-neurotransmitters-male-cns-v1.0.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-neurotransmitters-male-cns-v1.0.feather"
+    bytes: 43282834
+    sha256: "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621"
+    upstream_checksum: "md5:3d842b12fe5c49eefade528d7dd24a1f"
+  - path: "raw/male-cns/v1.0/body-stats-male-cns-v1.0-minconf-0.5.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-stats-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 778062826
+    sha256: "ca5dc83a26382ae70c8d8f42fc09ce2dbc1af7c03f3a001a1936b5e142540647"
+    upstream_checksum: "md5:404c3349c28580148e16815eb99f382a"
+  - path: "raw/male-cns/v1.0/connectome-weights-male-cns-v1.0-minconf-0.5-significant-only.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5-significant-only.feather"
+    bytes: 502169298
+    sha256: "5c536423a62a688e59e7b441f9c04d6272c9a1f017e35814cf561f8c275d9e9e"
+    upstream_checksum: "md5:09f2f833f7161a46ad33cd6f9c9072f6"
+  - path: "raw/male-cns/v1.0/connectome-weights-male-cns-v1.0-minconf-0.5-traced-only.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5-traced-only.feather"
+    bytes: 508025642
+    sha256: "9b3beab17bad5f618be3f2c02d3139a8d07b822565919c013f1e5506d93e604b"
+    upstream_checksum: "md5:6601d4ad0afa99fd03eb087965ef2423"
+  - path: "raw/male-cns/v1.0/connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 1051241946
+    sha256: "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1"
+    upstream_checksum: "md5:f30e9dcca25cfd021bf1e7b3d975599e"
+  - path: "raw/male-cns/v1.0/syn-partners-male-cns-v1.0-minconf-0.5-significant-only.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-significant-only.feather"
+    bytes: 2965702122
+    sha256: "43748c76db13e339e9eeb6f4d56e98aab704a4f7fa8bf3cb916b323000070d04"
+    upstream_checksum: "md5:a5bcf46d8a8b825ab8ca3273c47795e3"
+  - path: "raw/male-cns/v1.0/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather"
+    bytes: 2965367002
+    sha256: "3db100d3b4c7cfdc9b34506b3eb8b5ead2d9760b38952e5656285bb362327efc"
+    upstream_checksum: "md5:f5bc1c5ce34a01b68956414b530edda8"
+  - path: "raw/male-cns/v1.0/syn-partners-male-cns-v1.0-minconf-0.5.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 6777179098
+    sha256: "959d8ef4173b35382a3e6acfaf5167c795b6d10b877572d146af04e1b487bc07"
+    upstream_checksum: "md5:58efcf712f8c4d4de5f2ad51e97def76"
+  - path: "raw/male-cns/v1.0/tbar-neurotransmitters-male-cns-v1.0.feather"
+    url: "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/tbar-neurotransmitters-male-cns-v1.0.feather"
+    bytes: 2651680218
+    sha256: "bade84c9eab431dd537ff644aaf3d203d639a819c739ecedb338e7d109064f4d"
+    upstream_checksum: "md5:51b02c11690662aedef28f86d394ff0d"

@@ -1,0 +1,25 @@
+# E3 closed-loop directional smoke at K = 5 (docs/04 E3 closed-loop criterion; docs/06 3.1 mode 2): the batched
+# loop over the 16 rooms, 30 s, for the connectome, 5 ties_fixed instances each of N1 and N3c and the goal arm,
+# nominal and T4.1, one batch per arm and condition (24). Descriptive at K = 5 (the criterion needs K = 49). A
+# smoke, not a result: the PI decisions of 2026-10-12 are taken, not registered, so every number stays a smoke
+# until the registration note is filed; the other values are stand-ins. Read by sim/tasks/closed_loop_batch.py
+# (--config this file --arm A --condition C --bundle B); scored by scripts/score_closed_loop.py.
+# Chain: pilot_k5.yaml (states) -> closed_loop_k5.yaml (bundle) -> the 24 batches -> score.
+# Since sprint 25 (PI decision 6) each episode ends at its first contact or goal-region arrival
+# (docs/decisions/wp3-closed-loop-arrival.md). Record of the K = 5 chain: docs/decisions/wp3-closed-loop-k5.md.
+closed_loop: experiments/E3_closedloop/closed_loop_k5.yaml   # arms, operating point, law, delay (the bundle's config)
+bundle: null                  # the bundle of closed_loop_k5.yaml; its hash follows the pilot's outputs (--bundle)
+twin_batch: data/derived/twin_batches/20261009T083448Z    # the 16 rooms (nominal, seed 100)
+envs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+arms: [connectome, N1-8b236d, N1-af82dc, N1-c11471, N1-e9af50, N1-95ca00,
+       N3c-8a1dad, N3c-6b2b2c, N3c-f8fe9c, N3c-02df61, N3c-3dc1cb,
+       goal]                  # goal: u_goal alone (the connectome's core runs, zero readout; PI decision 6)
+conditions: [nominal, T4.1]
+arm: null                     # one batch's arm and condition (--arm, --condition)
+condition: null
+seconds: 30.0
+step: deterministic           # the core's GPU step (PI decision 3); overrides the bundle config's
+poisson_seed: 0               # the core's one Poisson kick seed (PI decision 3; 0 = the bundle config's seed, the
+                              # events of every earlier K = 5 batch); the registered value goes here
+flyvis_device: cuda:0
+cams: 4                       # camera frames saved for the first 4 environments only (scoring reads streams)

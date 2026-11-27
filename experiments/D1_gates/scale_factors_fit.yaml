@@ -1,0 +1,51 @@
+# Per-instance scale factors on the D1 loom pathway, fitted on D1 stimuli only (PI decision 27 of
+# 2026-10-13; docs/01 5.9, docs/04 1.3; record docs/decisions/wp1-d1-scale-factors.md), at the operating
+# point of PI decision 20 of 2026-10-13 (g_fe 0.05, Poisson gain 0.06875 mV, rate 1 Hz, deterministic GPU
+# step). A smoke, not yet the OSF registration: every number this fit gives is a smoke until the
+# registration note is filed. The type set, the grid and the coordinate procedure are a [design] proposal
+# for the PI (docs/05 1.4, docs/01 2.3 and docs/03 say "per-superclass"; the record proposes per cell type).
+# Fitting half: trials 0 to 14 of the 30-trial gate run (the same initial states); the gate rerun with
+# experiments/D1_gates/gates_abcd_30_scaled.yaml scores trials 15 to 29 as the verdict half. No task data,
+# no twin streams, no panoramas. Point fields must equal the gates config's (scripts/run_d1_gates.py
+# POINT_FIELDS), or the gate run refuses the factors.
+# Cost estimate: 1 + 4 x 6 = 25 loom-set runs of 60 rows per instance, about 30 s each on GPU 0 (the
+# 30-trial loom set took 44 s for 90 rows in D1_gates_bcd/76fdfe33ce4ae89c), 75 in all: about 40 min, under
+# about 1 GPU-hour on a busy card. Run (sprint 29a, GPU 0 lock taken first):
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t d1-scale-fit -- uv run --frozen --extra frontend python -I \
+#       scripts/fit_d1_scale_factors.py --config experiments/D1_gates/scale_factors_fit.yaml
+# Model time throughout: s = 1 (decision 10).
+run_id: d1-scale-factors-fit-smoke
+paper: A
+experiment: E1
+seed: 0                       # as the gates: trial i starts from the same state as the gate run's trial i
+engine: torch_csr
+step: deterministic           # PI decision 3
+device: cuda
+max_rows: 90                  # the loom set of the fitting half (4 x 15 = 60 rows) is one engine
+dt: 1.0
+trials: 15                    # the fitting half: trials 0 to 14 of the gate run's 30
+
+stimuli_config: experiments/D1_gates/stimuli.yaml   # the loom set (gate b) only
+supersample: 3
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+
+weights_variant: all          # decision 11
+instances:                    # decision 27: the connectome and one instance per rung, as the gate runs
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+
+gain_mv: 0.06875              # decision 20's point
+drive: poisson
+drive_hz: 1.0
+warmup_ms: 300.0
+baseline_ms: 300.0
+g_fe: 0.05                    # decision 20; fixed, set on the unscaled currents
+
+# [design] Upstream first: the front-end-driven VPNs of gate (b), then the giant fibre and MDN of gate (c).
+# Each factor multiplies every synaptic input onto its type (core weights in, and the front-end current).
+types: [LPLC2, LC4, DNp01, MDN]
+grid: [0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]   # [design] powers of 2, ties to the factor nearest 1

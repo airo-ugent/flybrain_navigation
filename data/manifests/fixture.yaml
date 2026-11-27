@@ -1,0 +1,31 @@
+# Written by flybrain/connectome/fixture.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal. Paths are relative to data/.
+dataset: "male-cns-fixture"
+version: "v1.0-dna01-dna02-p300"
+source: "derived from male-cns v1.0 flat-connectome tables by flybrain/connectome/fixture.py"
+licence: "CC-BY-4.0"
+licence_url: "https://creativecommons.org/licenses/by/4.0/"
+attribution: "tests/fixtures/README.md"
+fetched: "2026-10-07T09:22:21+00:00"
+fetched_by: "flybrain/connectome/fixture.py on mammoet"
+local_dir: "../tests/fixtures/malecns_v1.0_subgraph"
+selection_rule: "all DNa01 and DNa02 neurons; top 300 presynaptic partner neurons by synapses onto them (ties by body id); top 5 unclassified and 5 unannotated presynaptic bodies"
+weights_variant: "all"
+dn_bodies: [10360, 10442, 10760, 523769]
+partner_count: 300
+unclassified_bodies: [192581, 362872, 431536, 344025279, 565286112]
+unannotated_bodies: [856221, 877609, 889144, 287394206, 609966236]
+rows: {"annotations": 309, "nt": 314, "weights": 15582}
+source_sha256: {"body-annotations-male-cns-v1.0-minconf-0.5.feather": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2", "body-neurotransmitters-male-cns-v1.0.feather": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621", "connectome-weights-male-cns-v1.0-minconf-0.5.feather": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1"}
+file_count: 3
+total_bytes: 46606
+files:
+  - path: "../tests/fixtures/malecns_v1.0_subgraph/body-annotations-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 8138
+    sha256: "e4cf75e15bdb4d970b9a043325fc0d6ff75c5a7641b32cfa12b288f8e0efee01"
+  - path: "../tests/fixtures/malecns_v1.0_subgraph/body-neurotransmitters-male-cns-v1.0.feather"
+    bytes: 5170
+    sha256: "c2ef2990a0d52727e5bc1d0cb845f91e6b8b84f8fe94aa74660085d0290a67cd"
+  - path: "../tests/fixtures/malecns_v1.0_subgraph/connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+    bytes: 33298
+    sha256: "17e41590dcb2b31307810909728b05b6e53f719dc1ad8cf741d8e3bf35fce034"

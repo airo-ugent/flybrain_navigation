@@ -1,0 +1,244 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "eyemap_T4"
+version: "99d2a43123db636cedb55af9ff31a59657e7d17e"
+source: "github.com/reiserlab/eyemap_T4 (HEAD of default branch at fetch time)"
+source_url: "https://github.com/reiserlab/eyemap_T4/tree/99d2a43123db636cedb55af9ff31a59657e7d17e"
+licence: "GPL-3.0"
+licence_url: "https://github.com/reiserlab/eyemap_T4/blob/99d2a43123db636cedb55af9ff31a59657e7d17e/LICENSE"
+commit: "99d2a43123db636cedb55af9ff31a59657e7d17e"
+fetched: "2026-10-07T09:04:53+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e"
+file_count: 76
+total_bytes: 64275557
+notes: "GPL-3.0: fetched at run time, nothing derived from it is committed (docs/06)."
+files:
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/.Rprofile"
+    bytes: 26
+    sha256: "3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/.gitignore"
+    bytes: 671
+    sha256: "5748fdfee6509a429dc841563e14713907524ca919767160d51403c0a41b9d83"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_1.R"
+    bytes: 20771
+    sha256: "96ac2cf391098bc6c6839e63fe80c9719de066806b7fb809f0488782707a3864"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_2.R"
+    bytes: 3240
+    sha256: "a071e247d257bcbd12a98f81d2fc731a8004901e03f9967db8f473854a6e3dec"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_3.R"
+    bytes: 1535
+    sha256: "3c32fe3a5fbfb735fbb2218020e2fdc6bb5bfbf5f29767e133c3c48e7b55e1c1"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_4.R"
+    bytes: 5418
+    sha256: "51c8ee43b543a00e735898614445705a657061b5507c3f5fc864f17595b80098"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_5.R"
+    bytes: 7022
+    sha256: "4f3aae85b0782bbdbbffc7e665432c620a6e326ca8e026217a4b4980053312c5"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_6.R"
+    bytes: 12638
+    sha256: "af510665ee2c8079de5864d520db5151c075de7508de21c0c580fa96d72e57be"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/ED_fig_7.R"
+    bytes: 9349
+    sha256: "2c6081b5bd282d2b344d762a605806faab253436ceb9676b043bb219d748a94c"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_0.R"
+    bytes: 13851
+    sha256: "201c3a1fddd4b336e8c067f5041cc76fefb6b470eb728c59bdecf8fbbd0b5a96"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_1.R"
+    bytes: 13245
+    sha256: "1d393c72c2162eb62747819578eb4c32118258ff54ec32ddaae6368c196d96da"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_2_EM.R"
+    bytes: 34809
+    sha256: "b09bcee879c8b5dd83fea40c1ac8b5576f1f7eed9403f3233f4d650c2778cb3e"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_3_pattern.R"
+    bytes: 5062
+    sha256: "524b652d3be91e8d396dd4e769406794f85bdd7aed1f91898b250480f4b6dafe"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_3_uCT.R"
+    bytes: 18120
+    sha256: "34a0c26d8bf629c244ca22238616fcac3ba1ead0486a1c568b9642c01baadf0b"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/Fig_4.R"
+    bytes: 43765
+    sha256: "febcdc468fd4e6707ded2e7f04712855327de629705bcf4cf899b8bbf8bdc8bc"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/LICENSE"
+    bytes: 35149
+    sha256: "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/README.md"
+    bytes: 966
+    sha256: "450860e6a1291b465b8969ecc5b44c4b3ca9083df3b61313e9b19328efd03896"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/H2_tuning.rda"
+    bytes: 2180
+    sha256: "17602f22d9a8510f090848261821644d0542e4992454f6a93307d604ac1124c9"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/H2_tuning_2023.rda"
+    bytes: 4336
+    sha256: "b1b315adea81b23f349f57800a3222c7842a4d532181f9253e36447ada3dbe47"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/H2_tuning_2023_grating.rda"
+    bytes: 2047
+    sha256: "f2bb55d1abd78185c844e6669f8a4755df94489c32126e2bf6907a4754979ae6"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/JFRC2NP.surf.fafb.rda"
+    bytes: 881265
+    sha256: "65e0cf0fb09b9c90dfeb736fcd1b2b7c066a271dae290c2eda274086ec5e6f81"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/L2_med.RData"
+    bytes: 43725
+    sha256: "6ee5c9da9cc52f85531fac3cbffca54804706b1a23cfbfa49738ce0ca62ce254"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/LOP_msh_mod.RData"
+    bytes: 24096
+    sha256: "4ddde5bffd5a86169c06dcf00e9d3ac611b5ceac197567e02ea4b2e4234eeabd"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/LayerData_T4_20210729_7e7_1um.RData"
+    bytes: 5217661
+    sha256: "b0473fa988d70f53ae924e346bc0e2c1a748cd1063028a887a1c13ebe279dd8b"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/Mi1_ind.RData"
+    bytes: 561
+    sha256: "6993aca23a14ecc66179f2d7ddbdf0035fd2ba5ede46cad344c1130ed1a0d6d8"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/T4_RF_pred.RData"
+    bytes: 147396
+    sha256: "2d986c95d8f54da7dd0801530c7cb6c17577e08fae8d9e8f7434f8fe3fa2e6cb"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/T4_gallery.RData"
+    bytes: 8164167
+    sha256: "dc453637b092d59d4959f84479effaaca96498f4ed384f373034cbb0950d6ddb"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/T4_hs.RData"
+    bytes: 3740729
+    sha256: "53cee32138e90f0f9fb72f8694296e4326991dec35ff29eb8bea6a3e4c7d7bdf"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/chiasm.RData"
+    bytes: 351092
+    sha256: "50a995006226cc8d752db111ade30ac606b38ae2b75cff679fe6665129af01df"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/data_Henning/T4b_12.csv"
+    bytes: 504
+    sha256: "0bd9244407fa58650ae8fd69178a282b136fde1b60c6fa6dbc40dbdafc834b2f"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/data_Henning/T4b_pxy.csv"
+    bytes: 2099
+    sha256: "bc48304cd8be58221c46fc073ae08052ffc0da5ee6b269a70206139f176bc3e2"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/data_Henning/T4b_vxy.csv"
+    bytes: 4020
+    sha256: "8afde431ddec4ef5be4612bdd372e6621a8794ca8f73daa4b3c6e4ccf2b7a458"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/data_Henning/T4d_pxy.csv"
+    bytes: 2387
+    sha256: "db76dd017a550e0545f7247779d257e56a85aa075c0392bfa40e386c4573f00a"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/data_Henning/T4d_vxy.csv"
+    bytes: 4307
+    sha256: "ae0443dffff31424a088ce01736eee1cb5b16e70dd5c660a8ecae8e71a7b435d"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/eyemap.RData"
+    bytes: 182218
+    sha256: "c3f63c69afdc3f381cdafabb1d376b8e25ec5a71bce67550ae42fcdd79cf618e"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/hexnb_ind_dist.RData"
+    bytes: 44853
+    sha256: "6827b5c2005320152f029eff8f603249f4bd129f1b004976562fc40a69900d5c"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/lens_ixy.RData"
+    bytes: 2816
+    sha256: "49aaf06808a13b55f659ae02fbcd86db52849472196e6d891c54ca5824cc1b25"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/me_lo.RData"
+    bytes: 19711
+    sha256: "07893454b48af43f7725a030cacd02fc1d08eabece071e371efff03786220207"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/med_ixy.RData"
+    bytes: 2337
+    sha256: "4c2430e8e2b8e488d2d26643e141b1622d46b464ea3f43b016d0cb0b27bd5ff7"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20231107.RData"
+    bytes: 296662
+    sha256: "e8cf395625b5fa2a415206614bd4e1a4d74d5372820038135bf77f312349a9ba"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240530.RData"
+    bytes: 293647
+    sha256: "6921aa284338b476cd7db14aea1e0fef19cc45bb141ea19d4baaf03f8d6ca684"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701.RData"
+    bytes: 310361
+    sha256: "8408447f8c5798fbc6d751de79ef4983d08c342a500c9a55b2a3b4b38d92deec"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_dia.RData"
+    bytes: 24622
+    sha256: "518ae0a32234c17960cf4af056c4cea9f41da6fc04ebc7f0a48522ee990e8ebc"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_nb.RData"
+    bytes: 69102
+    sha256: "3d4e34ff61ae7066fce7e18a0e229d7dfbab75ab8b6ab8c64a4017470428c049"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_normals.RData"
+    bytes: 17683
+    sha256: "6d629031b92d3d2fd7e6cfbb042ba8bbbd5b2301f389c63a8c4281bdd7ae0d62"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_position/cone.csv"
+    bytes: 84009
+    sha256: "a2d1b6f5b8296e6fb6a26a7d0bdf96ccba1260923ca2a81fb0b1123f2557c355"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_position/lens.csv"
+    bytes: 82071
+    sha256: "477fbef0bd60c0a340aded55770c73ddae9fb4a5baf73738bf7ea9c128599c0f"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/microCT/20240701_roc.RData"
+    bytes: 66267
+    sha256: "69223856f4a13934b6f141b14653bc97e803ae10f4209567643eb60e273ce520"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_H2.RData"
+    bytes: 1064448
+    sha256: "bc05d0b124e9d620e11fe1830eaed5e7156e7c1bef7b994df7c62df1d7c54d97"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_L1.RData"
+    bytes: 52446
+    sha256: "af68ded6dc9d6e688dbbc8828d333b12b51d08f568ca1f1ffa584d7e58788971"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_Mi1.RData"
+    bytes: 14121995
+    sha256: "9901d1ce1c6626b4dd9bf76bbaca9dcaafd1107f1eb100a5ad2fef0b6bd99572"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_PR.RData"
+    bytes: 8113
+    sha256: "79246ee6f26f7cb3312b02bc2d97f5f73d8b39550956b35a600c943ec6f593ae"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_R7.RData"
+    bytes: 11487
+    sha256: "91544b6417c7aca29daaf4dea9b84785f130c82d7db6b0f80970675af2e80c98"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_T4_dend.RData"
+    bytes: 14371344
+    sha256: "17a965d0a905853f3b829e206911c2730f1525150ee3f0b7b852b775d9257d64"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_T4b.RData"
+    bytes: 6693425
+    sha256: "c656c86c386658810e305ce87ad8f482360b0e92c6d95a70fafd4a14aa2e7401"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/neu_TmY5a.RData"
+    bytes: 1919169
+    sha256: "724ab45352d022a65dfc52f1a57f8d0323cd1294d8403cce9af74e8185623a3c"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/sy_ls.RData"
+    bytes: 178759
+    sha256: "f4d24cec980e1ad10ff6177e3da6e2c7720e43725d35de2d3a5b1f2d37e3e4aa"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data_Eyal/H2_2021/movGrtTabwEZ_ThetaCorr.xlsx"
+    bytes: 5983
+    sha256: "06472bc58cda16062d08a7e880c0fca2bf80871c91a849b2033091b8211d76c4"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data_Eyal/H2_2023/H2_edge_spk.pdf"
+    bytes: 4619
+    sha256: "20a7d0f5e345599e025b012d70859ade2990d0caf5b6c066a04401643a14eab4"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data_Eyal/H2_2023/movEdgeTabwPY_ThetaCorr_fullResp.xlsx"
+    bytes: 9966
+    sha256: "2fafdae24ef44ed3a3859a0123ca7ab65e3494bab0e428dca6527b2a1c63e499"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data_Eyal/H2_2023/movGrtTabwPY_ThetaCorr.xlsx"
+    bytes: 5622
+    sha256: "86acd957951a5c6421a9961bbad17b2ca7c84cc57fe581c6d13bde22b8437b88"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/eyemap_T4.Rproj"
+    bytes: 204
+    sha256: "df81e03f061c1d6d1d9f4f2386d4b14b6237420504ded361e76f8023bc458533"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/eyemap_func.R"
+    bytes: 27327
+    sha256: "d139cd26ef5aa2ef60b54236b399a1eaef8cc3ce0c95d7026884d34c68d948ac"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/plots/gallery_T4a.pdf"
+    bytes: 632276
+    sha256: "2e4ffa647df2af20edfefc1688ade7e7775d8eecd581df9cbc992cef93dcaf7f"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/plots/gallery_T4b.pdf"
+    bytes: 2627963
+    sha256: "c8d1e260e975fe77f9018ef3bab3028f3cffc972d66668ecc72f5308b7d5e92f"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/plots/gallery_T4c.pdf"
+    bytes: 381993
+    sha256: "a731aeeae462bc527615bfc3872cb22e3d959427d6ce91a0e60a9a79085d4688"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/plots/gallery_T4d.pdf"
+    bytes: 1685124
+    sha256: "958791a072a5c70e6250f027c28d4388dbc55d1a1c1333f290775706f293cd9c"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_T4.R"
+    bytes: 17506
+    sha256: "ebc78bb6224a935337021b46b419d4a7b118025e6e931168dc811ed4fed14ec3"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_ephys.R"
+    bytes: 1127
+    sha256: "804727da8d8966bdd2582a5b4987e58eb1f4cb9e7833de620aa17a790b70a622"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_eyemap.R"
+    bytes: 16098
+    sha256: "35c0d8d48a67ea6bd11237464f01a6e87f13146e07baef7ad863ec1e8795df6d"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_uCT.R"
+    bytes: 11235
+    sha256: "ba96990c55887a5e046323f5ea6e58e676f92de5909c0ef08ba10a4bc9acf65f"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/renv.lock"
+    bytes: 67498
+    sha256: "8bf9d88ea51ae67c1d49338ad4dfbaf2ef21990f8b082f0733da76fa8793f2da"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/renv/.gitignore"
+    bytes: 56
+    sha256: "2c31e978189a98022566bd6084936f5608222b2bb9230b8d189b5a1c97a2c2da"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/renv/activate.R"
+    bytes: 36548
+    sha256: "99500f62354c4f0008fa676119fc7483ad90c5760e8f8811f6536af6cb8bd46b"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/renv/settings.json"
+    bytes: 412
+    sha256: "965ebd30972d4dee75c91a2ba32242c64d5d0a4c6f1d386f6c73b3979ee4dc19"
+  - path: "raw/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/supp_gallery.R"
+    bytes: 8246
+    sha256: "603b4961499007981cad6af4296a9933390f1bca6ed38b6a0a5c987308f7b631"

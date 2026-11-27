@@ -1,0 +1,89 @@
+# The Poisson seed as a registered nuisance factor (PI decision 3): the 9-seed sweep on the
+# connectome and one instance per rung (seed 0 of N5, N1 and N3c) at the operating point of PI decision 1 of
+# 2026-10-12 (docs/decisions/pi-decisions-2026-10-12.md), as the sprint 24 sweep chose it (docs/decisions/
+# wp1-operating-point-sweep.md): g_fe 0.0125, Poisson gain 0.06875 mV, rate 1 Hz, deterministic GPU step.
+# A decision, not yet the OSF registration: every number this run gives is a smoke until the registration
+# note is filed. Two caveats the PI has not answered: (1) the visual drive is weak (VPNs about 5 Hz, 4.6 Hz
+# on the connectome, against the old 30 Hz target of the g_fe stand-in); (2) the point is a drive-alone pass
+# (the Poisson drive plus the front end, no recurrence, pass the regime criterion by themselves).
+# Form: gpu_step_seed_spread.yaml (sprint 22) with the K = 19 pilot at the decided point as material and
+# reference (its operating point, g_fe and teacher labels; the script checks the material against the
+# pilot's run card), so this runs after pilot_k19_ego.yaml. The step comes from the material
+# (step: deterministic there), so no arm sets the probe flags. Listed in
+# docs/decisions/wp1-registered-point-configs.md. Run (about 3.5 to 5.6 GPU-hours, that record), lock first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t seed-spread-registered -- uv run --frozen --extra frontend \
+#       python -I scripts/gpu_step_shape_spread.py states --device cuda \
+#       --config experiments/E1_engine_gate/gpu_step_seed_spread_registered.yaml
+#   scripts/polite_run.sh -c 6 -m 32G -g none -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py report \
+#       --config experiments/E1_engine_gate/gpu_step_seed_spread_registered.yaml
+run_id: e1-gpu-step-seed-spread-registered-smoke
+paper: A
+experiment: E1
+seed: 0                       # unused: the core seed of block i is the material's seed + i + the arm's offset
+engine: torch_csr
+dt: 1.0
+
+material: experiments/E3_openloop/pilot_k19_ego.yaml
+pilots:
+  # TODO(orchestrator): the output directory of pilot_k19_ego.yaml (data/derived/openloop_pilot/<hash>) once
+  # it has run; the output key of this config follows its manifest.
+  k19-b4: data/derived/openloop_pilot/PENDING-pilot-k19-ego   # key <name>-<shape>: the report reads the
+                                                             # pilot arm's shape from it
+reference_pilot: k19-b4       # g_fe 0.0125 and the teacher labels
+instance: data/derived/ladder/identity/abdbef8fd7035e0b   # the connectome
+networks:                     # seed 0 of each rung (ties_fixed), all in the pilot's instance list (checked)
+  N5-a9f549: data/derived/ladder/N5/a9f549648f7e40d5
+  N1-8b236d: data/derived/ladder/N1/8b236d4a81471fd0
+  N3c-8a1dad: data/derived/ladder/N3c/8a1dad6be2ceefc7
+scored: [nominal, T4.1, ego/nominal, ego/T4.1]           # I - I_ego = I(c) - I(ego/c) over the 16 blocks
+# Stored frame features in float16, as sprint 22 (4 rows x 18 arms took 4.6 GB; here 36 arms, about 9 GB).
+features_dtype: float16
+
+shapes:
+  b4: [[nominal, T4.1, ego/nominal, ego/T4.1]]   # the pilot's batch, its stream order
+
+# Arms: per network the pilot's seed (offset 0) and eight shifts, offset = 1,000 x k for k = 1 to 8 (every
+# block's core seed stays distinct across offsets); one run each (the deterministic step repeats bit for
+# bit, so no repeats). Offset 0 must equal the pilot's stored states bit for bit (decision 3), a check the
+# report's pairwise comparison makes for the connectome.
+arms:
+  cuda-b4-con-s0: {shape: b4, device: cuda, seed_offset: 0}
+  cuda-b4-con-s1000: {shape: b4, device: cuda, seed_offset: 1000}
+  cuda-b4-con-s2000: {shape: b4, device: cuda, seed_offset: 2000}
+  cuda-b4-con-s3000: {shape: b4, device: cuda, seed_offset: 3000}
+  cuda-b4-con-s4000: {shape: b4, device: cuda, seed_offset: 4000}
+  cuda-b4-con-s5000: {shape: b4, device: cuda, seed_offset: 5000}
+  cuda-b4-con-s6000: {shape: b4, device: cuda, seed_offset: 6000}
+  cuda-b4-con-s7000: {shape: b4, device: cuda, seed_offset: 7000}
+  cuda-b4-con-s8000: {shape: b4, device: cuda, seed_offset: 8000}
+  cuda-b4-n5-s0: {shape: b4, device: cuda, seed_offset: 0, network: N5-a9f549}
+  cuda-b4-n5-s1000: {shape: b4, device: cuda, seed_offset: 1000, network: N5-a9f549}
+  cuda-b4-n5-s2000: {shape: b4, device: cuda, seed_offset: 2000, network: N5-a9f549}
+  cuda-b4-n5-s3000: {shape: b4, device: cuda, seed_offset: 3000, network: N5-a9f549}
+  cuda-b4-n5-s4000: {shape: b4, device: cuda, seed_offset: 4000, network: N5-a9f549}
+  cuda-b4-n5-s5000: {shape: b4, device: cuda, seed_offset: 5000, network: N5-a9f549}
+  cuda-b4-n5-s6000: {shape: b4, device: cuda, seed_offset: 6000, network: N5-a9f549}
+  cuda-b4-n5-s7000: {shape: b4, device: cuda, seed_offset: 7000, network: N5-a9f549}
+  cuda-b4-n5-s8000: {shape: b4, device: cuda, seed_offset: 8000, network: N5-a9f549}
+  cuda-b4-n1-s0: {shape: b4, device: cuda, seed_offset: 0, network: N1-8b236d}
+  cuda-b4-n1-s1000: {shape: b4, device: cuda, seed_offset: 1000, network: N1-8b236d}
+  cuda-b4-n1-s2000: {shape: b4, device: cuda, seed_offset: 2000, network: N1-8b236d}
+  cuda-b4-n1-s3000: {shape: b4, device: cuda, seed_offset: 3000, network: N1-8b236d}
+  cuda-b4-n1-s4000: {shape: b4, device: cuda, seed_offset: 4000, network: N1-8b236d}
+  cuda-b4-n1-s5000: {shape: b4, device: cuda, seed_offset: 5000, network: N1-8b236d}
+  cuda-b4-n1-s6000: {shape: b4, device: cuda, seed_offset: 6000, network: N1-8b236d}
+  cuda-b4-n1-s7000: {shape: b4, device: cuda, seed_offset: 7000, network: N1-8b236d}
+  cuda-b4-n1-s8000: {shape: b4, device: cuda, seed_offset: 8000, network: N1-8b236d}
+  cuda-b4-n3c-s0: {shape: b4, device: cuda, seed_offset: 0, network: N3c-8a1dad}
+  cuda-b4-n3c-s1000: {shape: b4, device: cuda, seed_offset: 1000, network: N3c-8a1dad}
+  cuda-b4-n3c-s2000: {shape: b4, device: cuda, seed_offset: 2000, network: N3c-8a1dad}
+  cuda-b4-n3c-s3000: {shape: b4, device: cuda, seed_offset: 3000, network: N3c-8a1dad}
+  cuda-b4-n3c-s4000: {shape: b4, device: cuda, seed_offset: 4000, network: N3c-8a1dad}
+  cuda-b4-n3c-s5000: {shape: b4, device: cuda, seed_offset: 5000, network: N3c-8a1dad}
+  cuda-b4-n3c-s6000: {shape: b4, device: cuda, seed_offset: 6000, network: N3c-8a1dad}
+  cuda-b4-n3c-s7000: {shape: b4, device: cuda, seed_offset: 7000, network: N3c-8a1dad}
+  cuda-b4-n3c-s8000: {shape: b4, device: cuda, seed_offset: 8000, network: N3c-8a1dad}
+
+delta: 0.01                   # Delta of leak check (b), the D2 config's stand-in
+pilot_gap: 0.012              # the largest pilot-to-pilot difference of the connectome's I seen (sprint 20)

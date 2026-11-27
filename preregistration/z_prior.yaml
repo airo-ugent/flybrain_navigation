@@ -1,0 +1,26 @@
+# Prior on z for the D2 outcome forecast (docs/04 E3 pilot; docs/06 section 6 outcomes.py).
+# Skeleton, nothing registered. Smoke of the D2 shape on simulated replay only.
+
+prior:
+  rule: "docs/04 E3 pilot: a registered uniform prior on z from 0 to 3"
+  value: {distribution: uniform, low: 0, high: 3}
+  status: plan
+forecast_inputs:
+  rule: "docs/04 E3 pilot, docs/06 outcomes.py: pilot null spreads and paired noise per rung, never the connectome's pilot z"
+  value: {K: 99, delta: 0.01, I_N6: 0.146, N1: {median: 0.0661, null_sd: 0.0013, noise_sd: 0.0009}, N3c: {median: 0.0574, null_sd: 0.0040, noise_sd: 0.0024}}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md); null SD from K = 2, noise at the 1800 s replay"
+forecast:
+  rule: "docs/04 E3 pilot: per-rung class probabilities (above, significant below SESOI, equivalent, inferior, unresolved) and P(dI_N6 <= Delta)"
+  value:
+    N1: {above: 0.0, significant_below_sesoi: 0.349, equivalent: 0.651, inferior: 0.0, unresolved: 0.0, p_dI_N6_le_delta: 1.0}
+    type_level_N3c: {above: 0.183, significant_below_sesoi: 0.156, equivalent: 0.483, inferior: 0.0003, unresolved: 0.178, p_dI_N6_le_delta: 1.0}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md); illustrative only (null SD from two instances; every core I < 0)"
+revision_trigger:
+  rule: "docs/04 E3 pilot: if P(unresolved) > 0.5 for a rung, conditions, scenes or replay length are revised before lodging (within the cap), never Delta"
+  threshold: 0.5
+  value: {N1: false, N3c: false}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) (P(unresolved) 0.0 and 0.178)"
+power_reference:
+  rule: "docs/04 1.2: power 0.8 at about z = 2.3 (one open-loop arm), 2.4 (H1 decision), 1.2 (closed-loop criterion), 2.0 (single K = 99 test); recomputed if the closed-loop cap binds"
+  value: {one_arm: 2.3, h1_decision: 2.4, closed_loop: 1.2, single_test: 2.0}
+  status: plan

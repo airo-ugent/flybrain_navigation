@@ -1,0 +1,43 @@
+# E1 item 4 with the front end on (docs/04 E1 item 4 and section 1.3; docs/05 2.5 and 4.1): the Poisson
+# grid of regime_check_19.yaml on the connectome and 5 pilot instances each of N5, N1 and N3c, with the
+# cached nominal VPN currents of two episodes of the pilot batch into the VPNs through the 5 ms synaptic
+# filter at a fixed g_fe, on the GPU engine step (compiled, graph-captured, one chunk per 20 ms frame).
+# Each point runs 4 rows: 2 episodes x 2 initial states, the same Poisson events in every row; rates come
+# from the state-a rows pooled over the episodes, the echo-state check from the a/b pair of each episode.
+# Run with scripts/run_regime_check.py frontend --config <this file> under polite_run -g 0.
+# Stand-ins for open PI decisions: Poisson background, band 0.5 to 5 Hz, g_fe target 30 Hz, ties_fixed,
+# no synapse threshold, histamine excitatory, s = 1, units off, N3c as the type-level rung, the GPU step
+# with rate-level parity, batch 20261009T083448Z as pilot material.
+run_id: e1-regime-frontend-r2   # rerun with the gc fix and the drive alone at every gain (sprint 10 review)
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+weights_variant: all          # no synapse threshold (the 5-synapse rule is open)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; VPN order, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 5.0]           # placeholder per-superclass band; the PI sets it
+gains_mv: [0.06875, 0.1375, 0.275, 0.55]   # the registered gain axis
+rates_hz: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0]  # Poisson background into every core neuron, as regime_check_19.yaml
+warmup_ms: 200.0              # under the frame before the window
+record_ms: 2000.0             # 100 frames of 20 ms
+echo_window_ms: 1000.0        # from the start of the run, warm-up included
+
+instances:
+  tie_rule: ties_fixed
+  rungs: [identity, N5, N1, N3c]
+  seeds: [0, 1, 2, 3, 4]
+
+# Nominal front-end currents (I_k / g_fe) of episodes e00 and e01; frames 500 to 599 (10 to 12 s, mid-route).
+caches:
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e00/nominal
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e01/nominal
+first_frame: 500
+# g_fe of the sprint 8 GPU pilot (data/derived/openloop_pilot/5a875502d72c72ad): set with the VPNs alone on
+# the nominal currents of e00 at Poisson 2 Hz, gain 0.06875 mV; the grid value nearest the 30 Hz target
+# (VPN rate 24.3 Hz). Held fixed over the grid.
+g_fe: 0.05
+
+# The drive-only grid of the same instances (regime_check_19.yaml, 500 ms recorded, CPU).
+drive_only_results: data/derived/E1_regime_check/2a19c51dce393345/results.yaml

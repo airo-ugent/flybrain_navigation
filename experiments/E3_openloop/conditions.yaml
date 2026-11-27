@@ -1,0 +1,33 @@
+# T4 degradation conditions on the pilot batch (docs/04 1.7, docs/05 2.8): a smoke of the machinery, not a
+# result. Validated by T4Config in flybrain/openloop/t4_run.py; run with
+#   scripts/polite_run.sh -c 6 -m 48G -t t4-cache -- uv run --frozen --extra frontend python -I \
+#       -m flybrain.openloop.t4_run --config experiments/E3_openloop/conditions.yaml
+# Records: docs/decisions/wp3-degradations.md. Every T4 parameter is a stand-in (the registry,
+# flybrain/interfaces/degradations.py); the sprint-wide stand-ins of the board apply.
+run_id: e3-t4-conditions
+paper: A
+experiment: E3
+seed: 0                       # condition patterns: rng(condition, seed, room seed, people seed)
+engine: torch_csr
+dt: 1.0
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+
+# Batch directory -> conditions cached on each of its environment-episodes. The first set is the nominal
+# batch (16 rooms x 30 s); every other episode pairs with one of its episodes by room and people seeds.
+# T4.6 reads T4.4's visual stream; T4.5, T4.S-latency and T4.S-scans act at read time on the nominal one.
+sets:
+  data/derived/twin_batches/20261009T083448Z: [nominal, T4.S-lost-C02, T4.S-lost-C03, T4.S-lost-C04,
+                                               T4.S-frames, T4.S-flicker, T4.1, T4.2, T4.3, T4.4]
+  data/derived/twin_batches/20261009T131417Z: [nominal, T4.1, T4.2, T4.3]   # ego-motion only (I_ego)
+  data/derived/twin_batches/20261009T125456Z: [T4.7-dim-warm]               # sprint 8
+  data/derived/twin_batches/20261009T212840Z: [T4.7-bright-cool]            # sim/randomisation/render_t4.sh
+  data/derived/twin_batches/20261009T215242Z: [T4.8-heldout-textures]
+  data/derived/twin_batches/20261009T220502Z: [T4.7-dim-warm]               # ego of 20261009T125456Z
+  data/derived/twin_batches/20261009T221600Z: [T4.7-bright-cool]            # ego of 20261009T212840Z
+  data/derived/twin_batches/20261009T222653Z: [T4.8-heldout-textures]       # ego of 20261009T215242Z
+read_time: [T4.S-latency, T4.S-scans, T4.5, T4.6]
+figure_episode: 0
+figure_step: 750              # 15 s

@@ -1,0 +1,45 @@
+# Leak checks and validity thresholds (docs/04 1.9; docs/05 5.2; docs/06 section 6 leak_checks.py).
+# Skeleton, nothing registered. Smoke of the D2 shape on simulated replay only; the real pilot session
+# does not exist.
+
+pipeline_check:
+  rule: "docs/04 1.9 item 7a: under T4.4 and RE0 (all cameras grey) the refit DN-pool R² on e_perp stays below 0.01 for the connectome and every rung median, in both arms (real arm on its pilot session), or Stage 1 is blocked"
+  threshold_r2: 0.01
+  value: {connectome: -0.123, median: {N5: -0.115, N1: -0.116, N3c: -0.123}, passes: true, real: null}
+  status: "[stand-in] sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa, leak_checks/d6c34e5e924d6a4e; wp3-leak-checks.md); simulated arm only, T4.4 alone stands for T4.4 and RE0 (no range encoder in the pilot); vacuous here: nominal I is itself below 0.01, so (a) cannot fail until a readout retains information on teacher-driven episodes; real arm [not measured: needs the real pilot session]"
+
+goal_leak:
+  rule: "docs/04 1.9 item 7b: R² of f decoded from nominal DN states, connectome against each confirmatory rung's median, both arms; exceeding a median by more than Delta extends g_hat's basis and repeats once; a second failure makes H1 against that rung goal-confounded (class 5)"
+  margin: delta
+  value:
+    first_round: {connectome: 0.013, median: {N1: -0.071, N3c: -0.015}, exceeds: {N1: true, N3c: true}}
+    second_round: {connectome: -0.003, median: {N1: -0.075, N3c: -0.027}, exceeds: {N1: true, N3c: true}}
+    verdict: {N1: goal-confounded, N3c: goal-confounded}
+  status: "[stand-in] sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa, leak_checks/d6c34e5e924d6a4e; wp3-leak-checks.md) at Delta 0.01; every goal R2 <= 0.013 at K = 2, so the verdict is noise; the second round decodes the extended features (a reading, open) and averages R² over 13 columns against 3 in the first, so the rounds are not on one scale and the bumps take uncapped d_c (alternatives for the PI: f_c only in both rounds with g_hat refit on the basis, or per-column R²; bumps on min(d_c, 2.5 m) or not)"
+
+extended_goal_basis:
+  rule: "docs/04 1.9 item 7b, docs/05 5.2: harmonics of phi_c to third order and Gaussian bumps in d_c at 0.5 m spacing (design, registered now)"
+  value: {harmonics: [1, 2, 3], bump_spacing_m: 0.5, bump_centres_m: [0, 0.5, 1.0, 1.5, 2.0, 2.5], bump_width_m: 0.5}
+  status: "[stand-in] sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa, leak_checks/d6c34e5e924d6a4e; wp3-leak-checks.md); 13 columns with f_c; centres and width are design, the plan is silent on both"
+
+ego_correction:
+  rule: "docs/04 1.9 item 7c: the H1 statistic is I - I_ego per instance and condition (same degradation, same nested CV); the uncorrected I is secondary"
+  value:
+    nominal: {connectome: 0.059, N5: [0.060, 0.047], N1: [0.060, 0.048], N3c: [0.069, 0.059]}
+    T4.1: {connectome: 0.047, N5: [0.060, 0.058], N1: [0.067, 0.065], N3c: [0.060, 0.054], N6: 0.146}
+  status: "[stand-in] sprint 8 (E3-pilot f5a0450545a0434280d68a3c7841d515), reproduced exactly in sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa, leak_checks/d6c34e5e924d6a4e; wp3-leak-checks.md); core I and I_ego both below zero, so the difference carries no information"
+
+echo_state:
+  rule: "docs/04 1.9 item 4: two runs from different replay states on the same input bring the RMS difference of z-scored DN rates below 5% of their SD within 1 s of robot time and keep it; a failing condition is flagged degenerate"
+  value: {threshold_sd: 0.05, window_s: 1, front_end_on: {connectome: fail, N5: "0 of 5", N1: "0 of 5", N3c: "0 of 5"}}
+  status: "[stand-in] sprint 10 (E1-regime 6e3c58d5d1a648d091bf57b9a450c55d; fails at all 384 grid points)"
+
+readout_sanity:
+  rule: "docs/04 1.9 item 1: (a) >= 20% of the DN pool task-modulated at >= 1 Hz; (b) another episode's core state changes commands beyond the seed spread and at least halves closed-loop pSPL"
+  value: null
+  status: "[not measured: needs task replay at the registered operating point and closed-loop runs per instance]"
+
+wiring_diagnostics:
+  rule: "docs/04 1.9 item 6: input-to-DN reachability within 1 to 6 synapses and summed effective weight per injection set; H1 and H2 statistics regressed on them"
+  value: null
+  status: "[not measured: needs the pilot I_deg per instance]"

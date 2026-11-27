@@ -1,0 +1,17 @@
+# Leak checks of docs/04 1.9 item 7 (docs/06 section 6) on the sprint 8 GPU pilot: a smoke of the D2 shape
+# on simulated replay only (the real pilot session does not exist), not a result. Validated by LeakConfig
+# in scripts/run_leak_checks.py; run with
+#   scripts/polite_run.sh -c 4 -m 16G -g 0 -t leak-t44 -- uv run --frozen --extra frontend python -I \
+#       scripts/run_leak_checks.py --config experiments/E3_openloop/leak_checks.yaml
+# The pilot's own config (episodes, instances, operating point, device, seeds) is read from its run card;
+# its g_fe from its results. Record: docs/decisions/wp3-leak-checks.md.
+run_id: d2-leak-checks
+paper: A
+experiment: E3
+seed: 0                       # unused: the pilot's seeds (seed + block index) are reused
+engine: torch_csr
+dt: 1.0
+
+pilot: data/derived/openloop_pilot/5a875502d72c72ad
+grey_condition: T4.4          # all cameras grey (sprint 9 cache); RE0 is the pilot's only range input
+delta: 0.01                   # = the sprint 11 SESOI output (floor binds); registered run: from D2 stats

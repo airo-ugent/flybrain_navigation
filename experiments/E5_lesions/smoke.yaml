@@ -1,0 +1,47 @@
+# E5 lesions for the H3 form through the D1 chain on CPU: a smoke, not a result (docs/04 E5; stimulus
+# hygiene docs/04 1.9 item 5). Validated by E5Config in scripts/run_e5_lesions.py; run detached with
+#   scripts/polite_run.sh -c 6 -m 48G -t e5-smoke -- uv run --frozen --extra frontend python -I \
+#       scripts/run_e5_lesions.py --config experiments/E5_lesions/smoke.yaml
+# Record: docs/decisions/wp3-lesions-smoke.md. Every value marked stand-in is an open PI decision.
+run_id: e5-lesions-smoke
+paper: C
+experiment: E5
+seed: 0                       # core initial states, Poisson events and the random-lesion draws
+engine: torch_csr             # CPU; the GPU engine step is not used here
+dt: 1.0                       # ms (docs/05 1.2)
+trials: 3                     # smoke; trials differ only in the core's initial state
+
+stimuli_config: experiments/D1_gates/stimuli.yaml   # the gate (b)/(c) loom set and gate (d) panoramas
+supersample: 3
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+
+# Core: Poisson background stand-in (2 Hz into every core neuron at gain 0.06875 mV), no synapse
+# threshold, units off (no added LPi/Li units), s = 1.
+weights_variant: all
+gain_mv: 0.06875
+drive_hz: 2.0
+warmup_ms: 300.0
+baseline_ms: 300.0
+
+# g_fe with central-to-VPN edges cut, on the connectome's VPNs under these stimuli; 30 Hz is a stand-in.
+g_fe_target_hz: 30.0
+g_fe_grid: [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05,
+            0.1, 0.2, 0.5, 1.0]
+
+# ladder/0.3, ties_fixed: the connectome (identity) and the first pilot instance of N1 and of N3c (the
+# type-level rung stand-in; change share reported beside it in docs/decisions/wp3-ladder-rungs.md).
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+
+# LPTC set [verify]: docs/05 4.1 "HS, VS and the other LPTCs" read as the N8 sampler's illustrative list
+# (H2, HS*, LPT*, VS*: 25 typed VPN types, 135 neurons on the connectome). The loom set is
+# flybrain.ladder.lesion.LOOM_SET (LPLC1, LC16, LPLC2, LC4).
+lptc_set: [H2, HSE, HSN, HSS, HST, LPT100, LPT101, LPT21, LPT22, LPT23, LPT26, LPT27, LPT28, LPT29, LPT30,
+           LPT31, LPT49, LPT50, LPT51, LPT52, LPT54, VS, VST1, VST2, VSm]
+random_lesions: 3             # per targeted set (registered: 99, or 19 for the wiring-specificity rank)
+bootstrap: 2000               # resamples of the trials

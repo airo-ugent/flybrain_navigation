@@ -1,0 +1,40 @@
+# Decision 20's regime criterion (band 0.5 to 10 Hz, >= 80% of 25 superclasses, < 2% above 100 Hz)
+# at g_fe 0.05, gain 0.06875 mV, Poisson 0, 0.3 and 1 Hz, on regime_registered_19.yaml's stimuli;
+# the identity and seeds 2 and 4 of N5 and N3c (N5-1c555d and N3c-3dc1cb are seed 2 and 4). Scratch.
+run_id: e1-regime-oppoint-g005-smoke
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0
+step: deterministic
+weights_variant: all
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz:
+- 0.5
+- 10.0
+gains_mv:
+- 0.06875
+rates_hz:
+- 0.0
+- 0.3
+- 1.0
+warmup_ms: 200.0
+record_ms: 2000.0
+echo_window_ms: 1000.0
+instances:
+  tie_rule: ties_fixed
+  rungs:
+  - identity
+  - N5
+  - N3c
+  seeds:
+  - 2
+  - 4
+caches:
+- data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e00/nominal
+- data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e01/nominal
+first_frame: 500
+g_fe: 0.05
+drive_only_results: data/derived/E1_regime_check/2a19c51dce393345/results.yaml

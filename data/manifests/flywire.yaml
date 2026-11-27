@@ -1,0 +1,35 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "flywire"
+version: "v783"
+source: "Zenodo record 10676866, doi:10.5281/zenodo.10676866, version 783.0, published 2024-06-02"
+source_url: "https://zenodo.org/records/10676866"
+licence: "CC-BY-4.0"
+licence_url: "https://creativecommons.org/licenses/by/4.0/"
+fetched: "2026-10-07T09:07:44+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/flywire/v783"
+file_count: 4
+total_bytes: 1103833262
+notes: "flywire_synapses_783.feather (9.5 GB, synapse level) excluded. The record holds connections, root ids and neuropil counts only; neuron annotations and classification are not in it (see docs/decisions/wp0-data-sources.md)."
+files:
+  - path: "raw/flywire/v783/per_neuron_neuropil_count_post_783.feather"
+    url: "https://zenodo.org/api/records/10676866/files/per_neuron_neuropil_count_post_783.feather/content"
+    bytes: 233843050
+    sha256: "e2418f4794fe47984bb4bc15ffc194003ea8e349a428551f30af94947d85d712"
+    upstream_checksum: "md5:bb5999f10920ade803d9f37097a43a56"
+  - path: "raw/flywire/v783/per_neuron_neuropil_count_pre_783.feather"
+    url: "https://zenodo.org/api/records/10676866/files/per_neuron_neuropil_count_pre_783.feather/content"
+    bytes: 16853770
+    sha256: "35442a46f076892dff91bd6e55fa1489b3acc64fda1d35cee7dbbbbc509a3dff"
+    upstream_checksum: "md5:90fcdb42c1ba05ed92820840fa1e6ba0"
+  - path: "raw/flywire/v783/proofread_connections_783.feather"
+    url: "https://zenodo.org/api/records/10676866/files/proofread_connections_783.feather/content"
+    bytes: 852022274
+    sha256: "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf"
+    upstream_checksum: "md5:f48f972d262323a102aed49af1396b8a"
+  - path: "raw/flywire/v783/proofread_root_ids_783.npy"
+    url: "https://zenodo.org/api/records/10676866/files/proofread_root_ids_783.npy/content"
+    bytes: 1114168
+    sha256: "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be"
+    upstream_checksum: "md5:e0e6c19732fd8c7a4e39a2d170105421"

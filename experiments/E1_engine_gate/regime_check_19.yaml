@@ -1,0 +1,36 @@
+# E1 item 4 at the registered instance counts: the connectome and 19 pilot instances each of N5, N1 and
+# N3c (stand-in for the type-level rung; docs/04 names N3s, below the floor in male-cns) under the
+# Poisson background stand-in, ties_fixed. Same gains, run lengths and echo check as
+# regime_check_fallback.yaml; the rate axis extends past 2 Hz (3 and 5 Hz, a declared extension asked
+# by the sprint 5 review, the registered 0.25 to 2 Hz kept). The afferent-only drive is not rerun (it
+# failed everywhere in sprint 5). Run with scripts/run_regime_check.py grid --config <this file>.
+# Stand-ins for open PI decisions: Poisson background, band 0.5 to 5 Hz, ties_fixed, no synapse
+# threshold, N3c as the type-level rung.
+run_id: e1-regime-19
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+weights_variant: all          # no synapse threshold (the 5-synapse rule is open)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; supplies the DN pool for the echo-state check
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 5.0]           # placeholder per-superclass band (docs/04 1.3 "design"); the PI sets it
+gains_mv: [0.06875, 0.1375, 0.275, 0.55]   # the registered gain axis of regime_check.yaml
+warmup_ms: 200.0
+record_ms: 500.0
+
+# Poisson background into every core neuron, Shiu's suprathreshold kick, events shared by the trials
+# of a run, targets keep their refractory period (as regime_check_fallback.yaml). 3 and 5 Hz extend the
+# axis: 5 Hz is the band's top, so a neuron firing at the kick rate stays in band throughout.
+drive_rates_hz:
+  poisson: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0]
+
+instances:
+  tie_rule: ties_fixed
+  rungs: [identity, N5, N1, N3c]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+echo_run_ms: 2000.0
+echo_window_ms: 1000.0
+power_iterations: 400

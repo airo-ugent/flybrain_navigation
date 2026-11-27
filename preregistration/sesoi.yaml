@@ -1,0 +1,69 @@
+# SESOI, reliability and the D2 pilot floors (docs/04 1.2, E3 pilot, E6-A; docs/06 section 6).
+# Skeleton, nothing registered. Smoke of the D2 shape on simulated replay only; the real pilot session
+# does not exist. Pilot numbers come from the sprint 8 GPU pilot 5a875502d72c72ad (E3-pilot
+# f5a0450545a0434280d68a3c7841d515): 16 blocks, K = 2 per rung, every core I below zero. The statistics on
+# them are sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, dir D2_pilot_stats/126768f71def861a;
+# record docs/decisions/wp3-d2-stats.md).
+
+delta:
+  rule: "docs/04 1.2: 0.2 x (best pilot rung median - median N5) of I_deg (ego-corrected), at least 0.01 in R²; if that gap is not positive, 0.2 x (I(N6) - median N5), same floor. From rung-pilot medians only"
+  value: 0.01
+  inputs: {I_deg: "I - I_ego under T4.1 (the only H1 condition with ego streams in the pilot)", median_N5: 0.0588, median_N1: 0.0661, median_N3c: 0.0574, I_N6: 0.1457, branch: best rung, best_rung: N1, gap: 0.0073, raw_delta: 0.0015}
+  status: "[stand-in] sprint 8 inputs, sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md); illustrative only (K = 2, core I < 0, the floor binds)"
+delta_2:
+  rule: "docs/04 1.2, E6-A: the same rule on the H2 transfer statistic X"
+  value: null
+  status: "[not measured: needs H2 pilot states under RE2 (per-neuron Poisson input for afferent targets, sprint 9 open)]"
+
+reliability_rule:
+  rule: "docs/04 1.2: paired connectome-minus-instance difference (common random numbers) on two disjoint sets of test blocks; replay lengthened until noise SD < 25% of max(null SD, Delta), up to 3 x the planned replay; classes 1 to 4 take precedence over the cap"
+  value: {noise_share: 0.25, cap_factor: 3}
+  status: plan
+open_loop_noise_sd:
+  rule: "docs/04 1.2 split-half reliability, simulated arm and real pilot session"
+  value: {halves: alternate blocks, measured_s_per_condition: 480, N5: 0.0047, N1: 0.0017, N3c: 0.0047, null_sd: {N5: 0.0017, N1: 0.0013, N3c: 0.0040}, target_sd: 0.0025, real: null}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) (K = 2, 8 blocks per half); real arm [not measured: needs the real pilot session]"
+replay_length_factor:
+  rule: "docs/04 1.2, A3: H1 12,600 s per run and arm (0.5 h per held-out condition), at most 3 x"
+  value: {factor: 1, s_per_condition: 1800, blocks: 60, at_cap: {N5: false, N1: false, N3c: false}, noise_sd_at_replay: {N5: 0.0024, N1: 0.0009, N3c: 0.0024}}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) (Delta 0.01 binds the target)"
+closed_loop_episodes:
+  rule: "docs/04 1.2, E3: 30 test episodes per condition, raised by the same rule on the pilot closed-loop subset, at most 90"
+  value: {episodes: 90, at_cap: true}
+  inputs: {noise_sd: 0.0296, delta: "0.01 (the open-loop Delta used on pSPL; units differ)", null_sd: "0 (K = 1)", episodes_in_estimate: 2}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) on the sprint 10 scores (E3-closedloop 0dfbd214bdb84e059ef90b0efe52f9e1, closed_loop_scores/d0803a34ede7f01f; halves are rooms); sprint 10 gave 30 at an illustrative Delta 0.05"
+
+condition_entry:
+  rule: "docs/04 E3 pilot: a held-out condition enters if it lowers I for N6 and the median pilot instance by >= 10% of nominal and leaves both above zero"
+  value:
+    T4.1: {N6_change: +0.167, median_instance_above_zero: false, enters: false}
+    T4.7-dim-warm: {N6_change: -0.151, median_instance_above_zero: false, enters: false}
+    T4.2: null
+    T4.3: null
+    T4.7-bright-cool: null
+    T4.8: null
+  status: "[stand-in] sprint 8 for T4.1 and T4.7-dim-warm (arithmetic here); the others [not measured: needs pilot states on the sprint 9 caches]"
+
+min_target_variance:
+  rule: "docs/04 E3 pilot: Var(e_perp) >= 20% of Var(y) within 1.5 m of an obstacle or agent, in each arm, else denser scenes"
+  value: {bar: 0.2, sim: {v_x: 0.397, omega: 0.898, steps_near: 19025, steps: 24000}, real: null}
+  status: "[stand-in] sprint 8 (simulated arm, scripted route; passes, recomputed in sprint 11 task 2); real arm [not measured: needs the real pilot session]"
+teacher_noise_ceiling:
+  rule: "docs/04 E3 pilot: e from two MPPI seed streams"
+  value: {bar: "0.9 per output [stand-in] sprint 6 (wp3-teacher-notes.md); pooled or per block open", pooled: {v_x: 0.983, omega: 0.978}, lowest_episode: {v_x: -2.00, omega: 0.77, episode: e01}}
+  status: "[stand-in] sprint 8, recomputed sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa); bar from sprint 6; pooled or per block is open"
+r2_e_on_goal_features:
+  rule: "docs/04 1.6: a descriptor; label-only check on all real recordings before Stage 1"
+  value: {v_x: -0.119, omega: -0.118, with_extended_basis: {v_x: -0.099, omega: -0.124}}
+  status: "[stand-in] sprint 8, basis sprint 11 task 1 (D2-pilot b89691c9017945c7b0519abbdeed94aa); real recordings [not measured: needs the phase-1 recordings]"
+
+h2_entry:
+  rule: "docs/04 E6-A: positive control RE1 passes (connectome T >= 0.5) and the median pilot N1 and N3s instances reach X >= 0.02, within-modality R² >= 0.10, T >= 0.3, above N6; otherwise H2 is exploratory before Stage 1"
+  value: null
+  floor_per_injection_set: {N1: {RE1: 1.78, RE2: 1.43}, N3c: {RE1: 0.79, RE2: 0.93}, N4s: {RE1: 2.46, RE2: 1.36}, N3s: null}
+  status: "[not measured: needs H2 pilot states under RE1 and RE2]; floor per set [stand-in] sprint 9 (E6-encoders 06a2ad0f60124c95ad874af56b66e1c0)"
+
+closed_loop_floor:
+  rule: "docs/04 E3 pilot: closed loop becomes estimation if the median pilot N1 and type-level instances do not beat u_goal alone in median pSPL, at the chosen s and the next lower one"
+  value: {N1_beats_goal: false, type_level: null}
+  status: "[stand-in] sprint 10 (one N1 instance, two rooms, s = 1 only; E3-closedloop 0dfbd214bdb84e059ef90b0efe52f9e1)"

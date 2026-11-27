@@ -1,0 +1,20 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "shiu_paper_supplement"
+version: "MOESM2"
+source: "Shiu et al. 2024, Nature 634:210-219, doi:10.1038/s41586-024-07763-9, Supplementary Tables (XLSX)"
+source_url: "https://www.nature.com/articles/s41586-024-07763-9#MOESM2"
+licence: "CC-BY-4.0"
+licence_url: "https://creativecommons.org/licenses/by/4.0/"
+fetched: "2026-10-09T12:52:11+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/shiu_paper_supplement"
+file_count: 1
+total_bytes: 2539037
+notes: "Supplementary Table 9 and 10: the 164 experimentally tested predictions (E1 'fraction reproduced'); curated into experiments/E1_engine_gate/shiu_predictions.yaml. Data only; read the XML with the standard library, no macros, nothing executed."
+files:
+  - path: "raw/shiu_paper_supplement/41586_2024_7763_MOESM2_ESM.xlsx"
+    url: "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-024-07763-9/MediaObjects/41586_2024_7763_MOESM2_ESM.xlsx"
+    bytes: 2539037
+    sha256: "6922e16825aa0c92a28e2a634b073dcad7641e9c9283c4b9d8ee1e34e6d9b8d9"
+    upstream_checksum: null

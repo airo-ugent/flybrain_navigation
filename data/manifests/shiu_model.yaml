@@ -1,0 +1,73 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "shiu_model"
+version: "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+source: "github.com/philshiu/Drosophila_brain_model (HEAD of default branch at fetch time)"
+source_url: "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+licence: "MIT"
+licence_url: "https://github.com/philshiu/Drosophila_brain_model/blob/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/LICENSE"
+commit: "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+fetched: "2026-10-07T09:05:04+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+file_count: 19
+total_bytes: 197068374
+notes: "E1 engine check reference code (docs/04 E1). Not imported or executed by fetch."
+files:
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/.gitignore"
+    bytes: 11
+    sha256: "0cd064765b740a9d791f15266ee55d644b4b0cf40294754c21d5901ed9c781c3"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/2023_03_23_completeness_630_final.csv"
+    bytes: 3057611
+    sha256: "e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/2023_03_23_connectivity_630_final.parquet"
+    bytes: 86630944
+    sha256: "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Completeness_783.csv"
+    bytes: 3327347
+    sha256: "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Connectivity_783.parquet"
+    bytes: 100804642
+    sha256: "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/LICENSE"
+    bytes: 1085
+    sha256: "3621f6d6476189190e2960fa43f11b275ba4eca848fdac50a1ba2925de6223e8"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Readme.md"
+    bytes: 3617
+    sha256: "0654ac53f9af85000b50f6a5d2297aade8602c507a44e811f8aff602629c2625"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/environment.yml"
+    bytes: 174
+    sha256: "52991bcc78eb5a18534c2c02e8240330f8ad376f31f63546756ad0724924a667"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/environment_full.yml"
+    bytes: 3445
+    sha256: "402fcef4968c99397b0e908b3323ab9e6ef86af5583e46e6427f96f3d1091adf"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/example.ipynb"
+    bytes: 10282
+    sha256: "1737c3043af700504c4791c4bfc02d1856bbeb0d36c469832e4b9399dfddda3a"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/figures.ipynb"
+    bytes: 33229
+    sha256: "33cd73c0b4b4a291c51b7bab639c4fa28978e49e111ff0d6adbca5687addb84c"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/model.py"
+    bytes: 11900
+    sha256: "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/results/example/sugarR-720575940617937543.parquet"
+    bytes: 537629
+    sha256: "e0d39699bd979a5761138dbab964dbfe1c55feb945349cd24bc1c1f9a925753b"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/results/example/sugarR-720575940621754367.parquet"
+    bytes: 553968
+    sha256: "f7d7cd7386663cbce864d6ca132ce5992d0cdb65f281b30768c3afe0804514a6"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/results/example/sugarR-720575940622695448.parquet"
+    bytes: 578825
+    sha256: "c6b5e102249e23c30989ad66ad897d81a6453681ba3756dd30c83e956aee803e"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/results/example/sugarR.parquet"
+    bytes: 948526
+    sha256: "83921d50089d966785e402d6c0e3be5ab3eba5beb680410a09c557b0f22dcc28"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/results/example/sugarR_100Hz.parquet"
+    bytes: 557849
+    sha256: "93722ec03c3faa5a85790d77ed16bdd7f1e38a7c847ed0bc3af3dc2e4d0c3d34"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/sez_neurons.pickle"
+    bytes: 5114
+    sha256: "2bc5a2a8289924f2de39a8e68bdc07025cb6d6c6c6ddc83a973c0cace7cec2ce"
+  - path: "raw/shiu_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/utils.py"
+    bytes: 2176
+    sha256: "f378cf0b464f2ac5e1daf3609ba25fd51c7e34f294846281707ffe006c3e9ef1"

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1180" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#444"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#1f3a66"/><stop offset="1" stop-color="#2f7a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1180" height="1180" rx="12" fill="#fbfbf9" stroke="#dcdcd6"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1180" height="96" rx="12" fill="url(#hdr)"/>
+  <rect x="0" y="60" width="1180" height="36" fill="url(#hdr)"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#fff">Does a fly's wiring help a robot see its way when a camera dies?</text>
+  <text x="30" y="66" font-size="14" fill="#e8eef9">A frozen male fly connectome as a reservoir for robot navigation, tested against matched null wirings</text>
+  <text x="30" y="86" font-size="12" fill="#cfe3d3">Status 2026-10-12: a working pipeline and a weekend of smokes under stand-in settings. Nothing registered, no result yet.</text>
+
+  <!-- row 1: the idea in three pictures -->
+  <text x="30" y="130" font-size="16" font-weight="600" fill="#222">1. The idea</text>
+
+  <!-- camera / robot -->
+  <g transform="translate(30,145)">
+    <rect width="350" height="150" rx="10" fill="#fff" stroke="#dcdcd6"/>
+    <!-- robot -->
+    <rect x="30" y="55" width="90" height="50" rx="8" fill="#f1f1ee" stroke="#555"/>
+    <circle cx="45" cy="112" r="9" fill="#555"/><circle cx="105" cy="112" r="9" fill="#555"/>
+    <rect x="52" y="35" width="46" height="22" rx="4" fill="#e8eef9" stroke="#4a6fb3"/>
+    <circle cx="75" cy="46" r="6" fill="#4a6fb3"/>
+    <line x1="98" y1="46" x2="140" y2="30" stroke="#4a6fb3" stroke-width="1.5"/>
+    <line x1="98" y1="46" x2="140" y2="62" stroke="#4a6fb3" stroke-width="1.5"/>
+    <text x="160" y="40" font-weight="600" fill="#222">A wheeled base with</text>
+    <text x="160" y="58" font-weight="600" fill="#222">four fisheye cameras</text>
+    <text x="160" y="80" fill="#444" font-size="12">drives through rooms with people.</text>
+    <text x="160" y="96" fill="#444" font-size="12">Vision is the only sensor; sometimes</text>
+    <text x="160" y="112" fill="#8a2a2a" font-size="12">a camera is switched off (T4.1).</text>
+    <text x="160" y="136" fill="#777" font-size="11">Now a digital twin; the real robot later.</text>
+  </g>
+  <line x1="385" y1="220" x2="410" y2="220" stroke="#444" stroke-width="2" marker-end="url(#m)"/>
+
+  <!-- fly brain -->
+  <g transform="translate(415,145)">
+    <rect width="350" height="150" rx="10" fill="#fff" stroke="#dcdcd6"/>
+    <ellipse cx="75" cy="75" rx="48" ry="34" fill="#eaf4ea" stroke="#2f7a4a" stroke-width="2"/>
+    <ellipse cx="38" cy="75" rx="16" ry="22" fill="#d9ead9" stroke="#2f7a4a"/>
+    <ellipse cx="112" cy="75" rx="16" ry="22" fill="#d9ead9" stroke="#2f7a4a"/>
+    <path d="M55 62 q20 -14 40 0 q-20 14 -40 0" fill="none" stroke="#2f7a4a"/>
+    <path d="M55 88 q20 14 40 0" fill="none" stroke="#2f7a4a"/>
+    <text x="150" y="40" font-weight="600" fill="#222">The male fly connectome</text>
+    <text x="150" y="58" font-weight="600" fill="#222">run as a frozen spiking network</text>
+    <text x="150" y="80" fill="#444" font-size="12">166,700 neurons. The camera images go</text>
+    <text x="150" y="96" fill="#444" font-size="12">through the fly's eye and optic lobe into</text>
+    <text x="150" y="112" fill="#444" font-size="12">the brain; nothing inside is trained.</text>
+    <text x="150" y="136" fill="#777" font-size="11">Reservoir computing: the brain is the substrate.</text>
+  </g>
+  <line x1="770" y1="220" x2="795" y2="220" stroke="#444" stroke-width="2" marker-end="url(#m)"/>
+
+  <!-- readout -->
+  <g transform="translate(800,145)">
+    <rect width="350" height="150" rx="10" fill="#fff" stroke="#dcdcd6"/>
+    <rect x="30" y="45" width="80" height="60" rx="8" fill="#fdf0e2" stroke="#c7731c" stroke-width="2"/>
+    <text x="70" y="70" text-anchor="middle" font-weight="600" fill="#7a4409">readout</text>
+    <text x="70" y="88" text-anchor="middle" fill="#7a4409" font-size="12">one linear fit</text>
+    <text x="130" y="40" font-weight="600" fill="#222">One small readout on the</text>
+    <text x="130" y="58" font-weight="600" fill="#222">descending neurons steers</text>
+    <text x="130" y="80" fill="#444" font-size="12">It is the only trained part, fitted on a</text>
+    <text x="130" y="96" fill="#444" font-size="12">teacher's commands, and refit for every</text>
+    <text x="130" y="112" fill="#444" font-size="12">network we compare.</text>
+    <text x="130" y="136" fill="#777" font-size="11">Same readout rule, same front end, for all.</text>
+  </g>
+
+  <!-- row 2: the trick -->
+  <text x="30" y="335" font-size="16" font-weight="600" fill="#222">2. The trick: compare the real wiring with wirings that keep less and less of it</text>
+  <g transform="translate(30,350)">
+    <rect width="1120" height="150" rx="10" fill="#fff" stroke="#dcdcd6"/>
+    <!-- steps -->
+    <g>
+      <rect x="30" y="30" width="190" height="90" rx="8" fill="#eaf4ea" stroke="#2f7a4a" stroke-width="2"/>
+      <text x="125" y="58" text-anchor="middle" font-weight="700" fill="#1d4d2e">Connectome</text>
+      <text x="125" y="78" text-anchor="middle" fill="#1d4d2e" font-size="12">the real wiring</text>
+      <text x="125" y="96" text-anchor="middle" fill="#1d4d2e" font-size="12">one network</text>
+
+      <rect x="250" y="45" width="190" height="75" rx="8" fill="#f3f7f3" stroke="#2f7a4a"/>
+      <text x="345" y="70" text-anchor="middle" font-weight="700" fill="#1d4d2e">N3c</text>
+      <text x="345" y="88" text-anchor="middle" fill="#1d4d2e" font-size="12">keeps type-to-type wiring</text>
+      <text x="345" y="104" text-anchor="middle" fill="#1d4d2e" font-size="12">scrambles within it</text>
+
+      <rect x="470" y="60" width="190" height="60" rx="8" fill="#f6f6f2" stroke="#777"/>
+      <text x="565" y="83" text-anchor="middle" font-weight="700" fill="#333">N1</text>
+      <text x="565" y="101" text-anchor="middle" fill="#333" font-size="12">keeps every neuron's degrees</text>
+
+      <rect x="690" y="75" width="190" height="45" rx="8" fill="#f6f6f2" stroke="#777"/>
+      <text x="785" y="94" text-anchor="middle" font-weight="700" fill="#333">N5</text>
+      <text x="785" y="110" text-anchor="middle" fill="#333" font-size="12">random wiring, same counts</text>
+
+      <rect x="910" y="30" width="180" height="90" rx="8" fill="#fdf7e8" stroke="#c7a21c"/>
+      <text x="1000" y="56" text-anchor="middle" font-weight="700" fill="#5a4600">K per rung</text>
+      <text x="1000" y="76" text-anchor="middle" fill="#5a4600" font-size="12">K random instances of each</text>
+      <text x="1000" y="92" text-anchor="middle" fill="#5a4600" font-size="12">null; the connectome is ranked</text>
+      <text x="1000" y="108" text-anchor="middle" fill="#5a4600" font-size="12">against them. 5 now, 99 planned.</text>
+    </g>
+    <text x="30" y="140" fill="#555" font-size="12">If the connectome beats N1 but not N3c, type-level wiring is enough. If it beats nothing, the wiring adds nothing a matched null lacks. Both are answers.</text>
+  </g>
+
+  <!-- row 3: what ran this weekend (numbers) -->
+  <text x="30" y="540" font-size="16" font-weight="600" fill="#222">3. What ran this weekend, unattended (Friday evening to Sunday noon)</text>
+  <g transform="translate(30,555)" text-anchor="middle">
+    <g><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">15</text><text x="85" y="64" fill="#444" font-size="12">sprints, each with a</text><text x="85" y="76" fill="#444" font-size="11">Fable review and a quality pass</text></g>
+    <g transform="translate(190,0)"><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">738</text><text x="85" y="64" fill="#444" font-size="12">tests passing</text><text x="85" y="76" fill="#444" font-size="11">up from 535 on Friday</text></g>
+    <g transform="translate(380,0)"><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">352</text><text x="85" y="64" fill="#444" font-size="12">closed-loop episodes</text><text x="85" y="76" fill="#444" font-size="11">16 rooms, 11 networks, 2 conditions</text></g>
+    <g transform="translate(570,0)"><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">99</text><text x="85" y="64" fill="#444" font-size="12">null wirings per rung</text><text x="85" y="76" fill="#444" font-size="11">N5, N1, N3c; the registered count</text></g>
+    <g transform="translate(760,0)"><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">15.5</text><text x="85" y="64" fill="#444" font-size="12">GPU-hours on one shared card</text><text x="85" y="76" fill="#444" font-size="11">under a 10 GB cap; 388 GiB on disk</text></g>
+    <g transform="translate(950,0)"><rect width="170" height="80" rx="10" fill="#fff" stroke="#dcdcd6"/><text x="85" y="40" font-size="30" font-weight="700" fill="#1f3a66">0</text><text x="85" y="64" fill="#444" font-size="12">registered results</text><text x="85" y="76" fill="#444" font-size="11">every number is a smoke</text></g>
+  </g>
+
+  <!-- row 4: what the smokes show (traffic lights) -->
+  <text x="30" y="675" font-size="16" font-weight="600" fill="#222">4. What the smokes show (green: as hoped; amber: cannot be read yet; red: fails as set up)</text>
+  <g transform="translate(30,690)" font-size="12">
+    <g><rect width="270" height="112" rx="10" fill="#fff" stroke="#dcdcd6"/><circle cx="22" cy="24" r="9" fill="#b33a3a"/><text x="40" y="28" font-weight="600" fill="#222">Firing regime</text><text x="14" y="52" fill="#444">With the eye input on, the brain does not</text><text x="14" y="68" fill="#444">sit in the target rate band at any setting;</text><text x="14" y="84" fill="#444">the nulls that "pass" do so only where the</text><text x="14" y="100" fill="#444">background drive alone passes.</text></g>
+    <g transform="translate(283,0)"><rect width="270" height="112" rx="10" fill="#fff" stroke="#dcdcd6"/><circle cx="22" cy="24" r="9" fill="#2a7a4b"/><circle cx="46" cy="24" r="9" fill="#c7a21c"/><text x="64" y="28" font-weight="600" fill="#222">Known circuits</text><text x="14" y="52" fill="#444">The rotation circuit responds cleanly on</text><text x="14" y="68" fill="#444">the connectome and not on the nulls.</text><text x="14" y="84" fill="#444">The loom detectors and the giant fibre</text><text x="14" y="100" fill="#444">cannot be credited at this setting.</text></g>
+    <g transform="translate(566,0)"><rect width="270" height="112" rx="10" fill="#fff" stroke="#dcdcd6"/><circle cx="22" cy="24" r="9" fill="#c7a21c"/><text x="40" y="28" font-weight="600" fill="#222">Open loop (the primary test)</text><text x="14" y="52" fill="#444">After the ego-motion correction every</text><text x="14" y="68" fill="#444">network keeps some command information;</text><text x="14" y="84" fill="#444">the connectome keeps the least of 16.</text><text x="14" y="100" fill="#444">Noise terms are as large as the gaps.</text></g>
+    <g transform="translate(849,0)"><rect width="271" height="112" rx="10" fill="#fff" stroke="#dcdcd6"/><circle cx="22" cy="24" r="9" fill="#c7a21c"/><text x="40" y="28" font-weight="600" fill="#222">Closed loop</text><text x="14" y="52" fill="#444">14 of 16 rooms reach the goal region;</text><text x="14" y="68" fill="#444">losing a camera does not hurt because the</text><text x="14" y="84" fill="#444">robot turns less after arriving. At K = 5</text><text x="14" y="100" fill="#444">the comparison separates nothing.</text></g>
+  </g>
+
+  <!-- row 5: fixes and findings -->
+  <g transform="translate(30,815)" font-size="12">
+    <rect width="1120" height="70" rx="10" fill="#f4f1fa" stroke="#6b4fa3"/>
+    <text x="14" y="22" font-weight="600" fill="#3d2a66">Found and fixed along the way</text>
+    <text x="14" y="42" fill="#333">A steering bug (wheel modules spinning at the joint wrap) behind every pose-check failure: fixed, the whole closed-loop chain rerun, picture unchanged.</text>
+    <text x="14" y="60" fill="#333">Two nuisance terms measured: the GPU step's run-to-run rounding (small) and the Poisson kick seed (as large as the gap between rungs). The pSPL score rewards a straighter path.</text>
+  </g>
+
+  <!-- row 6: decisions -->
+  <text x="30" y="920" font-size="16" font-weight="600" fill="#222">5. What has to be decided before the real runs (in the D1 note's order)</text>
+  <g transform="translate(30,935)" font-size="12">
+    <g><rect width="215" height="90" rx="10" fill="#fdf7e8" stroke="#c7a21c"/><text x="12" y="24" font-weight="700" fill="#5a4600" font-size="18">1</text><text x="34" y="24" font-weight="600" fill="#5a4600">The drive and the</text><text x="34" y="40" font-weight="600" fill="#5a4600">operating point</text><text x="12" y="62" fill="#5a4600">which background, which grid,</text><text x="12" y="78" fill="#5a4600">which rate target</text></g>
+    <g transform="translate(226,0)"><rect width="215" height="90" rx="10" fill="#fdf7e8" stroke="#c7a21c"/><text x="12" y="24" font-weight="700" fill="#5a4600" font-size="18">2</text><text x="34" y="24" font-weight="600" fill="#5a4600">The type-level null</text><text x="12" y="46" fill="#5a4600">N3c fails its own change check;</text><text x="12" y="62" fill="#5a4600">N3s and N3t are below the floor:</text><text x="12" y="78" fill="#5a4600">which null fills the slot</text></g>
+    <g transform="translate(452,0)"><rect width="215" height="90" rx="10" fill="#fdf7e8" stroke="#c7a21c"/><text x="12" y="24" font-weight="700" fill="#5a4600" font-size="18">3</text><text x="34" y="24" font-weight="600" fill="#5a4600">Engine step and seed</text><text x="12" y="46" fill="#5a4600">compiled GPU, deterministic, or CPU;</text><text x="12" y="62" fill="#5a4600">fix, average or carry the</text><text x="12" y="78" fill="#5a4600">Poisson seed</text></g>
+    <g transform="translate(678,0)"><rect width="215" height="90" rx="10" fill="#fdf7e8" stroke="#c7a21c"/><text x="12" y="24" font-weight="700" fill="#5a4600" font-size="18">4</text><text x="34" y="24" font-weight="600" fill="#5a4600">K and the scores</text><text x="12" y="46" fill="#5a4600">when to spend K = 99; the readout</text><text x="12" y="62" fill="#5a4600">source and replay length; keep</text><text x="12" y="78" fill="#5a4600">pSPL or add a goal arm</text></g>
+    <g transform="translate(904,0)"><rect width="216" height="90" rx="10" fill="#fdf7e8" stroke="#c7a21c"/><text x="12" y="24" font-weight="700" fill="#5a4600" font-size="18">5</text><text x="34" y="24" font-weight="600" fill="#5a4600">Gates and storage</text><text x="12" y="46" fill="#5a4600">loom controls; the male-CNS</text><text x="12" y="62" fill="#5a4600">mapping rule; 388 of 400 GiB:</text><text x="12" y="78" fill="#5a4600">approve the cleanup</text></g>
+  </g>
+
+  <!-- row 7: where it can go -->
+  <g transform="translate(30,1045)" font-size="12">
+    <rect width="1120" height="110" rx="10" fill="#eef5fb" stroke="#2f6a9a"/>
+    <text x="14" y="24" font-weight="600" fill="#1c3f5c">Where this can go (every branch is a paper by design)</text>
+    <text x="14" y="46" fill="#333">Connectome above its nulls: the exact wiring is an inductive bias for navigation under sensor loss.   Above N1 only: type-level wiring is what matters.</text>
+    <text x="14" y="64" fill="#333">Equivalent within the smallest effect of interest: a registered null result with an effect bound, in line with the field's recent nulls.   Below: inferior, diagnosed by path-length nulls.</text>
+    <text x="14" y="86" fill="#8a2a2a">Already publishable as a tool and a methods note: the open pipeline from connectome to controller, the ladder generators, the nuisance analyses. Paper A target: July 2027.</text>
+    <text x="14" y="102" fill="#777" font-size="11">Smoke means: runs end to end on stand-in settings, outputs recorded, not a result. Numbers trace to docs/decisions/ and docs/status/progress.md.</text>
+  </g>
+</svg>

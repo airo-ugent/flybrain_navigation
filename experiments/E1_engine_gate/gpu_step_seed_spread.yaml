@@ -1,0 +1,60 @@
+# The Poisson seed as a nuisance factor (sprint 22; docs/decisions/wp1-poisson-seed-spread.md): the
+# connectome and one N1 instance (seed 0) on every scene block of the open-loop pilots, through the compiled,
+# graph-captured GPU step at the K = 5 pilot's batch shape (nominal, T4.1, ego/nominal, ego/T4.1), one run
+# per Poisson seed offset, then I, I - I_ego and the leak (b) goal R² as the pilot computes them. Sprint 21
+# (gpu_step_spread.yaml) measured the engine's run-to-run SD; this config measures the seed's. A smoke under
+# the stand-ins, not a gate decision or a registration.
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t seed-spread -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py states --device cuda \
+#       --config experiments/E1_engine_gate/gpu_step_seed_spread.yaml
+#   scripts/polite_run.sh -c 6 -m 32G -g none -- uv run --frozen --extra frontend python -I \
+#       scripts/gpu_step_shape_spread.py report --config experiments/E1_engine_gate/gpu_step_seed_spread.yaml
+run_id: e1-gpu-step-seed-spread
+paper: A
+experiment: E1
+seed: 0                       # unused: the core seed of block i is the material's seed + i + the arm's offset
+engine: torch_csr
+dt: 1.0
+
+# As sprint 21: the sprint 8 pilot config, every block with the five streams; its operating point equals the
+# K = 5 pilot's (checked), and both instances below are in that pilot's list (checked).
+material: experiments/E3_openloop/blocks.yaml
+pilots:
+  s20-b4: data/derived/openloop_pilot/96de8aa9cbfbd787   # the K = 5 pilot with ego streams (read only)
+reference_pilot: s20-b4       # g_fe 0.05 and the teacher labels
+instance: data/derived/ladder/identity/abdbef8fd7035e0b   # the connectome
+networks:
+  N1-8b236d: data/derived/ladder/N1/8b236d4a81471fd0       # N1, ladder seed 0 (its manifest), ties_fixed
+scored: [nominal, T4.1, ego/nominal, ego/T4.1]           # I - I_ego = I(c) - I(ego/c) over the 16 blocks
+# Stored frame features in float16: 4 rows x 18 arms take 4.6 GB (9.1 GB in float32); the effect on I is
+# measured in the record.
+features_dtype: float16
+
+shapes:
+  b4: [[nominal, T4.1, ego/nominal, ego/T4.1]]   # the K = 5 pilot's batch, its stream order
+
+# Arms: per network the unshifted seed (offset 0, the pilots' seed) and eight shifts, offset = 1,000 x k for
+# k = 3 to 10 (continuing sprint 21's 1,000 and 2,000, which ran at b2 and are not repeated; every block's
+# core seed stays distinct across offsets); one run each (the engine SD, 0.0019 on I nominal, is known).
+arms:
+  cuda-b4-con-s0: {shape: b4, device: cuda, seed_offset: 0}
+  cuda-b4-con-s3000: {shape: b4, device: cuda, seed_offset: 3000}
+  cuda-b4-con-s4000: {shape: b4, device: cuda, seed_offset: 4000}
+  cuda-b4-con-s5000: {shape: b4, device: cuda, seed_offset: 5000}
+  cuda-b4-con-s6000: {shape: b4, device: cuda, seed_offset: 6000}
+  cuda-b4-con-s7000: {shape: b4, device: cuda, seed_offset: 7000}
+  cuda-b4-con-s8000: {shape: b4, device: cuda, seed_offset: 8000}
+  cuda-b4-con-s9000: {shape: b4, device: cuda, seed_offset: 9000}
+  cuda-b4-con-s10000: {shape: b4, device: cuda, seed_offset: 10000}
+  cuda-b4-n1-s0: {shape: b4, device: cuda, seed_offset: 0, network: N1-8b236d}
+  cuda-b4-n1-s3000: {shape: b4, device: cuda, seed_offset: 3000, network: N1-8b236d}
+  cuda-b4-n1-s4000: {shape: b4, device: cuda, seed_offset: 4000, network: N1-8b236d}
+  cuda-b4-n1-s5000: {shape: b4, device: cuda, seed_offset: 5000, network: N1-8b236d}
+  cuda-b4-n1-s6000: {shape: b4, device: cuda, seed_offset: 6000, network: N1-8b236d}
+  cuda-b4-n1-s7000: {shape: b4, device: cuda, seed_offset: 7000, network: N1-8b236d}
+  cuda-b4-n1-s8000: {shape: b4, device: cuda, seed_offset: 8000, network: N1-8b236d}
+  cuda-b4-n1-s9000: {shape: b4, device: cuda, seed_offset: 9000, network: N1-8b236d}
+  cuda-b4-n1-s10000: {shape: b4, device: cuda, seed_offset: 10000, network: N1-8b236d}
+
+delta: 0.01                   # Delta of leak check (b), the D2 config's stand-in
+pilot_gap: 0.012              # the largest pilot-to-pilot difference of the connectome's I seen (sprint 20)

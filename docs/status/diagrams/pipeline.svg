@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="400" rx="10" fill="#fbfbf9" stroke="#dcdcd6"/>
+  <text x="20" y="28" font-size="16" font-weight="600" fill="#222">The pipeline: one frozen visual system, one frozen core, one fitted readout, one shared goal controller</text>
+
+  <!-- row 1: perception -->
+  <g>
+    <rect x="20" y="70" width="140" height="70" rx="8" fill="#e8eef9" stroke="#4a6fb3" stroke-width="1.5"/>
+    <text x="90" y="95" text-anchor="middle" font-weight="600" fill="#1f3a66">Four cameras</text>
+    <text x="90" y="113" text-anchor="middle" font-size="12" fill="#1f3a66">fisheyes on the base</text>
+    <text x="90" y="129" text-anchor="middle" font-size="12" fill="#1f3a66">twin now, robot later</text>
+
+    <rect x="172" y="70" width="140" height="70" rx="8" fill="#e8eef9" stroke="#4a6fb3" stroke-width="1.5"/>
+    <text x="242" y="95" text-anchor="middle" font-weight="600" fill="#1f3a66">Eye sampler</text>
+    <text x="242" y="113" text-anchor="middle" font-size="12" fill="#1f3a66">frames onto the fly's</text>
+    <text x="242" y="129" text-anchor="middle" font-size="12" fill="#1f3a66">two eye lattices</text>
+
+    <rect x="324" y="70" width="140" height="70" rx="8" fill="#e8eef9" stroke="#4a6fb3" stroke-width="1.5"/>
+    <text x="394" y="95" text-anchor="middle" font-weight="600" fill="#1f3a66">flyvis optic lobe</text>
+    <text x="394" y="113" text-anchor="middle" font-size="12" fill="#1f3a66">pretrained, frozen</text>
+    <text x="394" y="129" text-anchor="middle" font-size="12" fill="#1f3a66">(Lappalainen 2024)</text>
+
+    <rect x="476" y="70" width="140" height="70" rx="8" fill="#e8eef9" stroke="#4a6fb3" stroke-width="1.5"/>
+    <text x="546" y="95" text-anchor="middle" font-weight="600" fill="#1f3a66">VPN currents</text>
+    <text x="546" y="113" text-anchor="middle" font-size="12" fill="#1f3a66">frozen, hashed</text>
+    <text x="546" y="129" text-anchor="middle" font-size="12" fill="#1f3a66">input map</text>
+
+    <rect x="628" y="55" width="230" height="100" rx="8" fill="#eaf4ea" stroke="#2f7a4a" stroke-width="2"/>
+    <text x="743" y="78" text-anchor="middle" font-weight="600" fill="#1d4d2e">Connectome core</text>
+    <text x="743" y="96" text-anchor="middle" font-size="12" fill="#1d4d2e">male CNS as spiking units</text>
+    <text x="743" y="112" text-anchor="middle" font-size="12" fill="#1d4d2e">frozen wiring, VNC included</text>
+    <text x="743" y="128" text-anchor="middle" font-size="12" fill="#1d4d2e">GPU step, Poisson drive (stand-in)</text>
+    <text x="743" y="146" text-anchor="middle" font-size="12" fill="#8a2a2a">the only part the nulls rewire</text>
+
+    <rect x="870" y="70" width="130" height="70" rx="8" fill="#eaf4ea" stroke="#2f7a4a" stroke-width="1.5"/>
+    <text x="935" y="95" text-anchor="middle" font-weight="600" fill="#1d4d2e">DN pool</text>
+    <text x="935" y="113" text-anchor="middle" font-size="12" fill="#1d4d2e">descending neurons,</text>
+    <text x="935" y="129" text-anchor="middle" font-size="12" fill="#1d4d2e">same cells per rung</text>
+
+    <rect x="1012" y="70" width="148" height="70" rx="8" fill="#fdf0e2" stroke="#c7731c" stroke-width="2"/>
+    <text x="1086" y="95" text-anchor="middle" font-weight="600" fill="#7a4409">Ridge readout</text>
+    <text x="1086" y="113" text-anchor="middle" font-size="12" fill="#7a4409">refit for each network</text>
+    <text x="1086" y="129" text-anchor="middle" font-size="12" fill="#7a4409">on teacher labels</text>
+
+    <line x1="160" y1="105" x2="172" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="312" y1="105" x2="324" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="464" y1="105" x2="476" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="616" y1="105" x2="628" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="858" y1="105" x2="870" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="1000" y1="105" x2="1012" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+
+  <!-- degradation -->
+  <g>
+    <rect x="20" y="172" width="178" height="46" rx="8" fill="#fbe9e9" stroke="#b33a3a" stroke-dasharray="5 3"/>
+    <text x="109" y="191" text-anchor="middle" font-weight="600" fill="#7a2222">Sensor loss, a stand-in</text>
+    <text x="109" y="208" text-anchor="middle" font-size="12" fill="#7a2222">T4.1: front camera off</text>
+    <line x1="60" y1="172" x2="60" y2="142" stroke="#b33a3a" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+
+  <!-- row 2: control -->
+  <g>
+    <rect x="1012" y="192" width="148" height="60" rx="8" fill="#fdf0e2" stroke="#c7731c" stroke-width="1.5"/>
+    <text x="1086" y="216" text-anchor="middle" font-weight="600" fill="#7a4409">Velocity proposal</text>
+    <text x="1086" y="234" text-anchor="middle" font-size="12" fill="#7a4409">v_x and omega</text>
+    <line x1="1086" y1="140" x2="1086" y2="192" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="700" y="192" width="290" height="60" rx="8" fill="#f1f1ee" stroke="#777" stroke-width="1.5"/>
+    <text x="845" y="212" text-anchor="middle" font-weight="600" fill="#333">Goal controller (shared, not trained)</text>
+    <text x="845" y="228" text-anchor="middle" font-size="12" fill="#333">alone gets the waypoint and body twist;</text>
+    <text x="845" y="243" text-anchor="middle" font-size="12" fill="#333">adds the proposal to its own command</text>
+    <line x1="1012" y1="222" x2="990" y2="222" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="420" y="192" width="260" height="60" rx="8" fill="#f1f1ee" stroke="#777" stroke-width="1.5"/>
+    <text x="550" y="212" text-anchor="middle" font-weight="600" fill="#333">Swerve base in the twin</text>
+    <text x="550" y="228" text-anchor="middle" font-size="12" fill="#333">Isaac Sim, 16 rooms with people</text>
+    <text x="550" y="243" text-anchor="middle" font-size="12" fill="#333">(the robot later)</text>
+    <line x1="700" y1="222" x2="680" y2="222" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M420 222 L380 222 L380 160 L120 160 L120 142" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <text x="215" y="182" fill="#555" font-size="11">closed loop: the base moves,</text>
+    <text x="215" y="196" fill="#555" font-size="11">the cameras see the result</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12">
+    <rect x="20" y="300" width="18" height="14" fill="#e8eef9" stroke="#4a6fb3"/><text x="44" y="312" fill="#333">frozen, shared by every network</text>
+    <rect x="250" y="300" width="18" height="14" fill="#eaf4ea" stroke="#2f7a4a"/><text x="274" y="312" fill="#333">the connectome (or a null wiring of it)</text>
+    <rect x="545" y="300" width="18" height="14" fill="#fdf0e2" stroke="#c7731c"/><text x="569" y="312" fill="#333">fitted: the only trained part, refit for each network</text>
+    <rect x="935" y="300" width="18" height="14" fill="#f1f1ee" stroke="#777"/><text x="959" y="312" fill="#333">shared control and simulation</text>
+    <text x="20" y="345" fill="#333">Open loop: recorded streams replayed through the top row, the readout refit, information retained measured (no robot motion).</text>
+    <text x="20" y="365" fill="#333">Closed loop: the whole figure runs in lockstep inside Isaac Lab; the readout plus the goal controller steer the base; scored by pSPL.</text>
+    <text x="20" y="385" fill="#8a2a2a">Stand-ins for open decisions: the Poisson background, the GPU step, the linear goal law, T4.1 as the one condition. Nothing is registered yet.</text>
+  </g>
+</svg>

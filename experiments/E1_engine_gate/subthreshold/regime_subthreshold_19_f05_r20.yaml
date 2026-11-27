@@ -1,0 +1,43 @@
+# The front-end-on regime check at 19 per rung at the candidate sub-threshold point of PI decision 58 of
+# 2026-10-19 (a sub-threshold background, a plan change; record docs/decisions/wp1-subthreshold-drive.md):
+# g_fe 0.05, gain 0.06875 mV, Poisson kicks of 0.5 of the 7 mV from rest to threshold at 20 Hz, the one point
+# of the candidate run (experiments/E1_engine_gate/subthreshold/regime_subthreshold_g005.yaml, output
+# E1_regime_check/ef03794397b01b9e) that passed decision 20's criterion on the connectome and on seeds 2 and 4
+# of N5 and N3c. A candidate, not a decided point and not the registration: every number a smoke until the
+# registration note is filed. Form: regime_registered_19.yaml but for run_id, gains_mv (the decided gain
+# only), rates_hz and kick_fracs. The drive-only comparison grid is the full-kick one (no sub-threshold
+# drive-only grid exists). Run (about 10 min on the card), GPU 0 lock taken first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t regime-sub-19 -- uv run --frozen --extra frontend \
+#       python -I scripts/run_regime_check.py frontend --config experiments/E1_engine_gate/subthreshold/regime_subthreshold_19_f05_r20.yaml
+run_id: e1-regime-subthreshold-19-f05-r20-smoke
+paper: A
+experiment: E1
+seed: 0                       # the one registered Poisson kick seed of the run (decision 3)
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+step: deterministic           # PI decision 3: bit-reproducible at any batch shape
+weights_variant: all          # no synapse threshold (PI decision 11)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; VPN order, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 10.0]          # every superclass (PI decision 20; was 0.5 to 5 Hz under decision 1)
+gains_mv: [0.06875]           # the decided gain (decision 20)
+rates_hz: [20.0]              # the candidate rate (the only one passing in the 2-per-rung run of 2026-10-19 11:12)
+kick_fracs: [0.5]             # the candidate kick: 0.5 of the 7 mV from rest to threshold (3.5 mV; Shiu's kick is 17.19 mV here)
+warmup_ms: 200.0              # under the frame before the window
+record_ms: 2000.0             # 100 frames of 20 ms
+echo_window_ms: 1000.0        # from the start of the run, warm-up included
+
+instances:
+  tie_rule: ties_fixed        # PI decision 11
+  rungs: [identity, N5, N1, N3c]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+# Nominal front-end currents (I_k / g_fe) of episodes e00 and e01; frames 500 to 599 (10 to 12 s, mid-route).
+caches:
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e00/nominal
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e01/nominal
+first_frame: 500
+g_fe: 0.05                    # the decided g_fe (PI decision 20; was 0.0125 under decision 1)
+
+# The drive-only grid of the same instances (regime_check_19.yaml, 500 ms recorded, CPU).
+drive_only_results: data/derived/E1_regime_check/2a19c51dce393345/results.yaml

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" font-family="system-ui, sans-serif" font-size="13">
+  <rect width="1180" height="470" rx="10" fill="#fbfbf9" stroke="#dcdcd6"/>
+  <text x="20" y="28" font-size="16" font-weight="600" fill="#222">The structure ladder: the same cells and the same input map, the core wiring scrambled a little more on each rung down</text>
+
+  <!-- rails -->
+  <line x1="120" y1="60" x2="120" y2="290" stroke="#999" stroke-width="4"/>
+  <line x1="600" y1="60" x2="600" y2="290" stroke="#999" stroke-width="4"/>
+
+  <!-- rungs -->
+  <g>
+    <rect x="120" y="60" width="480" height="44" rx="6" fill="#eaf4ea" stroke="#2f7a4a" stroke-width="2"/>
+    <text x="135" y="79" font-weight="600" fill="#1d4d2e">Connectome (identity)</text>
+    <text x="135" y="96" font-size="12" fill="#1d4d2e">the real wiring; one network, ranked against each rung's K instances</text>
+
+    <rect x="120" y="118" width="480" height="44" rx="6" fill="#f3f7f3" stroke="#2f7a4a"/>
+    <text x="135" y="137" font-weight="600" fill="#1d4d2e">N3c, the type-level rung (stand-in for that slot)</text>
+    <text x="135" y="154" font-size="12" fill="#1d4d2e">swaps edges only inside (pre class, post class, sign, side) blocks</text>
+
+    <rect x="120" y="176" width="480" height="44" rx="6" fill="#f6f6f2" stroke="#777"/>
+    <text x="135" y="195" font-weight="600" fill="#333">N1, degree-preserving</text>
+    <text x="135" y="212" font-size="12" fill="#333">swaps endpoints; keeps each neuron's degrees and in-strength per sign</text>
+
+    <rect x="120" y="234" width="480" height="44" rx="6" fill="#f6f6f2" stroke="#777"/>
+    <text x="135" y="253" font-weight="600" fill="#333">N5, random wiring</text>
+    <text x="135" y="270" font-size="12" fill="#333">redraws every edge; keeps counts, the sign ratio, in-strength per sign</text>
+  </g>
+
+  <!-- how much of the wiring moves -->
+  <g>
+    <text x="640" y="79" font-weight="600" fill="#222">How much of the effective input-to-DN weight each rung moves</text>
+    <text x="640" y="97" fill="#555" font-size="12">changed share at 99 per rung, relative to the connectome's total (a smoke)</text>
+    <rect x="640" y="118" width="20" height="18" fill="#f3f7f3" stroke="#2f7a4a"/><text x="668" y="132" fill="#333">N3c about 0.83; clears the floor, fails its own 90% change check</text>
+    <rect x="640" y="140" width="124" height="8" fill="#2f7a4a" opacity="0.5"/>
+    <rect x="640" y="176" width="20" height="18" fill="#f6f6f2" stroke="#777"/><text x="668" y="190" fill="#333">N1 about twice the total; passes its check</text>
+    <rect x="640" y="198" width="284" height="8" fill="#777" opacity="0.5"/>
+    <rect x="640" y="234" width="20" height="18" fill="#f6f6f2" stroke="#777"/><text x="668" y="248" fill="#333">N5 about three times the total</text>
+    <rect x="640" y="256" width="443" height="8" fill="#777" opacity="0.5"/>
+    <text x="640" y="280" fill="#333" font-size="12">The ladder asks which level of structure matters. Above N1 but not above N3c</text>
+    <text x="640" y="296" fill="#333" font-size="12">reads "exceeds degree-level, not type-level structure"; equivalent to every rung</text>
+    <text x="640" y="312" fill="#333" font-size="12">reads as a null result with an effect bound. The floor: a rung must move 30%.</text>
+  </g>
+
+  <text x="20" y="348" fill="#555" font-size="12">Other rungs in the plan: N3s, N3t (finer type levels; below the floor here), N4, N4s (path length), N9 (canonical circuit),</text>
+  <text x="20" y="364" fill="#555" font-size="12">N2 (weight shuffle), N6 (no core: the front end alone), N8 (lesions, Paper C), N7 (the same ladder on FlyWire).</text>
+
+  <!-- K -->
+  <g>
+    <rect x="20" y="378" width="1140" height="76" rx="8" fill="#fdf7e8" stroke="#c7a21c"/>
+    <text x="35" y="400" font-weight="600" fill="#5a4600">K = instances per rung. The test ranks the one connectome against the rung's K draws.</text>
+    <text x="35" y="420" fill="#5a4600">K = 2: machinery only.  K = 5 (this weekend): descriptive, enough to see the noise terms and that nothing separates yet.</text>
+    <text x="35" y="440" fill="#5a4600">K = 99 open loop; closed loop the first 49 by seed of N1 and the type-level rung (docs/04). The ladder exists at 99; its activity runs wait for section 4.</text>
+  </g>
+</svg>

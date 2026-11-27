@@ -1,0 +1,38 @@
+# PI decision 1 of 2026-10-12 (docs/decisions/pi-decisions-2026-10-12.md; not yet the OSF registration, every
+# number a smoke until the registration note is filed): the coarse pass of the front-end-on g_fe sweep
+# (docs/decisions/wp1-operating-point-sweep.md). regime_frontend_19.yaml on the connectome and seeds 0 to 2
+# of N5, N1 and N3c, at g_fe 0.035, on the deterministic GPU step (PI decision 3). Same 24-point drive grid,
+# currents, windows and rules; the operating point is chosen by the registered criterion applied to every
+# network alike (docs/06 principle 6).
+# Run with scripts/run_regime_check.py frontend --config <this file> under polite_run -g 0.
+run_id: e1-fe-sweep-coarse-g035
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+step: deterministic           # PI decision 3: bit-reproducible at any batch shape
+weights_variant: all          # no synapse threshold (PI decision 11)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; VPN order, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 5.0]           # the registered band (PI decision 1)
+gains_mv: [0.06875, 0.1375, 0.275, 0.55]   # the registered gain axis
+rates_hz: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0]  # Poisson background into every core neuron
+warmup_ms: 200.0              # under the frame before the window
+record_ms: 2000.0             # 100 frames of 20 ms
+echo_window_ms: 1000.0        # from the start of the run, warm-up included
+
+instances:
+  tie_rule: ties_fixed
+  rungs: [identity, N5, N1, N3c]
+  seeds: [0, 1, 2]
+
+# Nominal front-end currents (I_k / g_fe) of episodes e00 and e01; frames 500 to 599 (10 to 12 s, mid-route).
+caches:
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e00/nominal
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e01/nominal
+first_frame: 500
+g_fe: 0.035                    # the sweep axis (0.05 was the sprint 8 stand-in)
+
+# The drive-only grid of the same instances (regime_check_19.yaml, 500 ms recorded, CPU).
+drive_only_results: data/derived/E1_regime_check/2a19c51dce393345/results.yaml

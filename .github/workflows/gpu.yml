@@ -1,0 +1,18 @@
+# GPU tier on the self-hosted runner, nightly (docs/06 section 5). DISABLED until a runner exists:
+# the job is gated on the repository variable GPU_RUNNER_ENABLED == 'true'. Never runs on pull requests,
+# because a pull request from a fork could run code on a self-hosted runner. Not part of a public export.
+name: gpu-nightly
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gpu:
+    if: vars.GPU_RUNNER_ENABLED == 'true'
+    runs-on: [self-hosted, linux, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - run: uv sync --frozen --extra dev --extra reference
+      - run: FLYBRAIN_GPU_TESTS=1 uv run --frozen pytest tests/gpu

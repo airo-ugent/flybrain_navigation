@@ -1,0 +1,23 @@
+# E1 item 5, the D1 engine row: qRTF of the full male-cns core (torch CSR) on the workstation GPU, without
+# the front end's own cost and without I/O to the simulator. Run with
+# scripts/run_regime_check.py qrtf (see its docstring), GPU through polite_run -g.
+run_id: e1-qrtf-gpu
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0                       # nominal; the timed steps are dts
+weights_variant: all
+device: cuda
+# Operating points [design]: the CPU bench point (Shiu gain, 1.1 x threshold constant drive, about
+# 34 Hz mean, the costly end), the constant grid's best point, and a low-rate Poisson background point.
+points:
+  - {drive: constant, gain_mv: 0.275, value: 7.7}
+  - {drive: constant, gain_mv: 0.06875, value: 7.14}
+  - {drive: poisson, gain_mv: 0.06875, value: 1.0}
+dts: [0.1, 1.0]
+batches: [1, 8]
+warmup_ms: 100.0              # untimed (CUDA start-up, the random initial state)
+model_ms: 1000.0              # timed, model time (s = 1)
+frame_ms: 20.0                # front-end frame: the held current changes every 20 ms (D1 chain)
+fe_current_sd_mv: 1.0         # SD of the random held VPN current entering g through the 5 ms filter

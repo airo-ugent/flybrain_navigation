@@ -1,0 +1,31 @@
+# Written by scripts/fetch_data.py; re-check with scripts/verify_hashes.py.
+# Restricted YAML: every value is a JSON literal.
+dataset: "flyvis"
+version: "v1.2.0"
+source: "github.com/TuragaLab/flyvis tag v1.2.0; pretrained ensemble on Google Drive folder 15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj, the route of flyvis_cli/download_pretrained_models.py (Drive API v3, the API key shipped in that file is read at fetch time and not stored here)"
+source_url: "https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj"
+licence: "MIT"
+licence_url: "https://github.com/TuragaLab/flyvis/blob/92b3845cc426dd309a1a0e1b3890156c42e14021/license"
+commit: "92b3845cc426dd309a1a0e1b3890156c42e14021"
+fetched: "2026-10-07T09:04:44+00:00"
+fetched_by: "scripts/fetch_data.py on mammoet"
+local_dir: "raw/flyvis/v1.2.0"
+file_count: 3
+total_bytes: 3567244
+notes: "Archives kept as fetched (not unpacked); results_pretrained_models.zip holds the pretrained ensembles. Upstream SHA-256 also hard-coded in the flyvis source."
+files:
+  - path: "raw/flyvis/v1.2.0/license.txt"
+    url: "https://www.googleapis.com/drive/v3/files/1zSWFesiLXc2Q7uoa7O6YEpJ-iIQgj98Q?alt=media"
+    bytes: 1146
+    sha256: "1e0e24112aaccf40ab3c8fd78688628c73da5031d1d9aa4f890558a748e84f41"
+    upstream_checksum: "sha256:1e0e24112aaccf40ab3c8fd78688628c73da5031d1d9aa4f890558a748e84f41"
+  - path: "raw/flyvis/v1.2.0/results_pretrained_models.zip"
+    url: "https://www.googleapis.com/drive/v3/files/13cJr2nMn89j-jBAd5RduYRJpBcXwoNrC?alt=media"
+    bytes: 3417042
+    sha256: "71c78d4070556a536b13b23ee3139cd2788aa2a9d07d430a223b4edead281db1"
+    upstream_checksum: "sha256:71c78d4070556a536b13b23ee3139cd2788aa2a9d07d430a223b4edead281db1"
+  - path: "raw/flyvis/v1.2.0/results_umap_and_clustering.zip"
+    url: "https://www.googleapis.com/drive/v3/files/1hwESBBOI6380FyZR_vNYdmHV-dnCOUYR?alt=media"
+    bytes: 149056
+    sha256: "6300ec1e678cde4d95300ac88e697b75fda32f6404ebe9a50f71e9f653aa9b19"
+    upstream_checksum: "sha256:6300ec1e678cde4d95300ac88e697b75fda32f6404ebe9a50f71e9f653aa9b19"

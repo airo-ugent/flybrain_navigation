@@ -1,0 +1,74 @@
+# The twelve-room open-loop read at the candidate sub-threshold point of PI decision 58 of 2026-10-19
+# (record docs/decisions/wp1-subthreshold-drive.md): g_fe 0.05, gain 0.06875 mV, Poisson kicks of 0.5 of
+# the 7 mV from rest to threshold at 20 Hz (the one candidate point passing decision 20 on 2026-10-19,
+# E1_regime_check/ef03794397b01b9e). The form of experiments/E3_openloop/oppoint/oppoint_g005_d1.yaml (the
+# room set "twelve" of the timing batch 20261016T083157Z, nominal and T4.2 with their ego re-renders) but
+# for run_id, drive_hz, kick_frac and one N1 instance added (c11471, seed 2, the median K = 5 N1 instance on
+# raw I in wp3-t1-pilot-k5.md), so the table reads connectome against N5, N1, N3c and N6 (the front end
+# alone, computed by the pilot) on I and I minus I_ego. A diagnostic of the candidate point, not a pilot
+# of record; every number a smoke until the registration note is filed. Run (about an hour on a shared
+# card), GPU 0 lock taken first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t pilot-sub -- uv run --frozen --extra frontend python -I \
+#       scripts/run_openloop_pilot.py --config experiments/E3_openloop/subthreshold/twelve_f05_r20.yaml
+run_id: e3-subthreshold-twelve-f05-r20-smoke
+paper: A
+experiment: E3
+seed: 0
+engine: torch_csr
+dt: 1.0
+step: deterministic
+device: cuda
+episodes:
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e08
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e00
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e01
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e04
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e06
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e07
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e10
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e11
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e12
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e13
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e14
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e15
+shifted: []
+ego:
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e08-ego-of-20261016T083157Z-e08
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e00-ego-of-20261016T083157Z-e00
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e01-ego-of-20261016T083157Z-e01
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e04-ego-of-20261016T083157Z-e04
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e06-ego-of-20261016T083157Z-e06
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e07-ego-of-20261016T083157Z-e07
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e10-ego-of-20261016T083157Z-e10
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e11-ego-of-20261016T083157Z-e11
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e12-ego-of-20261016T083157Z-e12
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e13-ego-of-20261016T083157Z-e13
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e14-ego-of-20261016T083157Z-e14
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e15-ego-of-20261016T083157Z-e15
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:
+  nominal: null
+  T4.2:
+  - C01
+  - C03
+weights_variant: all
+instances:
+- data/derived/ladder/identity/abdbef8fd7035e0b
+- data/derived/ladder/N5/1c555d1d29e6fced
+- data/derived/ladder/N1/c11471884d0c87ec
+- data/derived/ladder/N3c/3dc1cbc06e4b8c30
+gain_mv: 0.06875
+drive_hz: 20.0
+kick_frac: 0.5
+warmup_ms: 300.0
+s: 1.0
+g_fe_target_hz: 30.0
+g_fe_grid:
+- 0.05
+teacher_seeds:
+- 0
+- 1
+label_lag_steps: 0
+baselines: []

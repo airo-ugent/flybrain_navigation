@@ -1,0 +1,104 @@
+# E3 open-loop pilot at K = 5 on T1 streams at the candidate sub-threshold point (PI decisions 58, 61 and 62 of
+# 2026-10-19; records docs/decisions/wp1-subthreshold-drive.md and wp3-subthreshold-point.md): the form of
+# experiments/E3_openloop/pilot_t1_k5_ego.yaml (the connectome against seeds 0 to 4 of N5, N1 and N3c, N6 beside
+# them; the sixteen-room timing batch 20261016T083157Z and its ego re-render 20261016T112003Z; conditions nominal
+# and the camera losses T4.1 to T4.3 applied offline) but for run_id, drive_hz and kick_frac: g_fe 0.05, gain
+# 0.06875 mV, Poisson kicks of 0.5 of the rest-to-threshold distance at 20 Hz, the one candidate point passing
+# decision 20 at 2 per rung (it fails at 19 per rung by one N1 instance, recorded with that caveat, decision 62).
+# A smoke, not a result, and the point is a candidate: every number is a smoke until the registration note is
+# filed. Run (decision 61; about 12 h on a quiet card, 25 to 35 h shared), GPU 0 lock taken first:
+#   scripts/polite_run.sh -c 8 -m 96G -g 0 -t t1pilot-sub -- uv run --frozen --extra frontend python -I \
+#       scripts/run_openloop_pilot.py --config experiments/E3_openloop/subthreshold/pilot_t1_k5_ego_f05_r20.yaml
+run_id: e3-openloop-t1-k5-ego-subthreshold-f05-r20-smoke
+paper: A
+experiment: E3
+seed: 0                       # the one Poisson kick seed (decision 3, not yet registered); block i uses seed + i
+engine: torch_csr
+dt: 1.0                       # ms (docs/05 1.2)
+step: deterministic           # PI decision 3: the uncompiled deterministic GPU step
+device: cuda                  # one chunk per 20 ms frame
+
+# Scene blocks: one nominal T1 episode each (16 rooms, training seeds 1,000,000 to 1,000,015, up to 90 s).
+episodes:
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e00
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e01
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e02
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e03
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e04
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e05
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e06
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e07
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e08
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e09
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e10
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e11
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e12
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e13
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e14
+  - data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e15
+shifted: []                   # no render condition (T4.7, T4.8): none rendered on T1
+# The ego-motion-only re-renders (clutter and people hidden; t1_batch.py --ego), paired by episode_seed.
+ego:
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e00-ego-of-20261016T083157Z-e00
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e01-ego-of-20261016T083157Z-e01
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e02-ego-of-20261016T083157Z-e02
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e03-ego-of-20261016T083157Z-e03
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e04-ego-of-20261016T083157Z-e04
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e05-ego-of-20261016T083157Z-e05
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e06-ego-of-20261016T083157Z-e06
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e07-ego-of-20261016T083157Z-e07
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e08-ego-of-20261016T083157Z-e08
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e09-ego-of-20261016T083157Z-e09
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e10-ego-of-20261016T083157Z-e10
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e11-ego-of-20261016T083157Z-e11
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e12-ego-of-20261016T083157Z-e12
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e13-ego-of-20261016T083157Z-e13
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e14-ego-of-20261016T083157Z-e14
+  - data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e15-ego-of-20261016T083157Z-e15
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:                   # condition -> lost cameras (docs/04 1.7; docs/05 2.8), on nominal and ego renders
+  nominal: null
+  T4.1: C01                   # front
+  T4.2: [C01, C03]            # front and left
+  T4.3: [C01, C03, C04]       # three, rear kept
+
+# Instances: ladder/0.3, ties_fixed (decision 11): the identity (the connectome, listed first; g_fe is set on
+# the VPN-to-VPN interface block, read from the first listed instance) and seeds 0 to 4 of N5, N1 and N3c,
+# the arms of closed_loop_k5_registered.yaml.
+weights_variant: all          # no synapse threshold (decision 11)
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N5/a9f549648f7e40d5
+  - data/derived/ladder/N5/695045d3bf22fafb
+  - data/derived/ladder/N5/1c555d1d29e6fced
+  - data/derived/ladder/N5/bc57d59a7a362bc2
+  - data/derived/ladder/N5/46984d959c54bee8
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N1/af82dc0027836858
+  - data/derived/ladder/N1/c11471884d0c87ec
+  - data/derived/ladder/N1/e9af504248e4542d
+  - data/derived/ladder/N1/95ca00ab4a416b1c
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+  - data/derived/ladder/N3c/6b2b2ce3aa42bd2b
+  - data/derived/ladder/N3c/f8fe9ca7a9475f22
+  - data/derived/ladder/N3c/02df611aed5c0077
+  - data/derived/ladder/N3c/3dc1cbc06e4b8c30
+
+# Operating point (decisions 1 and 20): Poisson background 1 Hz at 0.06875 mV into every core neuron.
+gain_mv: 0.06875
+drive_hz: 20.0                # the candidate sub-threshold rate (decision 62)
+kick_frac: 0.5                # each kick 0.5 of the 7 mV from rest to threshold (3.5 mV), decision 58; Shiu's kick is 17.19 mV here
+warmup_ms: 300.0              # under the grey steady-state currents
+s: 1.0                        # decision 10
+
+# g_fe fixed at decision 20's 0.05 by a one-point grid; the target is then without effect (kept at 30 Hz).
+g_fe_target_hz: 30.0
+g_fe_grid: [0.05]
+
+teacher_seeds: [0, 1]         # labels from seed 0; seed 1 for the noise ceiling
+label_lag_steps: 0            # stand-in until E1 measures the lag (docs/04 1.13)
+baselines: []                 # N6 always; no other baseline
+# replay_s unset: every instance runs all 16 blocks (up to 1,440 s; decision 15's 1,800 s is the K = 19 figure)

@@ -1,0 +1,31 @@
+# Handicap and its null calibration (docs/04 E3 step 4; docs/06 section 6 nominal_matched.py).
+# Skeleton, nothing registered. Smoke of the D2 shape on simulated replay only.
+
+band:
+  rule: "docs/04 E3 step 3: Deming adjustment within the rung's 5th to 95th nominal percentile; the handicap applies outside it"
+  value: {low_pct: 5, high_pct: 95}
+  status: plan
+deming_error_ratio:
+  rule: "docs/04 E3 step 3: error-variance ratio from the D2 test-retest reliability; quadratic as sensitivity"
+  value: {ratio: 1.147, split_half_reliability: {I_deg: 0.211, I_nom: 0.772}, instance_variance: {I_deg: 2.16e-5, I_nom: 6.54e-5}}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) (K = 2 per rung)"
+handicap:
+  rule: "docs/04 E3 step 4: Gaussian noise on the standardised DN features, set on nominal training blocks; DN subsampling as sensitivity and fallback"
+  value: {primary: gaussian_feature_noise, fallback: dn_subsampling, grid: {gaussian_sd: [0, 0.25, 0.5, 1, 2, 4, 8], subsample_share: [0, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99]}, level: null}
+  status: "grid [stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md); level [not measured: needs a passing calibration]"
+calibration_down:
+  rule: "docs/04 E3 step 4: the four highest-nominal pilot instances per rung, handicapped to their rung median, average an I_deg percentile of 0.5 +- 0.1 (design)"
+  value: {n_instances: 4, target_pct: 0.5, tolerance: 0.1, result: {k_used: 1, gaussian: {N5: 0.0, N1: 0.0, N3c: 0.0}, subsample: {N5: 0.0, N1: 0.0, N3c: 1.0}}}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) with one instance per rung (K = 2); the plan's four [not measured: needs 19 pilot instances per rung with states]"
+calibration_up:
+  rule: "docs/04 E3 step 4: the four lowest-nominal pilot instances, ranked against median instances handicapped to their level, average a percentile of 0.5 +- 0.1 (design); read as: each lowest against the rung instances whose I_nom is above its own (analysis.handicap.calibration), so no unhandicapped lower instance enters the comparison set (a reading; the PI may restrict it to median instances)"
+  value: {n_instances: 4, target_pct: 0.5, tolerance: 0.1, result: {k_used: 1, gaussian: {N5: 1.0, N1: 1.0, N3c: 1.0}, subsample: {N5: 1.0, N1: 1.0, N3c: 1.0}}}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md) with one instance per rung; the plan's four [not measured: needs 19 pilot instances per rung with states]"
+decides:
+  rule: "docs/04 E3 step 4: the nominal-matched test decides only if both directions pass; noise first, then subsampling; with both failing a rung outside the band is unresolved"
+  value: {gaussian: fails, subsample: fails, outside_band: unresolved}
+  status: "[stand-in] sprint 11 task 2 (D2-pilot f0ed2ec46b41453d967e57a187352782, D2_pilot_stats/126768f71def861a; wp3-d2-stats.md): both forms fail every rung at k = 1; percentiles of one instance against one can only be 0 or 1"
+closed_loop_level:
+  rule: "docs/04 E3 closed-loop criterion: outside the band, the registered open-loop handicap level; each instance's drop from nominal reported beside it"
+  value: null
+  status: "[not measured: needs handicap.level]"

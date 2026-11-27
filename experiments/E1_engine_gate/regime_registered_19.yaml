@@ -1,0 +1,50 @@
+# The front-end-on regime check at 19 per rung at the operating point of PI decision 20 of 2026-10-13
+# (docs/decisions/pi-decisions-2026-10-12.md; record docs/decisions/wp1-relaxed-point.md), which moves the
+# point of decision 1 (g_fe 0.0125, docs/decisions/wp1-operating-point-sweep.md) to g_fe 0.05, Poisson gain
+# 0.06875 mV, rate 1 Hz, deterministic GPU step (decision 3), under the relaxed regime criterion: band 0.5
+# to 10 Hz for every superclass (80% in band kept) and under 2% of core neurons above 100 Hz (the bar in
+# flybrain/core/criteria.py). A decision, not yet the OSF registration: every number this run gives is a
+# smoke until the registration note is filed. Two caveats for the note: (1) the relaxed criterion: the
+# registered one (0.5 to 5 Hz, under 1%) fails the connectome at g_fe 0.05 (19 of 25 in band, 1.65% above
+# 100 Hz in the sweep), the relaxed one passes it (22 of 25, 1.65%) with the VPNs about 18 Hz (18.3 Hz on
+# the connectome) and the efferent-ascending superclass about 23 Hz out of band; (2) the point is still a
+# drive-alone pass: in the sweep the Poisson drive plus the front end, no recurrence, gave 23 of 25 in the
+# 0.5 to 5 Hz band and 0.83% above 100 Hz at g_fe 0.05 (wp1-operating-point-sweep.md), which the wider band
+# and the higher bar keep passing; 89 to 92% of neurons fired at the drive-alone rate there (best points).
+# Form: regime_fe_sweep_19.yaml (the sweep's confirmation, run from a dirty tree) but for run_id, band_hz
+# and g_fe: docs/04 E1 item 4 applies the criterion over the gain-drive grid, so the 24-point grid stays and
+# the decided point is read from it (0.06875 mV, 1 Hz). Listed in docs/decisions/wp1-registered-point-configs.md.
+# Run (sprint 27; about 2.5 GPU-hours on the shared card), GPU 0 lock taken first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t regime-registered-19 -- uv run --frozen --extra frontend \
+#       python -I scripts/run_regime_check.py frontend --config experiments/E1_engine_gate/regime_registered_19.yaml
+run_id: e1-regime-registered-19-smoke
+paper: A
+experiment: E1
+seed: 0                       # the one registered Poisson kick seed of the run (decision 3)
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+step: deterministic           # PI decision 3: bit-reproducible at any batch shape
+weights_variant: all          # no synapse threshold (PI decision 11)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; VPN order, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 10.0]          # every superclass (PI decision 20; was 0.5 to 5 Hz under decision 1)
+gains_mv: [0.06875, 0.1375, 0.275, 0.55]   # the registered gain axis; the decided gain is 0.06875
+rates_hz: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0]  # Poisson background into every core neuron; the decided rate is 1
+warmup_ms: 200.0              # under the frame before the window
+record_ms: 2000.0             # 100 frames of 20 ms
+echo_window_ms: 1000.0        # from the start of the run, warm-up included
+
+instances:
+  tie_rule: ties_fixed        # PI decision 11
+  rungs: [identity, N5, N1, N3c]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+# Nominal front-end currents (I_k / g_fe) of episodes e00 and e01; frames 500 to 599 (10 to 12 s, mid-route).
+caches:
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e00/nominal
+  - data/derived/frontend_cache/68d9cf1e77830221/20261009T083448Z-e01/nominal
+first_frame: 500
+g_fe: 0.05                    # the decided g_fe (PI decision 20; was 0.0125 under decision 1)
+
+# The drive-only grid of the same instances (regime_check_19.yaml, 500 ms recorded, CPU).
+drive_only_results: data/derived/E1_regime_check/2a19c51dce393345/results.yaml

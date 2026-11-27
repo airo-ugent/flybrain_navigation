@@ -1,0 +1,2992 @@
+# E1 "fraction reproduced on v783" (docs/04 E1 gate table): the 164 experimentally tested predictions of
+# Shiu et al. 2024, Nature 634:210-219, doi:10.1038/s41586-024-07763-9 ("Across 164 predictions we were able
+# to test empirically, 91% were consistent", Discussion; Supplementary Tables 9 and 10).
+# Sources: the publisher's Supplementary Tables (data/manifests/shiu_paper_supplement.yaml, XLSX sha256
+# 6922e16825aa0c92a28e2a634b073dcad7641e9c9283c4b9d8ee1e34e6d9b8d9, CC BY 4.0) and the pinned Shiu code
+# (data/raw/shiu_model/91bdd1e7.../figures.ipynb id lists; sez_neurons.pickle read by opcode, not unpickled).
+# Curation, rules and every [verify]: docs/decisions/wp1-shiu-predictions.md.
+#
+# Neuron ids are FlyWire root ids as Shiu gives them (v630). Ids absent from v783 are replaced through
+# id_map_v630_to_v783 (connectivity fingerprint between Shiu's v630 and v783 tables: cosine over synapse
+# counts to and from partners present in both versions, candidates new in v783, accepted at cosine >= 0.95
+# with a unique target); ids neither present nor mapped are dropped and reported by the run.
+#
+# A prediction compares the per-trial rate of `readout` (mean over its neurons) in `condition` with the rate
+# of `baseline_readout` (default: the readout) in `baseline` (paired by trial seed). Call (scoring below):
+# up if the sign test says increase and the mean difference exceeds up_hz (default 0); down if it says
+# decrease and test mean <= down_ratio x baseline mean and <= down_hz (defaults: no bound); else none.
+# Reproduced: call == expect. `expect` is the published experimental outcome; shiu_v630 is Shiu's model call
+# (correct: matches the experiment; 150 of 164, Supplementary Table 10). Rates in Hz, Poisson drive.
+# Stand-ins (open PI decisions) touching this file: Shiu's signs for the replication; nothing else here.
+scoring:
+  test: two-sided sign test over paired trials, ties dropped
+  alpha: 0.05
+id_map_v630_to_v783:
+  720575940608901897: {v783: 720575940622361270, cosine: 1.0, second_cosine: 0.3225}
+  720575940610056772: {v783: 720575940626798736, cosine: 0.9991, second_cosine: 0.3602}
+  720575940610690372: {v783: 720575940633941293, cosine: 1.0, second_cosine: 0.35}
+  720575940611163610: {v783: 720575940644473760, cosine: 0.9997, second_cosine: 0.4232}
+  720575940612107673: {v783: 720575940612991381, cosine: 1.0, second_cosine: 0.2179}
+  720575940613043939: {v783: 720575940637321079, cosine: 0.9994, second_cosine: 0.2515}
+  720575940613735391: {v783: 720575940624010339, cosine: 0.9992, second_cosine: 0.8213}
+  720575940614223154: {v783: 720575940629987587, cosine: 0.999, second_cosine: 0.4551}
+  720575940614897458: {v783: 720575940633968045, cosine: 1.0, second_cosine: 0.4967}
+  720575940616172033: {v783: 720575940633571020, cosine: 1.0, second_cosine: 0.4517}
+  720575940616623590: {v783: 720575940639142116, cosine: 0.9967, second_cosine: 0.3564}
+  720575940616648251: {v783: 720575940641689040, cosine: 1.0, second_cosine: 0.4269}
+  720575940616857174: {v783: 720575940610482883, cosine: 0.9983, second_cosine: 0.1998}
+  720575940616921629: {v783: 720575940624991495, cosine: 0.9983, second_cosine: 0.2175}
+  720575940617563577: {v783: 720575940612963570, cosine: 0.9999, second_cosine: 0.196}
+  720575940618299216: {v783: 720575940628031896, cosine: 0.9998, second_cosine: 0.7227}
+  720575940618600651: {v783: 720575940619072513, cosine: 1.0, second_cosine: 0.3435}
+  720575940618864725: {v783: 720575940633195148, cosine: 0.9856, second_cosine: 0.9034}
+  720575940618926757: {v783: 720575940635954879, cosine: 0.9926, second_cosine: 0.6215}
+  720575940619048827: {v783: 720575940628743752, cosine: 0.999, second_cosine: 0.319}
+  720575940619196848: {v783: 720575940610499523, cosine: 0.9996, second_cosine: 0.5509}
+  720575940619455879: {v783: 720575940623137818, cosine: 0.9939, second_cosine: 0.9454}
+  720575940619462128: {v783: 720575940627806616, cosine: 1.0, second_cosine: 0.7602}
+  720575940619985243: {v783: 720575940632998028, cosine: 0.9998, second_cosine: 0.5008}
+  720575940620287623: {v783: 720575940625132797, cosine: 1.0, second_cosine: 0.273}
+  720575940620306300: {v783: 720575940627376702, cosine: 0.9994, second_cosine: 0.4717}
+  720575940620527830: {v783: 720575940634726113, cosine: 0.9996, second_cosine: 0.3268}
+  720575940620900446: {v783: 720575940639259967, cosine: 1.0, second_cosine: 0.4241}
+  720575940620916360: {v783: 720575940637546341, cosine: 1.0, second_cosine: 0.8133}
+  720575940620950554: {v783: 720575940619070721, cosine: 0.9987, second_cosine: 0.4585}
+  720575940621326324: {v783: 720575940617019846, cosine: 0.9999, second_cosine: 0.7164}
+  720575940621517481: {v783: 720575940635690391, cosine: 0.996, second_cosine: 0.7463}
+  720575940621522352: {v783: 720575940613019541, cosine: 0.9998, second_cosine: 0.7192}
+  720575940621583286: {v783: 720575940632898105, cosine: 0.9998, second_cosine: 0.543}
+  720575940621982413: {v783: 720575940624528068, cosine: 0.9995, second_cosine: 0.2897}
+  720575940622028778: {v783: 720575940661333889, cosine: 1.0, second_cosine: 0.2631}
+  720575940623301256: {v783: 720575940628504849, cosine: 0.9994, second_cosine: 0.4298}
+  720575940623366538: {v783: 720575940613747734, cosine: 0.9958, second_cosine: 0.4366}
+  720575940624038663: {v783: 720575940636656632, cosine: 1.0, second_cosine: 0.7193}
+  720575940626307902: {v783: 720575940625054647, cosine: 1.0, second_cosine: 0.4655}
+  720575940626519704: {v783: 720575940623853837, cosine: 0.9944, second_cosine: 0.6971}
+  720575940626770057: {v783: 720575940628372613, cosine: 0.9966, second_cosine: 0.4382}
+  720575940627961104: {v783: 720575940630882039, cosine: 0.9932, second_cosine: 0.7928}
+  720575940628046635: {v783: 720575940628530961, cosine: 0.9962, second_cosine: 0.6672}
+  720575940628362058: {v783: 720575940621624491, cosine: 0.9987, second_cosine: 0.1312}
+  720575940628469508: {v783: 720575940622229825, cosine: 0.9544, second_cosine: 0.4475}
+  720575940628546807: {v783: 720575940622111073, cosine: 0.9968, second_cosine: 0.3483}
+  720575940629210490: {v783: 720575940621668079, cosine: 1.0, second_cosine: 0.4028}
+  720575940629437378: {v783: 720575940623380556, cosine: 0.9998, second_cosine: 0.3032}
+  720575940629663596: {v783: 720575940633521828, cosine: 0.9985, second_cosine: 0.6135}
+  720575940629977192: {v783: 720575940637436814, cosine: 0.9968, second_cosine: 0.8176}
+  720575940630094652: {v783: 720575940631179831, cosine: 1.0, second_cosine: 0.4141}
+  720575940630620687: {v783: 720575940610079957, cosine: 0.998, second_cosine: 0.6369}
+  720575940631237203: {v783: 720575940627081534, cosine: 0.9996, second_cosine: 0.6976}
+  720575940631448874: {v783: 720575940629861163, cosine: 0.996, second_cosine: 0.2679}
+  720575940632722636: {v783: 720575940633529548, cosine: 1.0, second_cosine: 0.5628}
+  720575940632835923: {v783: 720575940646530414, cosine: 1.0, second_cosine: 0.3486}
+  720575940633376301: {v783: 720575940618736797, cosine: 0.9839, second_cosine: 0.2245}
+  720575940634147936: {v783: 720575940661114753, cosine: 1.0, second_cosine: 0.1923}
+  720575940634333631: {v783: 720575940622491632, cosine: 1.0, second_cosine: 0.2368}
+  720575940635112544: {v783: 720575940637656974, cosine: 0.9994, second_cosine: 0.5175}
+  720575940635175007: {v783: 720575940613825814, cosine: 0.9999, second_cosine: 0.2106}
+  720575940636066222: {v783: 720575940625223944, cosine: 0.9976, second_cosine: 0.4501}
+  720575940638597283: {v783: 720575940633017903, cosine: 0.994, second_cosine: 0.6641}
+  720575940639485648: {v783: 720575940634545634, cosine: 0.9971, second_cosine: 0.6961}
+  720575940640464373: {v783: 720575940628504081, cosine: 1.0, second_cosine: 0.6529}
+  720575940645474583: {v783: 720575940618547641, cosine: 0.9994, second_cosine: 0.4269}
+  720575940645521262: {v783: 720575940618238523, cosine: 1.0, second_cosine: 0.277}
+  720575940645859972: {v783: 720575940612738197, cosine: 0.9985, second_cosine: 0.6721}
+  720575940646530612: {v783: 720575940621256384, cosine: 0.9986, second_cosine: 0.3909}
+id_map_rejected:
+  720575940629997050: {best: 720575940637659790, cos: 0.8839, second_cos: 0.8247, partners_v630: 112}
+neuron_sets:
+  sugar_grn_L:
+    source: figures.ipynb (pinned Shiu code) neu_sugar, Fig. 1 cells; the notebook says 'right hemisphere', the
+      paper and Supplementary Table 1A call these GRNs left (sugar_l_*)
+    ids: [720575940624963786, 720575940630233916, 720575940637568838, 720575940638202345, 720575940617000768, 720575940630797113,
+      720575940632889389, 720575940621754367, 720575940621502051, 720575940640649691, 720575940639332736, 720575940616885538,
+      720575940639198653, 720575940620900446, 720575940617937543, 720575940632425919, 720575940633143833, 720575940612670570,
+      720575940628853239, 720575940629176663, 720575940611875570]
+  sugar_grn_R:
+    source: figures.ipynb (pinned Shiu code) neu_sugar_left, Figure S1D cell; the paper's right-hemisphere GRNs
+      (Extended Data Fig. 1d)
+    ids: [720575940620589838, 720575940631147148, 720575940608305161, 720575940629388135, 720575940630968335, 720575940606801282,
+      720575940617398502, 720575940616167218, 720575940620296641, 720575940627961104]
+  bitter_grn:
+    source: figures.ipynb (pinned Shiu code) neu_bitter, Figure 3A cell
+    ids: [720575940621778381, 720575940602353632, 720575940617094208, 720575940619197093, 720575940626287336, 720575940618600651,
+      720575940627692048, 720575940630195909, 720575940646212996, 720575940610483162, 720575940645743412, 720575940627578156,
+      720575940622298631, 720575940621008895, 720575940629146711, 720575940610259370, 720575940610481370, 720575940619028208,
+      720575940614281266, 720575940613061118, 720575940604027168]
+  ir94e_grn:
+    source: figures.ipynb (pinned Shiu code) neu_ir94e, Figure 3A cell
+    ids: [720575940614211295, 720575940638218173, 720575940628832256, 720575940626016017, 720575940621375231, 720575940612920386,
+      720575940614273292, 720575940628198503, 720575940626241636, 720575940619387814, 720575940624604560, 720575940615274425,
+      720575940610683315, 720575940627265265, 720575940624079544, 720575940629211607, 720575940615089369, 720575940631082124]
+  water_grn:
+    source: figures.ipynb (pinned Shiu code) neu_water, Figure 4a cell
+    ids: [720575940612950568, 720575940631898285, 720575940606002609, 720575940612579053, 720575940622902535, 720575940616177458,
+      720575940660292225, 720575940622486922, 720575940613786774, 720575940629852866, 720575940625861168, 720575940613996959,
+      720575940617857694, 720575940644965399, 720575940625203504, 720575940630553415, 720575940635172191, 720575940634796536]
+  jon_all:
+    source: figures.ipynb (pinned Shiu code) neu_JON_CE + neu_JON_F + neu_JON_D_m (146 ids; the paper says 147 JONs)
+    ids: [720575940619341105, 720575940630122015, 720575940611061526, 720575940615848788, 720575940628444667, 720575940627941431,
+      720575940632449619, 720575940650244342, 720575940631866508, 720575940638681845, 720575940628978450, 720575940609522461,
+      720575940621442224, 720575940602506208, 720575940629022149, 720575940627109991, 720575940630020111, 720575940615986459,
+      720575940618684481, 720575940620382889, 720575940630080071, 720575940626565455, 720575940630319671, 720575940602720940,
+      720575940630564179, 720575940637632419, 720575940615809349, 720575940626042149, 720575940637054835, 720575940602132509,
+      720575940614188149, 720575940616951124, 720575940628101126, 720575940629055721, 720575940616589878, 720575940622449388,
+      720575940614427195, 720575940625797617, 720575940638664437, 720575940618467195, 720575940621729757, 720575940613971485,
+      720575940627585688, 720575940629650997, 720575940630059847, 720575940608742409, 720575940614351477, 720575940633153375,
+      720575940622937528, 720575940604753437, 720575940611783464, 720575940618599872, 720575940609541917, 720575940637410869,
+      720575940630070343, 720575940621397417, 720575940614035485, 720575940610018266, 720575940626307902, 720575940634634606,
+      720575940614060829, 720575940624799290, 720575940641921421, 720575940623298559, 720575940625559358, 720575940629138959,
+      720575940621625597, 720575940625962568, 720575940632767383, 720575940624915230, 720575940606239243, 720575940626956777,
+      720575940604973746, 720575940622222856, 720575940642517284, 720575940629719404, 720575940616613022, 720575940604299454,
+      720575940615473186, 720575940622217992, 720575940606800341, 720575940629267498, 720575940637366335, 720575940624224408,
+      720575940609543197, 720575940633364179, 720575940629502009, 720575940606431189, 720575940625733960, 720575940638529525,
+      720575940617524053, 720575940628935564, 720575940624308355, 720575940631170346, 720575940627704375, 720575940625885512,
+      720575940614929245, 720575940647493241, 720575940618888368, 720575940625087546, 720575940606657493, 720575940617273560,
+      720575940640591861, 720575940639410035, 720575940621532413, 720575940627523584, 720575940621521917, 720575940621097398,
+      720575940625915338, 720575940606222428, 720575940627868471, 720575940622179497, 720575940608297774, 720575940614026269,
+      720575940613012959, 720575940628100614, 720575940606611401, 720575940628649465, 720575940610008217, 720575940623791152,
+      720575940625571240, 720575940634923621, 720575940609530653, 720575940635968745, 720575940625703434, 720575940613105311,
+      720575940629386819, 720575940623077389, 720575940625763015, 720575940628359017, 720575940630834171, 720575940622892988,
+      720575940621289537, 720575940641395163, 720575940616064546, 720575940628978409, 720575940652566177, 720575940627493096,
+      720575940619085397, 720575940635545310, 720575940645728803, 720575940629141775, 720575940626557995, 720575940631098338,
+      720575940639904475, 720575940635067034]
+  jon_ce:
+    source: figures.ipynb (pinned Shiu code) neu_JON_CE
+    ids: [720575940619341105, 720575940630122015, 720575940611061526, 720575940615848788, 720575940628444667, 720575940627941431,
+      720575940632449619, 720575940650244342, 720575940631866508, 720575940638681845, 720575940628978450, 720575940609522461,
+      720575940621442224, 720575940602506208, 720575940629022149, 720575940627109991, 720575940630020111, 720575940615986459,
+      720575940618684481, 720575940620382889, 720575940630080071, 720575940626565455, 720575940630319671, 720575940602720940,
+      720575940630564179, 720575940637632419, 720575940615809349, 720575940626042149, 720575940637054835, 720575940602132509,
+      720575940614188149, 720575940616951124, 720575940628101126, 720575940629055721, 720575940616589878, 720575940622449388,
+      720575940614427195, 720575940625797617, 720575940638664437, 720575940618467195, 720575940621729757, 720575940613971485,
+      720575940627585688, 720575940629650997, 720575940630059847, 720575940608742409, 720575940614351477, 720575940633153375,
+      720575940622937528, 720575940604753437, 720575940611783464, 720575940618599872, 720575940609541917, 720575940637410869,
+      720575940630070343, 720575940621397417, 720575940614035485, 720575940610018266, 720575940626307902, 720575940634634606,
+      720575940614060829, 720575940624799290, 720575940641921421, 720575940623298559, 720575940625559358, 720575940629138959,
+      720575940621625597, 720575940625962568, 720575940632767383, 720575940624915230]
+  jon_f:
+    source: figures.ipynb (pinned Shiu code) neu_JON_F
+    ids: [720575940606239243, 720575940626956777, 720575940604973746, 720575940622222856, 720575940642517284, 720575940629719404,
+      720575940616613022, 720575940604299454, 720575940615473186, 720575940622217992, 720575940606800341, 720575940629267498,
+      720575940637366335, 720575940624224408, 720575940609543197, 720575940633364179, 720575940629502009, 720575940606431189,
+      720575940625733960, 720575940638529525, 720575940617524053, 720575940628935564, 720575940624308355, 720575940631170346,
+      720575940627704375, 720575940625885512, 720575940614929245, 720575940647493241, 720575940618888368, 720575940625087546,
+      720575940606657493, 720575940617273560, 720575940640591861, 720575940639410035, 720575940621532413, 720575940627523584,
+      720575940621521917, 720575940621097398, 720575940625915338, 720575940606222428, 720575940627868471, 720575940622179497,
+      720575940608297774, 720575940614026269, 720575940613012959, 720575940628100614, 720575940606611401, 720575940628649465,
+      720575940610008217, 720575940623791152, 720575940625571240, 720575940634923621, 720575940609530653, 720575940635968745,
+      720575940625703434, 720575940613105311, 720575940629386819, 720575940623077389, 720575940625763015, 720575940628359017]
+  MN9_contra_L:
+    source: Supplementary Table 1A 'MN9_r' (notebook id_mn9, 'left'); contralateral to sugar_grn_L
+    ids: [720575940660219265]
+  MN9_contra_R:
+    source: Supplementary Table 1A 'MN9_l' (notebook ids_mn9 'right'); contralateral to sugar_grn_R
+    ids: [720575940645521262]
+  aBN1:
+    source: Supplementary Table 7A 'aBN1'; notebook id_aBN1
+    ids: [720575940630907434]
+  aDN1:
+    source: Supplementary Table 7A 'aDN1_l'; notebook id_DN1_1
+    ids: [720575940616185531]
+  aDN2:
+    source: Supplementary Table 7A 'aDN2_l'; notebook id_DN2_l
+    ids: [720575940629806974]
+  aBN2:
+    source: Supplementary Table 7A/7D 'Descending BN2_3' ('a descending member of the BN2 class', paper text; 'aBN2'
+      in Supplementary Table 10)
+    ids: [720575940611163610]
+  type_Zorro:
+    source: Supplementary Tables 1A, 4, 6A (rows named Zorro_l, Zorro_r)
+    ids: [720575940611015122, 720575940629888530]
+  type_G2N-1:
+    source: Supplementary Tables 1A, 4, 6A (rows named G2N_1_l, G2N_1_r)
+    ids: [720575940620874757, 720575940623718380]
+  type_Rattle:
+    source: Supplementary Tables 1A, 4, 6A (rows named rattle_l)
+    ids: [720575940638103349]
+  type_Clavicle:
+    source: Supplementary Tables 1A, 4, 6A (rows named clavicle_l)
+    ids: [720575940655014049]
+  type_FMIn:
+    source: Supplementary Tables 1A, 4, 6A (rows named FMIn_l)
+    ids: [720575940614763666]
+  type_Roundup:
+    source: Supplementary Tables 1A, 4, 6A (rows named roundup_l, roundup_r)
+    ids: [720575940607272649, 720575940623211725]
+  type_Phantom:
+    source: Supplementary Tables 1A, 4, 6A (rows named phantom_l, phantom_r)
+    ids: [720575940616103218, 720575940637763135]
+  type_MN6:
+    source: Supplementary Tables 1A, 4, 6A (rows named MN6_l, MN6_r)
+    ids: [720575940627410451, 720575940628826128]
+  type_Bract:
+    source: Supplementary Tables 1A, 4, 6A (rows named bract_a_l, bract_b_l)
+    ids: [720575940610001220, 720575940645045527]
+  type_Fdg:
+    source: Supplementary Tables 1A, 4, 6A (rows named Fdg_l, Fdg_r)
+    ids: [720575940631997032, 720575940647030324]
+  type_Fudog:
+    source: Supplementary Tables 1A, 4, 6A (rows named fudog_l, fudog_r)
+    ids: [720575940612648106, 720575940632877869]
+  type_Usnea:
+    source: Supplementary Tables 1A, 4, 6A (rows named usnea_l, usnea_r)
+    ids: [720575940632648612, 720575940641366517]
+  type_TH-VUM:
+    source: Supplementary Tables 1A, 4, 6A (rows named TH-VUM_r)
+    ids: [720575940616857174]
+  single_Bract:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named bract_a_l, bract_b_l)
+    ids: [720575940610001220, 720575940645045527]
+  single_Clavicle:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named clavicle_l)
+    ids: [720575940655014049]
+  single_Fdg:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named Fdg_l)
+    ids: [720575940631997032]
+  single_FMIn:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named FMIn_l)
+    ids: [720575940614763666]
+  single_G2N-1:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named G2N_1_l)
+    ids: [720575940620874757]
+  single_Phantom:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named phantom_l)
+    ids: [720575940616103218]
+  single_Rattle:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named rattle_l)
+    ids: [720575940638103349]
+  single_Roundup:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named roundup_l)
+    ids: [720575940623211725]
+  single_Usnea:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named usnea_l)
+    ids: [720575940632648612]
+  single_Zorro:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named Zorro_l)
+    ids: [720575940629888530]
+  single_Tophat:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named tophat_a_l)
+    ids: [720575940622541005]
+  single_Tulip:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named tulip_l)
+    ids: [720575940620061793]
+  single_Fudog:
+    source: the single neuron Shiu silenced (Supplementary Table 1C or 6C row named fudog_l)
+    ids: [720575940612648106]
+  sez_aDT6:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'aDT6'; read by opcode, not unpickled
+    ids: [720575940630165007, 720575940637381466, 720575940620306300, 720575940612302506, 720575940626512881, 720575940644751651,
+      720575940638900469, 720575940604764862, 720575940631570636, 720575940635191438, 720575940637531369]
+  sez_amulet:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'amulet'; read by opcode, not unpickled
+    ids: [720575940604470240, 720575940635211768]
+  sez_aSG1:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'aSG1'; read by opcode, not unpickled
+    ids: [720575940633376301, 720575940620829878]
+  sez_aSG7:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'aSG7'; read by opcode, not unpickled
+    ids: [720575940636928398, 720575940622273868, 720575940625082298, 720575940620879809, 720575940613428707]
+  sez_aster:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'aster'; read by opcode, not unpickled
+    ids: [720575940621982413, 720575940614965691, 720575940623988733, 720575940619453831]
+  sez_Asteroid:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'Asteroid'; read by opcode, not unpickled
+    ids: [720575940623697898, 720575940614235323, 720575940632835923]
+  sez_bamboo:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'bamboo'; read by opcode, not unpickled
+    ids: [720575940634333631, 720575940612107673]
+  sez_basket:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'basket'; read by opcode, not unpickled
+    ids: [720575940618299216, 720575940626922810, 720575940613043939, 720575940626412298, 720575940613950530, 720575940624005868,
+      720575940628134555, 720575940633611418, 720575940631177809, 720575940620183462, 720575940631416121, 720575940621614246,
+      720575940628069904, 720575940616287645, 720575940627565059]
+  sez_bluebell:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'bluebell'; read by opcode, not unpickled
+    ids: [720575940635166571, 720575940631168057]
+  sez_bobber:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'bobber'; read by opcode, not unpickled
+    ids: [720575940621628582]
+  sez_box:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'box'; read by opcode, not unpickled
+    ids: [720575940637849822, 720575940633340953]
+  sez_bract:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'bract'; read by opcode, not unpickled
+    ids: [720575940626557442, 720575940645045527, 720575940627285267, 720575940610001220]
+  sez_bridle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'bridle'; read by opcode, not unpickled
+    ids: [720575940627293201, 720575940637851069, 720575940643847022, 720575940638394446]
+  sez_brontosaraus:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'brontosaraus'; read by opcode, not unpickled
+    ids: [720575940627514627, 720575940609617614, 720575940628362058, 720575940638642547, 720575940609030776, 720575940632852124,
+      720575940636734382, 720575940636592270, 720575940626390018, 720575940627947772, 720575940619559838, 720575940621089741]
+  sez_broom:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'broom'; read by opcode, not unpickled
+    ids: [720575940624710653, 720575940612033253]
+  sez_buddy:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'buddy'; read by opcode, not unpickled
+    ids: [720575940626961241, 720575940618028125, 720575940647010356]
+  sez_clavicle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'clavicle'; read by opcode, not unpickled
+    ids: [720575940632648868, 720575940655014049]
+  sez_coy:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'coy'; read by opcode, not unpickled
+    ids: [720575940618156689]
+  sez_crab:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'crab'; read by opcode, not unpickled
+    ids: [720575940626140164, 720575940635206251]
+  sez_cradle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'cradle'; read by opcode, not unpickled
+    ids: [720575940620979638, 720575940625716357]
+  sez_damsel:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'damsel'; read by opcode, not unpickled
+    ids: [720575940623457535, 720575940621583286]
+  sez_diatom:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'diatom'; read by opcode, not unpickled
+    ids: [720575940626679317, 720575940637107312, 720575940641058523, 720575940622198230, 720575940627854595, 720575940605699104,
+      720575940638726717, 720575940628527439, 720575940627979782, 720575940614897458, 720575940617303857, 720575940619697134,
+      720575940621717025, 720575940638280270]
+  sez_doublescoop:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'doublescoop'; read by opcode, not unpickled
+    ids: [720575940623366538, 720575940620506996]
+  sez_earmuff:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'earmuff'; read by opcode, not unpickled
+    ids: [720575940629013199, 720575940631448874, 720575940611411057, 720575940635642725]
+  sez_eiffel:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'eiffel'; read by opcode, not unpickled
+    ids: [720575940627327238, 720575940629468026]
+  sez_Fdg:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'Fdg'; read by opcode, not unpickled
+    ids: [720575940647030324, 720575940631997032]
+  sez_fluff:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'fluff'; read by opcode, not unpickled
+    ids: [720575940637360730, 720575940632134227]
+  sez_FMIn:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'FMIn'; read by opcode, not unpickled
+    ids: [720575940636675214, 720575940614763666]
+  sez_foxglove:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'foxglove'; read by opcode, not unpickled
+    ids: [720575940611160930, 720575940628755815]
+  sez_fudog:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'fudog'; read by opcode, not unpickled
+    ids: [720575940632877869, 720575940612648106]
+  sez_G2N_1:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'G2N_1'; read by opcode, not unpickled
+    ids: [720575940623718380, 720575940620874757]
+  sez_gallinule:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'gallinule'; read by opcode, not unpickled
+    ids: [720575940629663596, 720575940630620687, 720575940640464373, 720575940645859972, 720575940639485648, 720575940626519704,
+      720575940638597283, 720575940618926757, 720575940628046635, 720575940623301256]
+  sez_gazebo:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'gazebo'; read by opcode, not unpickled
+    ids: [720575940641282267, 720575940620287623]
+  sez_genie:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'genie'; read by opcode, not unpickled
+    ids: [720575940626179614, 720575940636029807, 720575940615323298, 720575940627366675]
+  sez_gnome:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'gnome'; read by opcode, not unpickled
+    ids: [720575940648864633, 720575940610232274]
+  sez_good_dog:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'good_dog'; read by opcode, not unpickled
+    ids: [720575940621326324, 720575940631740497]
+  sez_gumdrop:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'gumdrop'; read by opcode, not unpickled
+    ids: [720575940631110095, 720575940630697078]
+  sez_handle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'handle'; read by opcode, not unpickled
+    ids: [720575940620527830, 720575940620879476, 720575940628306114, 720575940629592567]
+  sez_handup:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'handup'; read by opcode, not unpickled
+    ids: [720575940611697394, 720575940612206810]
+  sez_haystack:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'haystack'; read by opcode, not unpickled
+    ids: [720575940619741104, 720575940615071391]
+  sez_horntail:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'horntail'; read by opcode, not unpickled
+    ids: [720575940631293202, 720575940608451420]
+  sez_horseshoe:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'horseshoe'; read by opcode, not unpickled
+    ids: [720575940604130481, 720575940622028778, 720575940603514141, 720575940627498499, 720575940621373278, 720575940632012243,
+      720575940630619719, 720575940623600619, 720575940620798284]
+  sez_horn:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'horn'; read by opcode, not unpickled
+    ids: [720575940630133110, 720575940621333509, 720575940604722278]
+  sez_hound:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'hound'; read by opcode, not unpickled
+    ids: [720575940630094652, 720575940628676457]
+  sez_hyacinth:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'hyacinth'; read by opcode, not unpickled
+    ids: [720575940654057889, 720575940623044103, 720575940624532408, 720575940626015640, 720575940620096171, 720575940630548751]
+  sez_justice:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'justice'; read by opcode, not unpickled
+    ids: [720575940614660519, 720575940635175007]
+  sez_kelp:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'kelp'; read by opcode, not unpickled
+    ids: [720575940635239672, 720575940622474899, 720575940636895406, 720575940612289010]
+  sez_kitty:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'kitty'; read by opcode, not unpickled
+    ids: [720575940644669732, 720575940610056772, 720575940624987175, 720575940627704392]
+  sez_knees:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'knees'; read by opcode, not unpickled
+    ids: [720575940627731176, 720575940609589443]
+  sez_kokopelli:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'kokopelli'; read by opcode, not unpickled
+    ids: [720575940613761858, 720575940634251164]
+  sez_landslide:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'landslide'; read by opcode, not unpickled
+    ids: [720575940617563577, 720575940634290913]
+  sez_lion:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'lion'; read by opcode, not unpickled
+    ids: [720575940621900981, 720575940630788882]
+  sez_mandala:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'mandala'; read by opcode, not unpickled
+    ids: [720575940626548605, 720575940639295696, 720575940616648251, 720575940632089887, 720575940632316205, 720575940636079502,
+      720575940610390746, 720575940651919094, 720575940617437697, 720575940625979650]
+  sez_marge:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'marge'; read by opcode, not unpickled
+    ids: [720575940620262465, 720575940610690372]
+  sez_meteor:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'meteor'; read by opcode, not unpickled
+    ids: [720575940645474583, 720575940635112544]
+  sez_mime:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'mime'; read by opcode, not unpickled
+    ids: [720575940627936515, 720575940637742150, 720575940624273149, 720575940634788247, 720575940638557312, 720575940613828202,
+      720575940622688765, 720575940614223154, 720575940621149709, 720575940630575943, 720575940637788137, 720575940624253991,
+      720575940634844408, 720575940629598935]
+  sez_mist:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'mist'; read by opcode, not unpickled
+    ids: [720575940646530612, 720575940637216624]
+  sez_moor:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'moor'; read by opcode, not unpickled
+    ids: [720575940635574958, 720575940611849826]
+  sez_mothership:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'mothership'; read by opcode, not unpickled
+    ids: [720575940620714150, 720575940644758308]
+  sez_mute:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'mute'; read by opcode, not unpickled
+    ids: [720575940630119532, 720575940616921629]
+  sez_nagini:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'nagini'; read by opcode, not unpickled
+    ids: [720575940625870640, 720575940627825923]
+  sez_nori:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'nori'; read by opcode, not unpickled
+    ids: [720575940616851030, 720575940630670454, 720575940630679801]
+  sez_oink:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'oink'; read by opcode, not unpickled
+    ids: [720575940616172033, 720575940633156799, 720575940616851030, 720575940635613358, 720575940630670454, 720575940626348106,
+      720575940630679801, 720575940613222195, 720575940626376600]
+  sez_OinkT:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'OinkT'; read by opcode, not unpickled
+    ids: [720575940622853258, 720575940631983464, 720575940604791217, 720575940640348149, 720575940613433519, 720575940639826339]
+  sez_oval:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'oval'; read by opcode, not unpickled
+    ids: [720575940621522352, 720575940626085562]
+  sez_peacock:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'peacock'; read by opcode, not unpickled
+    ids: [720575940612030899, 720575940623687757, 720575940631237203, 720575940618563664]
+  sez_peahen:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'peahen'; read by opcode, not unpickled
+    ids: [720575940618118485, 720575940613361010, 720575940626983684, 720575940617854676]
+  sez_peafowl:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'peafowl'; read by opcode, not unpickled
+    ids: [720575940619985243, 720575940622284947]
+  sez_phantom:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'phantom'; read by opcode, not unpickled
+    ids: [720575940637763135, 720575940616103218]
+  sez_planter:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'planter'; read by opcode, not unpickled
+    ids: [720575940617497437, 720575940628129129]
+  sez_pleco:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'pleco'; read by opcode, not unpickled
+    ids: [720575940615583647, 720575940611502286]
+  sez_pringle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'pringle'; read by opcode, not unpickled
+    ids: [720575940621218694, 720575940611715813]
+  sez_pSG1:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'pSG1'; read by opcode, not unpickled
+    ids: [720575940610698931, 720575940620224532, 720575940630757516, 720575940629997050, 720575940620943365, 720575940621517481]
+  sez_puddle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'puddle'; read by opcode, not unpickled
+    ids: [720575940627739023, 720575940616848214]
+  sez_rattle:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'rattle'; read by opcode, not unpickled
+    ids: [720575940630461660, 720575940638103349]
+  sez_rocket:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'rocket'; read by opcode, not unpickled
+    ids: [720575940620916360, 720575940611783410, 720575940613735391, 720575940639621760, 720575940619196848, 720575940629081175,
+      720575940639107573, 720575940637761213, 720575940610322040, 720575940629977192, 720575940638604733, 720575940620950554,
+      720575940616455483, 720575940635839845, 720575940643253271, 720575940638874064, 720575940619462128, 720575940619862720]
+  sez_rose:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'rose'; read by opcode, not unpickled
+    ids: [720575940624101524]
+  sez_roundup:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'roundup'; read by opcode, not unpickled
+    ids: [720575940607272649, 720575940623211725]
+  sez_ruby:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'ruby'; read by opcode, not unpickled
+    ids: [720575940622168052, 720575940608901897]
+  sez_Salivary_MN13:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'Salivary_MN13'; read by opcode, not unpickled
+    ids: [720575940619455879, 720575940618864725]
+  sez_seagull:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'seagull'; read by opcode, not unpickled
+    ids: [720575940626278974]
+  sez_shark:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'shark'; read by opcode, not unpickled
+    ids: [720575940635776760, 720575940626770057, 720575940620182181, 720575940607641010]
+  sez_sink_sync:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'sink_sync'; read by opcode, not unpickled
+    ids: [720575940622624214, 720575940638001498, 720575940628029180, 720575940647560500]
+  sez_snake:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'snake'; read by opcode, not unpickled
+    ids: [720575940631643532, 720575940625815562]
+  sez_spray:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'spray'; read by opcode, not unpickled
+    ids: [720575940608402012, 720575940629210490]
+  sez_spirit:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'spirit'; read by opcode, not unpickled
+    ids: [720575940621468404, 720575940613461043]
+  sez_sullivan:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'sullivan'; read by opcode, not unpickled
+    ids: [720575940628590697, 720575940638663221]
+  sez_sundrop:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'sundrop'; read by opcode, not unpickled
+    ids: [720575940626086842, 720575940607014530]
+  sez_tentacular:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'tentacular'; read by opcode, not unpickled
+    ids: [720575940620673985, 720575940621399899]
+  sez_TH_VUM:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'TH_VUM'; read by opcode, not unpickled
+    ids: [720575940616857174]
+  sez_tinctoria:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'tinctoria'; read by opcode, not unpickled
+    ids: [720575940619048827, 720575940625875504, 720575940630868793, 720575940618165019]
+  sez_tophat:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'tophat'; read by opcode, not unpickled
+    ids: [720575940622541005, 720575940638865011, 720575940620441024, 720575940660281217]
+  sez_TPN4:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'TPN4'; read by opcode, not unpickled
+    ids: [720575940634147936, 720575940614238114]
+  sez_trident:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'trident'; read by opcode, not unpickled
+    ids: [720575940624163303]
+  sez_trogon:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'trogon'; read by opcode, not unpickled
+    ids: [720575940631595603]
+  sez_trumpet:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'trumpet'; read by opcode, not unpickled
+    ids: [720575940645056791, 720575940628386295]
+  sez_tulip:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'tulip'; read by opcode, not unpickled
+    ids: [720575940617755220, 720575940620061793]
+  sez_tundra:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'tundra'; read by opcode, not unpickled
+    ids: [720575940621573542, 720575940621538142]
+  sez_turner:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'turner'; read by opcode, not unpickled
+    ids: [720575940629437378, 720575940610956334]
+  sez_twirl:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'twirl'; read by opcode, not unpickled
+    ids: [720575940636034661]
+  sez_usnea:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'usnea'; read by opcode, not unpickled
+    ids: [720575940641366517, 720575940632648612]
+  sez_vice:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'vice'; read by opcode, not unpickled
+    ids: [720575940621431884, 720575940622392260, 720575940616623590, 720575940612879783, 720575940623252407, 720575940611156978]
+  sez_wafflecone:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'wafflecone'; read by opcode, not unpickled
+    ids: [720575940624913959, 720575940626075517]
+  sez_weaver:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'weaver'; read by opcode, not unpickled
+    ids: [720575940616605441, 720575940629460524, 720575940628469508, 720575940636887130, 720575940633050524, 720575940614728607,
+      720575940612023922, 720575940612938961, 720575940625384323, 720575940628330651, 720575940619409135, 720575940628546807,
+      720575940613412002]
+  sez_web:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'web'; read by opcode, not unpickled
+    ids: [720575940624038663, 720575940627286088, 720575940622500172, 720575940632722636, 720575940627087646, 720575940624897516]
+  sez_whisker:
+    source: sez_neurons.pickle (pinned Shiu code, Figure 2 cells), key 'whisker'; read by opcode, not unpickled
+    ids: [720575940627429907, 720575940627418387]
+  single_Bract_water:
+    source: Supplementary Table 6C row bract_b_l (Table 5 value 0.5548 matches)
+    ids: [720575940610001220]
+conditions:
+- name: rest
+  stimulate: {}
+- name: sugarL_200
+  stimulate: {sugar_grn_L: 200.0}
+- name: sugarR_200
+  stimulate: {sugar_grn_R: 200.0}
+- name: sugarL_50
+  stimulate: {sugar_grn_L: 50.0}
+- name: sugarL_50_silence_Bract
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Bract]
+- name: sugarL_50_silence_Clavicle
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Clavicle]
+- name: sugarL_50_silence_Fdg
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Fdg]
+- name: sugarL_50_silence_FMIn
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_FMIn]
+- name: sugarL_50_silence_G2N-1
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_G2N-1]
+- name: sugarL_50_silence_Phantom
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Phantom]
+- name: sugarL_50_silence_Rattle
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Rattle]
+- name: sugarL_50_silence_Roundup
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Roundup]
+- name: sugarL_50_silence_Usnea
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Usnea]
+- name: sugarL_50_silence_Zorro
+  stimulate: {sugar_grn_L: 50.0}
+  silence: [single_Zorro]
+- name: sez_aDT6_50
+  stimulate: {sez_aDT6: 50.0}
+- name: sez_amulet_50
+  stimulate: {sez_amulet: 50.0}
+- name: sez_aSG1_50
+  stimulate: {sez_aSG1: 50.0}
+- name: sez_aSG7_50
+  stimulate: {sez_aSG7: 50.0}
+- name: sez_aster_50
+  stimulate: {sez_aster: 50.0}
+- name: sez_Asteroid_50
+  stimulate: {sez_Asteroid: 50.0}
+- name: sez_bamboo_50
+  stimulate: {sez_bamboo: 50.0}
+- name: sez_basket_50
+  stimulate: {sez_basket: 50.0}
+- name: sez_bluebell_50
+  stimulate: {sez_bluebell: 50.0}
+- name: sez_bobber_50
+  stimulate: {sez_bobber: 50.0}
+- name: sez_box_50
+  stimulate: {sez_box: 50.0}
+- name: sez_bract_50
+  stimulate: {sez_bract: 50.0}
+- name: sez_bridle_50
+  stimulate: {sez_bridle: 50.0}
+- name: sez_brontosaraus_50
+  stimulate: {sez_brontosaraus: 50.0}
+- name: sez_broom_50
+  stimulate: {sez_broom: 50.0}
+- name: sez_buddy_50
+  stimulate: {sez_buddy: 50.0}
+- name: sez_clavicle_50
+  stimulate: {sez_clavicle: 50.0}
+- name: sez_coy_50
+  stimulate: {sez_coy: 50.0}
+- name: sez_crab_50
+  stimulate: {sez_crab: 50.0}
+- name: sez_cradle_50
+  stimulate: {sez_cradle: 50.0}
+- name: sez_damsel_50
+  stimulate: {sez_damsel: 50.0}
+- name: sez_diatom_50
+  stimulate: {sez_diatom: 50.0}
+- name: sez_doublescoop_50
+  stimulate: {sez_doublescoop: 50.0}
+- name: sez_earmuff_50
+  stimulate: {sez_earmuff: 50.0}
+- name: sez_eiffel_50
+  stimulate: {sez_eiffel: 50.0}
+- name: sez_Fdg_50
+  stimulate: {sez_Fdg: 50.0}
+- name: sez_fluff_50
+  stimulate: {sez_fluff: 50.0}
+- name: sez_FMIn_50
+  stimulate: {sez_FMIn: 50.0}
+- name: sez_foxglove_50
+  stimulate: {sez_foxglove: 50.0}
+- name: sez_fudog_50
+  stimulate: {sez_fudog: 50.0}
+- name: sez_G2N_1_50
+  stimulate: {sez_G2N_1: 50.0}
+- name: sez_gallinule_50
+  stimulate: {sez_gallinule: 50.0}
+- name: sez_gazebo_50
+  stimulate: {sez_gazebo: 50.0}
+- name: sez_genie_50
+  stimulate: {sez_genie: 50.0}
+- name: sez_gnome_50
+  stimulate: {sez_gnome: 50.0}
+- name: sez_good_dog_50
+  stimulate: {sez_good_dog: 50.0}
+- name: sez_gumdrop_50
+  stimulate: {sez_gumdrop: 50.0}
+- name: sez_handle_50
+  stimulate: {sez_handle: 50.0}
+- name: sez_handup_50
+  stimulate: {sez_handup: 50.0}
+- name: sez_haystack_50
+  stimulate: {sez_haystack: 50.0}
+- name: sez_horn_50
+  stimulate: {sez_horn: 50.0}
+- name: sez_horntail_50
+  stimulate: {sez_horntail: 50.0}
+- name: sez_horseshoe_50
+  stimulate: {sez_horseshoe: 50.0}
+- name: sez_hound_50
+  stimulate: {sez_hound: 50.0}
+- name: sez_hyacinth_50
+  stimulate: {sez_hyacinth: 50.0}
+- name: sez_justice_50
+  stimulate: {sez_justice: 50.0}
+- name: sez_kelp_50
+  stimulate: {sez_kelp: 50.0}
+- name: sez_kitty_50
+  stimulate: {sez_kitty: 50.0}
+- name: sez_knees_50
+  stimulate: {sez_knees: 50.0}
+- name: sez_kokopelli_50
+  stimulate: {sez_kokopelli: 50.0}
+- name: sez_landslide_50
+  stimulate: {sez_landslide: 50.0}
+- name: sez_lion_50
+  stimulate: {sez_lion: 50.0}
+- name: sez_mandala_50
+  stimulate: {sez_mandala: 50.0}
+- name: sez_marge_50
+  stimulate: {sez_marge: 50.0}
+- name: sez_meteor_50
+  stimulate: {sez_meteor: 50.0}
+- name: sez_mime_50
+  stimulate: {sez_mime: 50.0}
+- name: sez_mist_50
+  stimulate: {sez_mist: 50.0}
+- name: sez_moor_50
+  stimulate: {sez_moor: 50.0}
+- name: sez_mothership_50
+  stimulate: {sez_mothership: 50.0}
+- name: sez_mute_50
+  stimulate: {sez_mute: 50.0}
+- name: sez_nagini_50
+  stimulate: {sez_nagini: 50.0}
+- name: sez_nori_50
+  stimulate: {sez_nori: 50.0}
+- name: sez_oink_50
+  stimulate: {sez_oink: 50.0}
+- name: sez_OinkT_50
+  stimulate: {sez_OinkT: 50.0}
+- name: sez_oval_50
+  stimulate: {sez_oval: 50.0}
+- name: sez_peacock_50
+  stimulate: {sez_peacock: 50.0}
+- name: sez_peafowl_50
+  stimulate: {sez_peafowl: 50.0}
+- name: sez_peahen_50
+  stimulate: {sez_peahen: 50.0}
+- name: sez_phantom_50
+  stimulate: {sez_phantom: 50.0}
+- name: sez_planter_50
+  stimulate: {sez_planter: 50.0}
+- name: sez_pleco_50
+  stimulate: {sez_pleco: 50.0}
+- name: sez_pringle_50
+  stimulate: {sez_pringle: 50.0}
+- name: sez_pSG1_50
+  stimulate: {sez_pSG1: 50.0}
+- name: sez_puddle_50
+  stimulate: {sez_puddle: 50.0}
+- name: sez_rattle_50
+  stimulate: {sez_rattle: 50.0}
+- name: sez_rocket_50
+  stimulate: {sez_rocket: 50.0}
+- name: sez_rose_50
+  stimulate: {sez_rose: 50.0}
+- name: sez_roundup_50
+  stimulate: {sez_roundup: 50.0}
+- name: sez_ruby_50
+  stimulate: {sez_ruby: 50.0}
+- name: sez_Salivary_MN13_50
+  stimulate: {sez_Salivary_MN13: 50.0}
+- name: sez_seagull_50
+  stimulate: {sez_seagull: 50.0}
+- name: sez_shark_50
+  stimulate: {sez_shark: 50.0}
+- name: sez_sink_sync_50
+  stimulate: {sez_sink_sync: 50.0}
+- name: sez_snake_50
+  stimulate: {sez_snake: 50.0}
+- name: sez_spirit_50
+  stimulate: {sez_spirit: 50.0}
+- name: sez_spray_50
+  stimulate: {sez_spray: 50.0}
+- name: sez_sullivan_50
+  stimulate: {sez_sullivan: 50.0}
+- name: sez_sundrop_50
+  stimulate: {sez_sundrop: 50.0}
+- name: sez_tentacular_50
+  stimulate: {sez_tentacular: 50.0}
+- name: sez_TH_VUM_50
+  stimulate: {sez_TH_VUM: 50.0}
+- name: sez_tinctoria_50
+  stimulate: {sez_tinctoria: 50.0}
+- name: sez_tophat_50
+  stimulate: {sez_tophat: 50.0}
+- name: sez_TPN4_50
+  stimulate: {sez_TPN4: 50.0}
+- name: sez_trident_50
+  stimulate: {sez_trident: 50.0}
+- name: sez_trogon_50
+  stimulate: {sez_trogon: 50.0}
+- name: sez_trumpet_50
+  stimulate: {sez_trumpet: 50.0}
+- name: sez_tulip_50
+  stimulate: {sez_tulip: 50.0}
+- name: sez_tundra_50
+  stimulate: {sez_tundra: 50.0}
+- name: sez_turner_50
+  stimulate: {sez_turner: 50.0}
+- name: sez_twirl_50
+  stimulate: {sez_twirl: 50.0}
+- name: sez_usnea_50
+  stimulate: {sez_usnea: 50.0}
+- name: sez_vice_50
+  stimulate: {sez_vice: 50.0}
+- name: sez_wafflecone_50
+  stimulate: {sez_wafflecone: 50.0}
+- name: sez_weaver_50
+  stimulate: {sez_weaver: 50.0}
+- name: sez_web_50
+  stimulate: {sez_web: 50.0}
+- name: sez_whisker_50
+  stimulate: {sez_whisker: 50.0}
+- name: sugarL_60
+  stimulate: {sugar_grn_L: 60.0}
+- name: sugarL_60_bitter_200
+  stimulate: {sugar_grn_L: 60.0, bitter_grn: 200.0}
+- name: sugarL_200_bitter_200
+  stimulate: {sugar_grn_L: 200.0, bitter_grn: 200.0}
+- name: sugarL_60_ir94e_200
+  stimulate: {sugar_grn_L: 60.0, ir94e_grn: 200.0}
+- name: sugarL_200_ir94e_200
+  stimulate: {sugar_grn_L: 200.0, ir94e_grn: 200.0}
+- name: water_260
+  stimulate: {water_grn: 260.0}
+- name: water_160
+  stimulate: {water_grn: 160.0}
+- name: water_160_silence_Bract
+  stimulate: {water_grn: 160.0}
+  silence: [single_Bract_water]
+- name: water_160_silence_Clavicle
+  stimulate: {water_grn: 160.0}
+  silence: [single_Clavicle]
+- name: water_160_silence_G2N-1
+  stimulate: {water_grn: 160.0}
+  silence: [single_G2N-1]
+- name: water_160_silence_Phantom
+  stimulate: {water_grn: 160.0}
+  silence: [single_Phantom]
+- name: water_160_silence_Rattle
+  stimulate: {water_grn: 160.0}
+  silence: [single_Rattle]
+- name: water_160_silence_Roundup
+  stimulate: {water_grn: 160.0}
+  silence: [single_Roundup]
+- name: water_160_silence_Tophat
+  stimulate: {water_grn: 160.0}
+  silence: [single_Tophat]
+- name: water_160_silence_Tulip
+  stimulate: {water_grn: 160.0}
+  silence: [single_Tulip]
+- name: water_160_silence_Fudog
+  stimulate: {water_grn: 160.0}
+  silence: [single_Fudog]
+- name: water_160_silence_Usnea
+  stimulate: {water_grn: 160.0}
+  silence: [single_Usnea]
+- name: water_160_silence_Zorro
+  stimulate: {water_grn: 160.0}
+  silence: [single_Zorro]
+- name: jon_all_220
+  stimulate: {jon_all: 220.0}
+- name: jon_all_140
+  stimulate: {jon_all: 140.0}
+- name: jon_all_140_silence_aBN1
+  stimulate: {jon_all: 140.0}
+  silence: [aBN1]
+- name: jon_all_140_silence_aBN2
+  stimulate: {jon_all: 140.0}
+  silence: [aBN2]
+- name: jon_ce_150
+  stimulate: {jon_ce: 150.0}
+- name: jon_f_150
+  stimulate: {jon_f: 150.0}
+predictions:
+- id: P001
+  location: Fig. 1c; Supplementary Table 10 row 1
+  claim: left sugar GRNs drive the contralateral MN9 more than the ipsilateral MN9
+  condition: sugarL_200
+  readout: MN9_contra_L
+  baseline: sugarL_200
+  baseline_readout: MN9_contra_R
+  expect: up
+  experiment: contralateral bias (Schwarz et al. 2017; Supplementary Table 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9_r 93.2 Hz vs MN9_l 62.9 Hz at 200 Hz (Supplementary Table 1A)
+  verify:
+  - 'stimulation rate: Fig. 1c rate not stated in the text; 200 Hz used'
+- id: P002
+  location: Extended Data Fig. 1d; Supplementary Table 10 row 1
+  claim: right sugar GRNs drive the contralateral MN9 more than the ipsilateral MN9
+  condition: sugarR_200
+  readout: MN9_contra_R
+  baseline: sugarR_200
+  baseline_readout: MN9_contra_L
+  expect: up
+  experiment: contralateral bias (Schwarz et al. 2017)
+  shiu_v630:
+    call: up
+    correct: true
+  verify: ['stimulation rate: 200 Hz used']
+- id: P003
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Zorro responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Zorro
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 146.13 Hz at 200 Hz (Supplementary Table 1A)
+- id: P004
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: G2N-1 responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_G2N-1
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 115.10 Hz at 200 Hz (Supplementary Table 1A)
+- id: P005
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Rattle responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Rattle
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 114.87 Hz at 200 Hz (Supplementary Table 1A)
+- id: P006
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Clavicle responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Clavicle
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 99.40 Hz at 200 Hz (Supplementary Table 1A)
+- id: P007
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: FMIn responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_FMIn
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 94.50 Hz at 200 Hz (Supplementary Table 1A)
+- id: P008
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Roundup responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Roundup
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 77.87 Hz at 200 Hz (Supplementary Table 1A)
+- id: P009
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Phantom responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Phantom
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 93.00 Hz at 200 Hz (Supplementary Table 1A)
+- id: P010
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: MN6 responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_MN6
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 39.67 Hz at 200 Hz (Supplementary Table 1A)
+- id: P011
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: MN9 responds to sugar GRN activation
+  condition: sugarL_200
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 93.23 Hz at 200 Hz (Supplementary Table 1A)
+- id: P012
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Bract responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Bract
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 11.43 Hz at 200 Hz (Supplementary Table 1A)
+- id: P013
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Fdg responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Fdg
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 54.33 Hz at 200 Hz (Supplementary Table 1A)
+- id: P014
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Fudog responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Fudog
+  baseline: rest
+  expect: up
+  experiment: responds to sugar (Supplementary Tables 2 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 28.43 Hz at 200 Hz (Supplementary Table 1A)
+- id: P015
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: Usnea responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_Usnea
+  baseline: rest
+  expect: none
+  experiment: does not respond to sugar (Shiu, Sterne et al. 2022)
+  shiu_v630:
+    call: up
+    correct: false
+    value: 109.67 Hz at 200 Hz (Supplementary Table 1A)
+- id: P016
+  location: Fig. 1d; Supplementary Table 2; Supplementary Table 10 row 2
+  claim: TH-VUM responds to sugar GRN activation
+  condition: sugarL_200
+  readout: type_TH-VUM
+  baseline: rest
+  expect: none
+  experiment: no sugar response (Marella et al. 2012), counted incorrect in Supplementary Table 10
+  shiu_v630:
+    call: up
+    correct: false
+    value: 54.57 Hz at 200 Hz (Supplementary Table 1A)
+  verify:
+  - the experiment-side direction for TH-VUM is read from Supplementary Table 10, Marella et al. 2012 not checked
+- id: P017
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Bract lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Bract
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: No (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 1.0875 of control (Supplementary Table 2)
+  verify:
+  - 'Bract: the silenced neuron is not in Supplementary Table 1C; both bract_a_l and bract_b_l silenced'
+- id: P018
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Clavicle lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Clavicle
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.6638 of control (Supplementary Table 2)
+- id: P019
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Fdg lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Fdg
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: No (Shiu, Sterne et al. 2022; Flood et al. 2013
+    found Yes) (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 0.8542 of control (Supplementary Table 2)
+- id: P020
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing FMIn lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_FMIn
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 at 1.3139 of control (Supplementary Table 2)
+- id: P021
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing G2N-1 lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_G2N-1
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.6192 of control (Supplementary Table 2)
+- id: P022
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Phantom lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Phantom
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: No (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 1.0823 of control (Supplementary Table 2)
+- id: P023
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Rattle lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Rattle
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 at 0.8645 of control (Supplementary Table 2)
+- id: P024
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Roundup lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Roundup
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: No (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: down
+    correct: false
+    value: MN9 at 0.6672 of control (Supplementary Table 2)
+- id: P025
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Usnea lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Usnea
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 at 1.2298 of control (Supplementary Table 2)
+- id: P026
+  location: Fig. 1f; Supplementary Table 2; Supplementary Table 10 row 3
+  claim: silencing Zorro lowers MN9 firing to 50 Hz sugar by more than 20%
+  condition: sugarL_50_silence_Zorro
+  readout: MN9_contra_L
+  baseline: sugarL_50
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to 50 mM sucrose: Yes (GtACR1 silencing, Shiu, Sterne et al. 2022)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.7719 of control (Supplementary Table 2)
+- id: P027
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: aDT6 activation at 50 Hz drives MN9
+  condition: sez_aDT6_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39040:0; SS39052:0; SS39054:0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P028
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: amulet activation at 50 Hz drives MN9
+  condition: sez_amulet_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS32423: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P029
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: aSG1 activation at 50 Hz drives MN9
+  condition: sez_aSG1_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45907:0; SS45898:0; SS45913:0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P030
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: aSG7 activation at 50 Hz drives MN9
+  condition: sez_aSG7_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS43327: 0; SS43329: 0; SS45915:
+    0; SS45921:0; SS45926:0; SS45929: 0; SS46202: 0;)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P031
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: aster activation at 50 Hz drives MN9
+  condition: sez_aster_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45679: 0; SS45680: 0: SS45682:
+    0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P032
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: Asteroid activation at 50 Hz drives MN9
+  condition: sez_Asteroid_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35282: 0; SS42335: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P033
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: bamboo activation at 50 Hz drives MN9
+  condition: sez_bamboo_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS44928, SS44937: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P034
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: basket activation at 50 Hz drives MN9
+  condition: sez_basket_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS29227: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P035
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: bluebell activation at 50 Hz drives MN9
+  condition: sez_bluebell_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS31328, SS31341: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P036
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: bobber activation at 50 Hz drives MN9
+  condition: sez_bobber_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS29032: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P037
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: box activation at 50 Hz drives MN9
+  condition: sez_box_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35283: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P038
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: bract activation at 50 Hz drives MN9
+  condition: sez_bract_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.8 (SS31320: 0.8, SS31386: 0.5;
+    See also Shiu, Sterne et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 33.6667 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P039
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: bridle activation at 50 Hz drives MN9
+  condition: sez_bridle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS50095, SS50120: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P040
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: brontosaraus activation at 50 Hz drives MN9
+  condition: sez_brontosaraus_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS40950: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P041
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: broom activation at 50 Hz drives MN9
+  condition: sez_broom_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39923: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P042
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: buddy activation at 50 Hz drives MN9
+  condition: sez_buddy_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47281, SS47283: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P043
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: clavicle activation at 50 Hz drives MN9
+  condition: sez_clavicle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.5 (SS48947: 0.5, See also Shiu,
+    Sterne et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 10.5 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P044
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: coy activation at 50 Hz drives MN9
+  condition: sez_coy_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS51996, SS51997: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P045
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: crab activation at 50 Hz drives MN9
+  condition: sez_crab_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45693, SS45694, SS45700: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P046
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: cradle activation at 50 Hz drives MN9
+  condition: sez_cradle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS48137: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P047
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: damsel activation at 50 Hz drives MN9
+  condition: sez_damsel_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38113: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P048
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: diatom activation at 50 Hz drives MN9
+  condition: sez_diatom_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.6 (SS40945: 0.4; SS35298: .6)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 29.1333 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P049
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: doublescoop activation at 50 Hz drives MN9
+  condition: sez_doublescoop_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47081:0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P050
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: earmuff activation at 50 Hz drives MN9
+  condition: sez_earmuff_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS31063: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P051
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: eiffel activation at 50 Hz drives MN9
+  condition: sez_eiffel_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS52029, SS52034: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P052
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: Fdg activation at 50 Hz drives MN9
+  condition: sez_Fdg_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.8 (SS31333: 0.8,  See also Shiu,
+    Sterne et al., 2022; Flood et al., 2013)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 22.5333 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P053
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: fluff activation at 50 Hz drives MN9
+  condition: sez_fluff_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS44912: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P054
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: FMIn activation at 50 Hz drives MN9
+  condition: sez_FMIn_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 1 (SS48944: 0.7, SS48949: 0.7, SS48948:
+    1; See also Shiu, Sterne et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 0.3667 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P055
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: foxglove activation at 50 Hz drives MN9
+  condition: sez_foxglove_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS40909, SS40926: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P056
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: fudog activation at 50 Hz drives MN9
+  condition: sez_fudog_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35291: 0; See also Shiu, Sterne
+    et al., 2022)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P057
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: G2N_1 activation at 50 Hz drives MN9
+  condition: sez_G2N_1_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 1 (SS56399: 1; See also Shiu, Sterne
+    et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 12.3667 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P058
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: gallinule activation at 50 Hz drives MN9
+  condition: sez_gallinule_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS32060, SS34089, SS34096, SS31362:
+    0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P059
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: gazebo activation at 50 Hz drives MN9
+  condition: sez_gazebo_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS28878: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P060
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: genie activation at 50 Hz drives MN9
+  condition: sez_genie_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35835: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P061
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: gnome activation at 50 Hz drives MN9
+  condition: sez_gnome_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS37818: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P062
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: good_dog activation at 50 Hz drives MN9
+  condition: sez_good_dog_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47293: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P063
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: gumdrop activation at 50 Hz drives MN9
+  condition: sez_gumdrop_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS46373: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P064
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: handle activation at 50 Hz drives MN9
+  condition: sez_handle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS42328, SS47287: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P065
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: handup activation at 50 Hz drives MN9
+  condition: sez_handup_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47287: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P066
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: haystack activation at 50 Hz drives MN9
+  condition: sez_haystack_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS32391: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P067
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: horn activation at 50 Hz drives MN9
+  condition: sez_horn_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38555: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P068
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: horntail activation at 50 Hz drives MN9
+  condition: sez_horntail_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS51950: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P069
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: horseshoe activation at 50 Hz drives MN9
+  condition: sez_horseshoe_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41410, SS41414, SS41397: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P070
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: hound activation at 50 Hz drives MN9
+  condition: sez_hound_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47232: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P071
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: hyacinth activation at 50 Hz drives MN9
+  condition: sez_hyacinth_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39890: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P072
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: justice activation at 50 Hz drives MN9
+  condition: sez_justice_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS29813: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P073
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: kelp activation at 50 Hz drives MN9
+  condition: sez_kelp_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39895, SS43885, SS43889: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P074
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: kitty activation at 50 Hz drives MN9
+  condition: sez_kitty_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41391: 0)'
+  shiu_v630:
+    call: up
+    correct: false
+    value: MN9 7.3 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P075
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: knees activation at 50 Hz drives MN9
+  condition: sez_knees_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS42927: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P076
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: kokopelli activation at 50 Hz drives MN9
+  condition: sez_kokopelli_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38523: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P077
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: landslide activation at 50 Hz drives MN9
+  condition: sez_landslide_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38119: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P078
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: lion activation at 50 Hz drives MN9
+  condition: sez_lion_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS36657: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P079
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: mandala activation at 50 Hz drives MN9
+  condition: sez_mandala_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38164, SS38165: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P080
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: marge activation at 50 Hz drives MN9
+  condition: sez_marge_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.1 (SS32463: 0.1)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P081
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: meteor activation at 50 Hz drives MN9
+  condition: sez_meteor_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35420: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P082
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: mime activation at 50 Hz drives MN9
+  condition: sez_mime_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47275: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P083
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: mist activation at 50 Hz drives MN9
+  condition: sez_mist_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS34739: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P084
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: moor activation at 50 Hz drives MN9
+  condition: sez_moor_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38140, SS45952, SS51939: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P085
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: mothership activation at 50 Hz drives MN9
+  condition: sez_mothership_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS38535: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P086
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: mute activation at 50 Hz drives MN9
+  condition: sez_mute_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS42606: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P087
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: nagini activation at 50 Hz drives MN9
+  condition: sez_nagini_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47322: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P088
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: nori activation at 50 Hz drives MN9
+  condition: sez_nori_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS50701: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P089
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: oink activation at 50 Hz drives MN9
+  condition: sez_oink_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS47078: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P090
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: OinkT activation at 50 Hz drives MN9
+  condition: sez_OinkT_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS32394: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P091
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: oval activation at 50 Hz drives MN9
+  condition: sez_oval_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39916: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P092
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: peacock activation at 50 Hz drives MN9
+  condition: sez_peacock_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS30409: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P093
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: peafowl activation at 50 Hz drives MN9
+  condition: sez_peafowl_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS37792: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P094
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: peahen activation at 50 Hz drives MN9
+  condition: sez_peahen_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39038: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P095
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: phantom activation at 50 Hz drives MN9
+  condition: sez_phantom_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.6 (SS44877: 0.6; See also Shiu,
+    Sterne et al., 2022)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P096
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: planter activation at 50 Hz drives MN9
+  condition: sez_planter_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS36658: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P097
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: pleco activation at 50 Hz drives MN9
+  condition: sez_pleco_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41967: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P098
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: pringle activation at 50 Hz drives MN9
+  condition: sez_pringle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS43334, SS43335, SS43348: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P099
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: pSG1 activation at 50 Hz drives MN9
+  condition: sez_pSG1_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45940, SS45950, SS45937: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P100
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: puddle activation at 50 Hz drives MN9
+  condition: sez_puddle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS27600, SS46204, SS46205: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P101
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: rattle activation at 50 Hz drives MN9
+  condition: sez_rattle_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.9 (SS46917: .9; SS:50091: .9;
+    See also Shiu, Sterne et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 1.8667 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P102
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: rocket activation at 50 Hz drives MN9
+  condition: sez_rocket_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS29686, SS29687, SS29688: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P103
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: rose activation at 50 Hz drives MN9
+  condition: sez_rose_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS46955: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P104
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: roundup activation at 50 Hz drives MN9
+  condition: sez_roundup_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 1 (SS47730: .9, SS47731: .8, SS47744:
+    1, SS47745: .9; See also Shiu, Sterne et al., 2022)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 79.5 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P105
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: ruby activation at 50 Hz drives MN9
+  condition: sez_ruby_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS43355, SS43359: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P106
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: Salivary_MN13 activation at 50 Hz drives MN9
+  condition: sez_Salivary_MN13_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS35823: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P107
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: seagull activation at 50 Hz drives MN9
+  condition: sez_seagull_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41402: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P108
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: shark activation at 50 Hz drives MN9
+  condition: sez_shark_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45729: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P109
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: sink_sync activation at 50 Hz drives MN9
+  condition: sez_sink_sync_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.2 (SS31372: 0.2)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 22.1667 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P110
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: snake activation at 50 Hz drives MN9
+  condition: sez_snake_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS31705, SS31708: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P111
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: spirit activation at 50 Hz drives MN9
+  condition: sez_spirit_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS49430: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P112
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: spray activation at 50 Hz drives MN9
+  condition: sez_spray_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39867: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P113
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: sullivan activation at 50 Hz drives MN9
+  condition: sez_sullivan_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS42638, SS42639: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P114
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: sundrop activation at 50 Hz drives MN9
+  condition: sez_sundrop_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS51985, SS51987, SS51988, SS51989:
+    0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P115
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: tentacular activation at 50 Hz drives MN9
+  condition: sez_tentacular_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0.5 (SS51930: .5)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P116
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: TH_VUM activation at 50 Hz drives MN9
+  condition: sez_TH_VUM_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 1 (SS46885: .9, SS46889: 1; See
+    also Marella et al., 2012)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: MN9 0.0333 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P117
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: tinctoria activation at 50 Hz drives MN9
+  condition: sez_tinctoria_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39007, SS39020: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P118
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: tophat activation at 50 Hz drives MN9
+  condition: sez_tophat_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39932, SS39993:0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P119
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: TPN4 activation at 50 Hz drives MN9
+  condition: sez_TPN4_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS44856: 0; SS44866: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P120
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: trident activation at 50 Hz drives MN9
+  condition: sez_trident_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS46209, SS46211, SS46214: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P121
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: trogon activation at 50 Hz drives MN9
+  condition: sez_trogon_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45730: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P122
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: trumpet activation at 50 Hz drives MN9
+  condition: sez_trumpet_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS42603: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P123
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: tulip activation at 50 Hz drives MN9
+  condition: sez_tulip_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45941: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P124
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: tundra activation at 50 Hz drives MN9
+  condition: sez_tundra_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41386: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P125
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: turner activation at 50 Hz drives MN9
+  condition: sez_turner_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS45676, SS49422: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P126
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: twirl activation at 50 Hz drives MN9
+  condition: sez_twirl_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS51958: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P127
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: usnea activation at 50 Hz drives MN9
+  condition: sez_usnea_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 1 (SS37122: 1; SS31022:1; See also
+    Shiu, Sterne et al., 2022)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P128
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: vice activation at 50 Hz drives MN9
+  condition: sez_vice_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS49415: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P129
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: wafflecone activation at 50 Hz drives MN9
+  condition: sez_wafflecone_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS50698: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P130
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: weaver activation at 50 Hz drives MN9
+  condition: sez_weaver_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39883: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P131
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: web activation at 50 Hz drives MN9
+  condition: sez_web_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS41434, SS41448: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P132
+  location: Fig. 2a-c; Supplementary Table 3; Supplementary Table 10 row 4
+  claim: whisker activation at 50 Hz drives MN9
+  condition: sez_whisker_50
+  readout: MN9_contra_L
+  baseline: rest
+  expect: none
+  experiment: 'optogenetic activation: fraction of flies with rostrum extension 0 (SS39947, SS42349: 0)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 0.0 Hz (Supplementary Table 3, 50 Hz, MN9_Left)
+- id: P133
+  location: Fig. 3b-e; Supplementary Table 9A; Supplementary Table 10 row 5
+  claim: bitter GRNs at 200 Hz eliminate MN9 firing to weak sugar (60 Hz)
+  condition: sugarL_60_bitter_200
+  readout: MN9_contra_L
+  baseline: sugarL_60
+  expect: down
+  down_hz: 1.0
+  experiment: proboscis extension 26/30 off, 3/30 on (Gr66a > Chrimson, 50 mM sucrose)
+  shiu_v630:
+    call: down
+    correct: true
+  verify:
+  - 'rates: weak sugar 60 Hz (MN9 near 40 Hz, Fig. 3f and Supplementary Table 1A: 36.4 Hz), bitter and Ir94e 200
+    Hz (top of the Fig. 3b,c grid); the paper gives no single rate'
+  - elimination threshold 1 Hz from Fig. 3f ('reduce 40 Hz MN9 firing to 1 Hz')
+- id: P134
+  location: Fig. 3b-e; Supplementary Table 9A; Supplementary Table 10 row 5
+  claim: bitter GRNs at 200 Hz eliminate MN9 firing to strong sugar (200 Hz)
+  condition: sugarL_200_bitter_200
+  readout: MN9_contra_L
+  baseline: sugarL_200
+  expect: down
+  down_hz: 1.0
+  experiment: proboscis extension 30/30 off, 5/30 on (1 M sucrose)
+  shiu_v630:
+    call: down
+    correct: true
+  verify:
+  - 'rates: weak sugar 60 Hz (MN9 near 40 Hz, Fig. 3f and Supplementary Table 1A: 36.4 Hz), bitter and Ir94e 200
+    Hz (top of the Fig. 3b,c grid); the paper gives no single rate'
+  - elimination threshold 1 Hz from Fig. 3f ('reduce 40 Hz MN9 firing to 1 Hz')
+- id: P135
+  location: Fig. 3b-e; Supplementary Table 9A; Supplementary Table 10 row 5
+  claim: ir94e GRNs at 200 Hz eliminate MN9 firing to weak sugar (60 Hz)
+  condition: sugarL_60_ir94e_200
+  readout: MN9_contra_L
+  baseline: sugarL_60
+  expect: down
+  down_hz: 1.0
+  experiment: proboscis extension 24/26 off, 3/26 on (Ir94e > Chrimson, 50 mM sucrose)
+  shiu_v630:
+    call: down
+    correct: true
+  verify:
+  - 'rates: weak sugar 60 Hz (MN9 near 40 Hz, Fig. 3f and Supplementary Table 1A: 36.4 Hz), bitter and Ir94e 200
+    Hz (top of the Fig. 3b,c grid); the paper gives no single rate'
+  - elimination threshold 1 Hz from Fig. 3f ('reduce 40 Hz MN9 firing to 1 Hz')
+- id: P136
+  location: Fig. 3b-e; Supplementary Table 9A; Supplementary Table 10 row 5
+  claim: ir94e GRNs at 200 Hz eliminate MN9 firing to strong sugar (200 Hz)
+  condition: sugarL_200_ir94e_200
+  readout: MN9_contra_L
+  baseline: sugarL_200
+  expect: none
+  down_hz: 1.0
+  experiment: proboscis extension 25/26 off, 20/26 on (1 M sucrose)
+  shiu_v630:
+    call: none
+    correct: true
+  verify:
+  - 'rates: weak sugar 60 Hz (MN9 near 40 Hz, Fig. 3f and Supplementary Table 1A: 36.4 Hz), bitter and Ir94e 200
+    Hz (top of the Fig. 3b,c grid); the paper gives no single rate'
+  - elimination threshold 1 Hz from Fig. 3f ('reduce 40 Hz MN9 firing to 1 Hz')
+- id: P137
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Clavicle responds to water GRN activation
+  condition: water_260
+  readout: type_Clavicle
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 117.03 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P138
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Phantom responds to water GRN activation
+  condition: water_260
+  readout: type_Phantom
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 148.17 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P139
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Rattle responds to water GRN activation
+  condition: water_260
+  readout: type_Rattle
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 42.13 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P140
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Usnea responds to water GRN activation
+  condition: water_260
+  readout: type_Usnea
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 123.57 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P141
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: MN6 responds to water GRN activation
+  condition: water_260
+  readout: type_MN6
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 36.67 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+  - 'MN6 water response: Supplementary Table 10 cites ''this paper'''
+- id: P142
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: MN9 responds to water GRN activation
+  condition: water_260
+  readout: MN9_contra_L
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 50.30 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P143
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Zorro responds to water GRN activation
+  condition: water_260
+  readout: type_Zorro
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 128.40 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P144
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Fudog responds to water GRN activation
+  condition: water_260
+  readout: type_Fudog
+  baseline: rest
+  expect: up
+  experiment: responds to water (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 113.80 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P145
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: G2N-1 responds to water GRN activation
+  condition: water_260
+  readout: type_G2N-1
+  baseline: rest
+  expect: none
+  experiment: no significant response (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: false
+    value: 38.77 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P146
+  location: Fig. 4a; Supplementary Table 5; Supplementary Table 10 row 6
+  claim: Roundup responds to water GRN activation
+  condition: water_260
+  readout: type_Roundup
+  baseline: rest
+  expect: none
+  experiment: no significant response (Supplementary Tables 5 and 10)
+  shiu_v630:
+    call: up
+    correct: false
+    value: 38.67 Hz at 260 Hz (Supplementary Table 6A)
+  verify:
+  - 'stimulation rate: 260 Hz, the top of Supplementary Table 6A (''>0 Hz at any rate'')'
+- id: P147
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Bract lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Bract
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 30/40 off, 19/40 on)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.5548 of control (Supplementary Table 6C)
+- id: P148
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Clavicle lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Clavicle
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 32/50 off, 11/50 on)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.0199 of control (Supplementary Table 6C)
+- id: P149
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing G2N-1 lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_G2N-1
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: No (GtACR1, 44/50 off, 37/50 on)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 0.8206 of control (Supplementary Table 6C)
+- id: P150
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Phantom lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Phantom
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: No (GtACR1, 24/40 off, 25/40 on)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 2.7973 of control (Supplementary Table 6C)
+- id: P151
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Rattle lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Rattle
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 33/40 off, 14/40 on)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.5349 of control (Supplementary Table 6C)
+- id: P152
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Roundup lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Roundup
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 29/41 off, 11/41 on)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.0 of control (Supplementary Table 6C)
+- id: P153
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Tophat lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Tophat
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: No (GtACR1, 24/40 off, 27/40 on)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 0.9435 of control (Supplementary Table 6C)
+- id: P154
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Tulip lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Tulip
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: No (GtACR1, 31/38 off, 34/38 on)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 2.8771 of control (Supplementary Table 6C)
+- id: P155
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Fudog lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Fudog
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: none
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: No (GtACR1, 20/30 off, 19/30 on)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: MN9 at 1.2359 of control (Supplementary Table 6C)
+- id: P156
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Usnea lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Usnea
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 31/40 off, 4/40 on)'
+  shiu_v630:
+    call: none
+    correct: false
+    value: MN9 at 1.887 of control (Supplementary Table 6C)
+- id: P157
+  location: Fig. 4c,d; Supplementary Tables 5, 9B; Supplementary Table 10 row 7
+  claim: silencing Zorro lowers MN9 firing to 160 Hz water by more than 20%
+  condition: water_160_silence_Zorro
+  readout: MN9_contra_L
+  baseline: water_160
+  expect: down
+  down_ratio: 0.8
+  experiment: 'required for proboscis extension to water: Yes (GtACR1, 23/40 off, 9/40 on)'
+  shiu_v630:
+    call: down
+    correct: true
+    value: MN9 at 0.3854 of control (Supplementary Table 6C)
+- id: P158
+  location: Fig. 5b; Supplementary Table 7A; Supplementary Table 10 row 8
+  claim: aBN1 responds to JON activation
+  condition: jon_all_220
+  readout: aBN1
+  baseline: rest
+  expect: up
+  up_hz: 2.0
+  experiment: responds to JON activation (Hampel et al. 2015)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 78.1667 Hz at 220 Hz (Supplementary Table 7A)
+  verify:
+  - 2 Hz response threshold taken from Fig. 5f ('greater than 2 Hz'); applied to every Fig. 5 activation prediction
+- id: P159
+  location: Fig. 5b; Supplementary Table 7A; Supplementary Table 10 row 8
+  claim: aDN1 responds to JON activation
+  condition: jon_all_220
+  readout: aDN1
+  baseline: rest
+  expect: up
+  up_hz: 2.0
+  experiment: responds to JON activation (Hampel et al. 2015)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 38.4333 Hz at 220 Hz (Supplementary Table 7A)
+  verify:
+  - 2 Hz response threshold taken from Fig. 5f ('greater than 2 Hz'); applied to every Fig. 5 activation prediction
+- id: P160
+  location: Fig. 5b; Supplementary Table 7A; Supplementary Table 10 row 8
+  claim: aDN2 responds to JON activation
+  condition: jon_all_220
+  readout: aDN2
+  baseline: rest
+  expect: up
+  up_hz: 2.0
+  experiment: responds to JON activation (Hampel et al. 2015)
+  shiu_v630:
+    call: up
+    correct: true
+    value: 38.5667 Hz at 220 Hz (Supplementary Table 7A)
+  verify:
+  - 2 Hz response threshold taken from Fig. 5f ('greater than 2 Hz'); applied to every Fig. 5 activation prediction
+- id: P161
+  location: Fig. 5d-f; Supplementary Table 7D; Supplementary Table 10 row 9
+  claim: silencing aBN1 lowers aDN1 firing to 140 Hz JON activation by more than 20%
+  condition: jon_all_140_silence_aBN1
+  readout: aDN1
+  baseline: jon_all_140
+  expect: down
+  down_ratio: 0.8
+  experiment: required for antennal grooming (Hampel et al. 2015)
+  shiu_v630:
+    call: down
+    correct: true
+    value: aDN1 at 0.0 of control (Supplementary Table 7D)
+- id: P162
+  location: Fig. 5d-f; Supplementary Table 7D; Supplementary Table 10 row 9
+  claim: silencing aBN2 lowers aDN1 firing to 140 Hz JON activation by more than 20%
+  condition: jon_all_140_silence_aBN2
+  readout: aDN1
+  baseline: jon_all_140
+  expect: down
+  down_ratio: 0.8
+  experiment: required for antennal grooming (Hampel et al. 2015)
+  shiu_v630:
+    call: down
+    correct: true
+    value: aDN1 at 0.746 of control (Supplementary Table 7D)
+- id: P163
+  location: Fig. 5g,h; Supplementary Table 8; Supplementary Table 10 row 10
+  claim: JO-CE activation at 150 Hz drives aBN1
+  condition: jon_ce_150
+  readout: aBN1
+  baseline: rest
+  expect: up
+  up_hz: 2.0
+  experiment: 'aBN1 calcium response to optogenetic activation: robust (Fig. 5h)'
+  shiu_v630:
+    call: up
+    correct: true
+    value: aBN1 50.77 Hz (Supplementary Table 8)
+  verify:
+  - 2 Hz threshold (Fig. 5f); the paper calls 1.23 Hz 'will not elicit robust aBN1 activity'
+- id: P164
+  location: Fig. 5g,h; Supplementary Table 8; Supplementary Table 10 row 10
+  claim: JO-F activation at 150 Hz drives aBN1
+  condition: jon_f_150
+  readout: aBN1
+  baseline: rest
+  expect: none
+  up_hz: 2.0
+  experiment: 'aBN1 calcium response to optogenetic activation: none (Fig. 5h)'
+  shiu_v630:
+    call: none
+    correct: true
+    value: aBN1 1.23 Hz (Supplementary Table 8)
+  verify:
+  - 2 Hz threshold (Fig. 5f); the paper calls 1.23 Hz 'will not elicit robust aBN1 activity'

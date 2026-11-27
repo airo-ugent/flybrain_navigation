@@ -1,0 +1,155 @@
+# A priori targets and fixed quantities (docs/04 1.3, 1.11; docs/06 section 6).
+# Skeleton, nothing registered. Smoke of the D2 shape on simulated replay only; the real pilot session
+# does not exist. Status values: "[stand-in] sprint N (run)", "[not measured: needs ...]" or "plan".
+
+operating_point:
+  drive:
+    rule: "docs/04 1.3, E1 item 4: constant current, else Poisson background or afferent-only drive"
+    value: {kind: poisson_background, rate_hz: 2, gain_mv: 0.06875}
+    status: "[stand-in] sprint 5 (E1-regime 0f0889151f0f4b25a29be9525ca74fe3), 19 per rung sprint 7 (b6b31acce68a4a54a1555066236694c3)"
+  rate_band_hz:
+    rule: "docs/04 1.3: per-superclass rate bands under the D1 stimuli (0.5 to 5 Hz, design)"
+    value: [0.5, 5]
+    status: "[stand-in] sprint 2 (placeholder band of the regime figures)"
+  regime_criterion:
+    rule: "docs/04 E1 item 4: >= 80% of superclasses in band, < 1% of neurons above 100 Hz, connectome and >= 90% of each rung's pilot instances"
+    value: {in_band_share: 0.8, above_100hz_share: 0.01, rung_share: 0.9}
+    status: plan
+  gain_drive_grid:
+    rule: "docs/04 1.3: one 4 x 4 grid (16 evaluations) per instance, one loss, ties to the lower gain"
+    value: {gain_mv: [0.06875, 0.1375, 0.275, 0.55], rate_hz: [0.25, 0.5, 1, 2], extension_hz: [3, 5]}
+    status: "[stand-in] sprint 7 (wp1-regime-19.md; the 3 and 5 Hz extension is declared there)"
+  dn_criterion:
+    rule: "docs/04 1.9 item 1a: >= 20% of the DN pool task-modulated (Mann-Whitney p < 0.01) at a mean rate >= 1 Hz"
+    value: null
+    status: "[not measured: needs teacher-driven task replay at the registered operating point]"
+  g_fe:
+    rule: "docs/04 1.3: VPN rates at a preset target, set with central-to-VPN edges cut"
+    value: {g_fe: 0.05, target_hz: 30, vpn_rate_hz: 24.3}
+    status: "[stand-in] target sprint 4 (raised from 20 Hz after a run; see deviations.md), g_fe sprint 8 (E3-pilot f5a0450545a0434280d68a3c7841d515)"
+  added_unit_scale:
+    rule: "docs/04 1.3, E1 gate (b): multiples 1, 0.5, 2 of the scale rule, first passing version, else no added units"
+    value: units_off
+    status: "[stand-in] sprint 5 (wp1-ol-units.md; recommended variant a_substep_norm not registered)"
+  scale_factors:
+    rule: "docs/04 1.3: per instance only if gates (b) to (d) fail; H1 with and without"
+    value: null
+    status: "[not measured: needs gates (b) to (d) at 30 trials on the registered operating point]"
+  weight_rule:
+    rule: "docs/04 1.3: count x sign x one global gain"
+    value: {tie_rule: ties_fixed, synapse_threshold: null, histamine: excitatory}
+    status: "[stand-in] sprints 1 and 4"
+  s:
+    rule: "docs/04 1.3, E1 'Time scaling': analytic rule on the T1 and T3 design distributions, latency ceiling"
+    value: 1
+    status: "[stand-in] sprint 4 (the rule gives 10; 3 admissible only with one bound relaxed; WP1-time-scaling 4d941ad744aa40928edd62b8d4072523)"
+  engine_step:
+    rule: "docs/04 E1 dt parity: r >= 0.95, >= 90% of active neurons within max(2 Hz, 0.2 r)"
+    value: compiled CUDA-graph sync-free CSR step, dt 1 ms, rate-level parity
+    status: "[stand-in] sprint 8 (r 0.999987, 100% within on one block; not bit-reproducible)"
+
+readout:
+  tau_r_ms:
+    rule: "docs/04 1.3, docs/05 6.1: DN rates filtered with tau_r = 50 ms of robot time"
+    value: 50
+    status: plan
+  dn_sd_floor_hz:
+    rule: "docs/04 1.3: standardised by max(SD, 1 Hz)"
+    value: 1
+    status: plan
+  dn_pool_size:
+    rule: "docs/05 6.1: the male-cns descending superclass, shared by every instance"
+    value: 1316
+    status: "[stand-in] sprint 3 (input map 68d9cf1e77830221)"
+  trained_parameters:
+    rule: "docs/04 1.6: 2(N_DN + 1) under HM-c"
+    value: 2634
+    status: "[stand-in] computed from dn_pool_size"
+  ridge_lambda_grid:
+    rule: "docs/04 1.3: nested CV over 17 log-spaced values, 1e-4 to 1e4, per instance and outer fold"
+    value: {n: 17, low: 1.0e-4, high: 1.0e4, outer_folds: 5, inner_folds: 4, shared_over_outputs: true}
+    status: "[stand-in] sprint 5 (one lambda per fold for both outputs; wp3-readout-notes.md item 2)"
+  label_lag_ms:
+    rule: "docs/04 1.13: median E1 input-to-DN latency, rounded to the 20 ms sync period; 0 to 200 ms as sensitivity"
+    value: 0
+    status: "[stand-in] sprints 7 and 8 (pilot ran at lag 0); needs L_fe and L_core from E1"
+  g_hat:
+    rule: "docs/04 1.6: gradient-boosted trees of e on f = (sin phi_c, cos phi_c, min(d_c, 2.5 m)), cross-fitted once over scene-block folds and frozen"
+    value: {model: HistGradientBoostingRegressor, params: sklearn_defaults, folds: 5, zero_if_oof_r2_le_0: true, oof_r2: [-0.119, -0.118], used: [false, false]}
+    status: "[stand-in] sprint 6 (rule), sprint 8 (values; E3-pilot f5a0450545a0434280d68a3c7841d515)"
+  u_goal:
+    rule: "docs/04 1.6: y_free (online chain) + g_hat; twist-free linear law if the chain misses the D3 budget"
+    value: linear_law_lambda_1e-4
+    status: "[stand-in] sprint 10 (closed loop only; the online chain is not in the loop)"
+
+teacher:
+  solver:
+    rule: "docs/04 1.5: MPPI-style sampling controller in (v_x, omega), 2 s horizon"
+    value: {samples: 1024, iterations_per_step: 1, sd_omega: 0.4, temperature: 0.05}
+    status: "[stand-in] sprint 6 (wp3-teacher-notes.md item 11)"
+  quality_bar:
+    rule: "docs/04 1.5: success >= 95%, no validation collision, 5th-percentile human clearance >= 0.5 m"
+    value: null
+    status: "[not measured: needs a teacher quality-bar run on twin courses]"
+
+ladder:
+  generator:
+    rule: "docs/04 1.11: the generator commit is registered"
+    value: {version: ladder/0.3, n9_version: ladder/0.4, commit: null}
+    status: "[not measured: needs the prereg-v1 tag]"
+  floor_table:
+    rule: "docs/04 E2: a rung is confirmatory only if >= 30% of effective VPN-to-DN weight changes"
+    value: {id: b4fde512b2193a38, n3t_id: 833c79017acc7a95, N5: 2.946, N1: 1.888, N4: 1.593, N4s: 1.544, N2: 0.902, N3c: 0.823, N9: 0.479, N9c: 0.434, N3t: 0.025, N3s: 0.0251}
+    status: "[stand-in] sprint 5 (WP1-ladder 89b795a9b07d4528aa4acf1d958716f3, f52a1708f6dc417a8b56a9e59936d794); 3 to 5 seeds per rung"
+  type_level_rung:
+    rule: "docs/04 E2: the finest of N3s, N3t and N3c that clears the floor, named in Stage 1; if none, H1's family is N1 alone"
+    value: {rung: N3c, changed_share: 0.823, change_check_edges: 0.677, change_check_bar: 0.90}
+    status: "[stand-in] sprint 5 (N3c clears the floor, fails its own change check)"
+  instance_counts:
+    rule: "docs/04 E2: K = 99 per rung open loop; closed loop 49 (N1, type-level) or 20; pilot 19 each of N5, N1, N3s (+ type-level)"
+    value: {pilot_generated: {N5: 19, N1: 19, N3c: 19, N3s: 5}, pilot_states: {N5: 2, N1: 2, N3c: 2}}
+    status: "[stand-in] sprint 7 (WP1-ladder ab822453963b483cb9c65561c8196bd0), sprint 8 (states)"
+  input_map:
+    rule: "docs/04 1.3: frozen and hashed; a mismatching run does not start"
+    value: {id: 68d9cf1e77830221, outside_map: [lost-camera W (T4.2, T4.3), RE2 set, REr pools]}
+    status: "[stand-in] sprint 3; sprint 9 for the items outside the map (see deviations.md)"
+
+pilot_scenes:
+  rule: "docs/04 1.4, 1.11: pilot scenes and pilot null seeds never enter a confirmatory test; lists hashed at lodging"
+  value:
+    nominal: 20261009T083448Z (16 rooms, seed 100)
+    renders: {T4.7-dim-warm: 20261009T125456Z, T4.7-bright-cool: 20261009T212840Z, T4.8: 20261009T215242Z}
+    ego: {nominal: 20261009T131417Z, T4.7-dim-warm: 20261009T220502Z, T4.7-bright-cool: 20261009T221600Z, T4.8: 20261009T222653Z}
+    benchmark_pilot_part: [e02, e03, e10, e11]
+  status: "[stand-in] sprints 7 to 9; real pilot session [not measured: needs the E4 recording]"
+
+pilot_instances:
+  rule: "docs/04 E3 pilot: connectome and 19 pilot instances each of N5, N1, N3s (+ type-level) on pilot seeds"
+  value: {used_in_states: [N5-a9f549, N5-695045, N1-8b236d, N1-af82dc, N3c-8a1dad, N3c-6b2b2c], core_seed: "seed + block index", teacher_seeds: [0, 1], sensitivity_subject: {instance: N5-695045, draw: "numpy default_rng(20261010).integers(6) = 1, in list order"}}
+  status: "[stand-in] sprint 8 (generator seeds of these ids [verify]); subject sprint 11 task 3"
+
+connectome_dependent_choices:
+  rule: "docs/04 E3 pilot, docs/06 principle 6: declared in Stage 1 with a sensitivity run in which a random pilot instance plays the connectome"
+  value:
+    declared:
+      - leak check (b) (connectome goal decoding against rung medians; named by docs/04)
+      - RE1 positive control (connectome T >= 0.5; named by docs/04; not run)
+      - g_fe target raised from 20 to 30 Hz after a connectome run (sprint 4; deviations.md); g_fe itself is set on VPN-to-VPN weights equal in every instance and came out 0.05 again with another subject
+      - descriptor rank threshold chosen on connectome data (sprint 6; wp3-descriptors.md)
+    open_declare_or_argue_away:
+      - operating point (connectome's best drive-only point; shared by N5 and N1 there; differs with the front end on; E1 item 4 requires the connectome to pass)
+      - type-level slot and H2 floor (changed share measured against the identity's weights; structural)
+      - device parity checked on the first listed instance (the identity)
+    not_dependent: [SESOI (rung medians and N6 only), the closed-loop goal arm (identity core, zero readout)]
+    sensitivity_run: {subject: N5-695045, identity_role: N5 null (N5-abdbef), outcome: "same shape, 113 of 113 state hashes, bit-equal information retained; only the rank test changes, by design"}
+  status: "[stand-in] sprint 11 task 3 (D2-pilot 6bda082d81e64482826be3244af41328, openloop_pilot/4d90dae746794547; wp3-sensitivity-run.md): one subject, open loop only; the closed-loop bundle is configuration only"
+
+descoping:
+  rule: "docs/01 section 10, docs/04 1.11: cuts at D2, recorded in Stage 1, in the order: atlas extras and non-required robustness; N2; X5; closed-loop K = 49 (then 20); H2 real arm; E7-lite"
+  value: []
+  status: "[not measured: needs the PI's D2 decision]"
+
+twin_gate:
+  rule: "docs/04 1.10: camera KS <= 0.1, band power within 25%; flow error <= 20%; lidar median <= 3 cm, p95 <= 10 cm, glass within 0.2; sonar within 0.2 per 10 deg; looming within 20 ms; base rise time within 20%, Allan within factor 2"
+  value: null
+  status: "[not measured: needs the twin-gate recordings; machinery only, sprint 7 (WP2-twin-gate 8241035db4944b68bf4e3714cbd582a8, two twin scenes, verdicts meaningless)]"

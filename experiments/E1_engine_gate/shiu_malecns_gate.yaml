@@ -1,0 +1,23 @@
+# E1 male-CNS replication gate (docs/04 E1 "Male-CNS Shiu predictions", PI decision 8 of 2026-10-12: a
+# decision, not yet the OSF registration; every number is a smoke until the registration note is filed).
+# Shiu's 164 predictions mapped by scripts/map_shiu_predictions_malecns.py --rule name-fallback (map_key),
+# run on the male-cns v1.0 core with Shiu's drive form (no background; the orchestrator's ruling for the
+# replication gate, flagged for the PI) on the deterministic GPU step. Validated by
+# scripts/run_e1_shiu_malecns.py ShiuMaleCNSGateConfig; run with
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t e1-shiu-malecns -- uv run --frozen --extra frontend python -I \
+#       scripts/run_e1_shiu_malecns.py --config experiments/E1_engine_gate/shiu_malecns_gate.yaml
+run_id: e1-shiu-malecns-gate
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr            # SyncFreeCSREngine (the torch CSR model, sync-free), cuda
+dt: 0.1                      # ms, as Shiu (Brian2 default)
+step: deterministic          # PI decision 3: the deterministic uncompiled GPU step
+dataset: male-cns_v1.0_core
+map_key: 24842ecd25572ec1    # data/derived/shiu_malecns_map, rule name-fallback
+t_run_ms: 1000.0             # Shiu t_run
+n_trials: 30                 # docs/04 E1: thirty 1 s trials per condition
+batch: 30                    # trials per engine
+max_spikes_per_trial: 512    # spike slots per step and trial at dt 0.1 ms (doubled on overflow; the CPU dry run needed x8 of 64)
+max_edges_per_trial: 131072  # edge slots per step and trial (doubled on overflow)
+fraction_min: 0.8            # docs/04 bar, scored on the mapped set (PI decision 8)

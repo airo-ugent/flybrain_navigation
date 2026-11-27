@@ -1,0 +1,18 @@
+# Leak checks (b) and (c) and the teacher items on the K = 5 pilot with ego streams and N5
+# (experiments/E3_openloop/pilot_k5_ego.yaml), without grey states: for the D2 statistics while the CPU
+# grey states of leak_checks_k5_ego.yaml run. A smoke of the D2 shape on simulated replay, not a result;
+# every value is a stand-in for an open PI decision, nothing is a gate decision. Run with
+#   scripts/polite_run.sh -c 6 -m 32G -g none -t leak-k5-ego-bc -- uv run --frozen --extra frontend \
+#       python -I scripts/run_leak_checks.py --config experiments/E3_openloop/leak_checks_k5_ego_bc.yaml
+# Record: docs/decisions/wp3-d2-stats-k5-ego.md.
+run_id: d2-leak-checks-k5-ego-bc
+paper: A
+experiment: E3
+seed: 0                       # unused: the pilot's seeds (seed + block index) are reused
+engine: torch_csr
+dt: 1.0
+
+pilot: data/derived/openloop_pilot/96de8aa9cbfbd787
+grey_condition: null          # (a) not run here: (b), (c) and the teacher items, for the D2 statistics
+delta: 0.01                   # stand-in, as in sprints 11 and 16 (the SESOI output is not fed back)
+figures: E3_d2_stats

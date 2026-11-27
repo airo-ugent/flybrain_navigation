@@ -1,0 +1,501 @@
+# docs/status/dashboard.yaml: the PI view at the top of the status page (scripts/status_page.py).
+#
+# The orchestrator rewrites this file at every sprint close and each evening; the page picks it up
+# within a minute. Format: JSON written as YAML (JSON is valid YAML), so the generator stays
+# standard-library only. Lines whose first non-blank character is "#" are comments and are dropped
+# before parsing; no comments inside the braces. Keys:
+#
+#   updated            ISO time of this update (Brussels time, with offset).
+#   sprint             the current sprint, one short phrase.
+#   headline           one sentence: where we stand today.
+#   changed            up to 4 one-line bullets, newest first: what changed since the previous update.
+#   results            rows {what, status, number, meaning, figure, record, date}:
+#                        status   one of pass | provisional | fail | open | not_run | set_aside
+#                        number   the measured value, short (shown in monospace)
+#                        meaning  one line: what the number means for the decision
+#                        figure   a figures/..., animations/... or diagrams/... path the page serves, or null
+#                        detail   optional: the run's own figure behind a figures/pi/ figure (a "run figure" link)
+#                        reading  optional: {see, judge, means} for the row's figure, or the path of a "figures"
+#                                 entry whose readings apply (shown under the image in the row's overlay)
+#                        record   the docs/decisions/... record that holds the number
+#                        also     optional list of further docs/... records that hold part of the number
+#                        date     ISO date of the run or record
+#   publish            per paper ("A", "B", "C", "C1"): {title, brief, verdict, earliest, items: [{item, status, note}]};
+#                        status as above; earliest is a date or "not before ..."; brief is a few words
+#                        for the digest line at the top.
+#   decisions_pending  [{short, question, recommendation, cost}]; short is a few words for the digest line; an empty list renders as "None pending".
+#   how_to_read        4 to 6 short strings "Lead: text" (the lead is set in bold) for "How to read this page".
+#   figures            up to 8 cards for "Key figures today": {caption, path, status, see, judge, means, record, also?}
+#                        caption  the finding in one sentence (the card's title): the figure's own title, verbatim
+#                        path     as for results.figure; the PI figures are figures/pi/<name>.png (scripts/pi_figures.py)
+#                        status   as for results.status (the card's badge)
+#                        see      what you are looking at: axes and marks, one or two sentences
+#                        judge    how to judge it: the criterion and where the marks sit against it, with the number
+#                        means    what it means for the decision: the consequence, who decides, what next
+#                        record   the docs/decisions/... record the numbers come from; also: further records
+#   next               up to 4 one-line bullets: the next 48 hours.
+#
+# Every number is a smoke until the registration note is filed; the page says so once, in the header.
+{
+  "updated": "2026-10-22T11:58+02:00",
+  "sprint": "sprint 33 landed (11:46): the registration note draft rewritten around the null (725 lines, Fable-reviewed), with the dated amendment for decision 58 and both drive options for your choice; the two connectivity sprints and their quality passes are committed; the card is free and nothing runs before your answers below",
+  "headline": "On T1 streams no spiking core keeps anything of the teacher's avoidance target that the front end alone does not keep better, at K = 5 on sixteen rooms at both drives and on the gain and drive grid. The connectivity tests say which DNs the scene reaches is set by the wiring and the same in the connectome and the null wirings, the connectome's reached set is neither larger nor nearer, and the reached DNs themselves carry little of the avoidance component (a few hundredths on the connectome and N3c, nothing on N5 and N1) while the unreached carry none; so the null is a property of what the cores pass to the DNs on this readout path, not of the readout over all columns nor of the drive.",
+  "changed": [
+    "2026-10-22 11:47 The registration note draft is rewritten around the null (docs/decisions/registration-note-draft.md): D1 as decided at both drives, the amendment for decision 58 with options A and B, the K = 5 pilots as the pilot data, the SESOI and power by the plan's rule (Δ = 0.01 at both drives; K = 19 is estimation only; at K = 99 N3c has under 0.01 power at A and under 0.25 at B), the forecast, the connectivity diagnosis, the nuisance terms. Seven questions for you before filing are in its section 7 and below.",
+    "2026-10-22 11:28 Sprint 32b: the readout on the reached columns only. Raw I rises by 0.05 to 0.06 but only to the drive-off level; I minus I_ego is unchanged; random unreached columns give zero. The reached DNs carry little of the avoidance component, the unreached none. The note around the null is drafted next with both answers.",
+    "2026-10-22 10:32 Sprint 32 (the connectivity test) landed: reach is set by the wiring and does not differ in the connectome's favour; the null sits between reach and readout. Next on the CPU: the readout restricted to the reached columns (the record's check), then the registration note with the answer.",
+    "2026-10-22 09:50 Decision 63: the connectivity test first. Sprint 32 (CPU) launched: is the set of DNs the scene reaches nested across gains, how does reach follow the graph distance from the VPNs, and how does the connectome's reached set compare with the rungs'. The K = 5 record landed on Tuesday (wp3-t1-pilot-k5-subthreshold.md). The question blocked the loop from Tuesday noon to Thursday morning; the rule from it is on the board."
+  ],
+  "results": [
+    {
+      "what": "D1 regime check under decision 20 (g_fe 0.05, 19 per rung)",
+      "status": "pass",
+      "number": "connectome 22/25 in band, 1.65% >100 Hz; N5, N1, N3c 19/19",
+      "meaning": "Passes the relaxed criterion, but the drive alone passes too (about 90% of neurons at the drive-alone rate): a drive-alone pass.",
+      "figure": "figures/pi/regime.png",
+      "detail": "figures/E1_regime/e1-regime-registered-19-smoke-frontend-b3a82b2897e05a5b/rungs_frontend.png",
+      "reading": "figures/pi/regime.png",
+      "record": "docs/decisions/wp1-relaxed-point.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Gate (a): direction selectivity through the eye sampler",
+      "status": "provisional",
+      "number": "DSI ratio 1.084 (median DSI 0.313)",
+      "meaning": "Front end only, so the point does not enter it; which reference counts is still open.",
+      "figure": "figures/D1_gates/d1-sampler-registered-smoke-20261012-2031/a_sampler_dsi.png",
+      "reading": {
+        "see": "Direction selectivity (DSI) of the T4 and T5 types through the eye sampler, against flyvis on its own lattice (middle) and against the same directions without the sampler (right).",
+        "judge": "The bar is a ratio of at least 0.8 of the medians: median DSI 0.313 through the sampler, ratio 1.084 against lattice-direct flyvis and 0.999 against the same directions without the sampler; it passes against either reference.",
+        "means": "The eye sampler keeps the front end's motion vision; the operating point does not enter this gate. Which reference counts is still the PI's to register."
+      },
+      "record": "docs/decisions/wp1-gates-at-point.md",
+      "date": "2026-10-12"
+    },
+    {
+      "what": "Gate (b): loom selectivity, LPLC2 and LC4",
+      "status": "fail",
+      "number": "LPLC2 20%, LC4 0% (connectome; need >= 80%); with fitted scale factors, held-out: LPLC2 7/13/20%, LC4 0%",
+      "meaning": "LPLC2 loses to the receding disc; LC4 is suppressed by every disc; the plan's scale factors (decision 27) do not change that. The other branch, another readout, is a plan change for the PI.",
+      "figure": "figures/pi/gates.png",
+      "detail": "figures/D1_gates/d1-gates-bcd-30-registered-smoke-76fdfe33ce4ae89c/bc_timecourses_connectome.png",
+      "reading": "figures/pi/gates.png",
+      "record": "docs/decisions/wp1-relaxed-point.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Gate (c): giant fibre and MDN raised by loom",
+      "status": "fail",
+      "number": "GF 0%, MDN 30% vs controls 27% (connectome); with factors, held-out: GF 7% loom and 7% control, MDN 87% and 87%",
+      "meaning": "The giant fibre is tonic near 197 Hz and falls after every disc; MDN rises alike for loom and controls, with or without the fitted factors.",
+      "figure": "figures/pi/gates.png",
+      "detail": "figures/D1_gates/d1-gates-bcd-30-registered-smoke-76fdfe33ce4ae89c/gate_table.png",
+      "reading": "figures/pi/gates.png",
+      "record": "docs/decisions/wp1-relaxed-point.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Gate (d): rotation steering, DNa01+02",
+      "status": "pass",
+      "number": "connectome 100/100/100% at 15/30/60 deg/s",
+      "meaning": "Met on the connectome with the right sign in every trial, also under the fitted scale factors; not on N1 (15/12/22%) or N3c (60/72/83%; 97% at 60 deg/s with factors). One instance per rung: descriptive.",
+      "figure": "figures/pi/gates.png",
+      "detail": "figures/D1_gates/d1-gates-bcd-30-registered-smoke-76fdfe33ce4ae89c/d_timecourses_v30_connectome.png",
+      "reading": "figures/pi/gates.png",
+      "record": "docs/decisions/wp1-relaxed-point.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Ladder floor (structure ladder validity)",
+      "status": "pass",
+      "number": "N5, N1, N3c clear 30% on 99/99 (FlyWire 19/19)",
+      "meaning": "Every rung is valid; N3c's edges-changed check (0.751 of its cap) is reported, not a gate (decision 14).",
+      "figure": "figures/pi/ladder.png",
+      "detail": "figures/WP3_ladder_report/4d66e2d3e5b003be/change_shares.png",
+      "reading": "figures/pi/ladder.png",
+      "record": "docs/decisions/wp3-ladder-report-decided.md",
+      "date": "2026-10-12"
+    },
+    {
+      "what": "Replication gate (Shiu predictions)",
+      "status": "pass",
+      "number": "male CNS 132/158 = 0.835; FlyWire 144/164 = 0.878",
+      "meaning": "Passes on the 'none' rows; the directional subset is 0.702 and a silent engine would score 0.639.",
+      "figure": "figures/pi/replication.png",
+      "detail": "figures/E1_engine_gate/e1-shiu-malecns-gate_d3e285ce48db36df/predictions_reproduced.png",
+      "reading": "figures/pi/replication.png",
+      "record": "docs/decisions/wp1-shiu-malecns-gate.md",
+      "also": [
+        "docs/decisions/d1-note-draft.md"
+      ],
+      "date": "2026-10-12"
+    },
+    {
+      "what": "Engine nuisance terms (step and seed)",
+      "status": "provisional",
+      "number": "deterministic step 2.0-2.9x cost; seed SD ~0.005-0.008",
+      "meaning": "Measured and costed; the seed SD is as large as the K = 5 gap between rungs, so it must be in the statistic.",
+      "figure": "figures/E1_engine_gate/gpu-step-spread-c391143f66281030/seed_spread.png",
+      "reading": {
+        "see": "The open-loop statistic I for the connectome and one N1 instance under nine Poisson kick seeds, on nominal and T4.1 streams (left, middle), and whether a seed moves both networks together (right).",
+        "judge": "Seed SD 0.0074 (nominal) and 0.0068 (T4.1) for the connectome, 0.0085 and 0.0053 for N1; on I minus I_ego T4.1 the connectome's 0.0053 equals the K = 5 SESOI gap of 0.0055.",
+        "means": "The seed is as large as the effect the test looks for, so it is a registered nuisance factor in the statistic (decision 3), not something to average away later."
+      },
+      "record": "docs/decisions/wp1-poisson-seed-spread.md",
+      "also": [
+        "docs/decisions/wp1-deterministic-step.md"
+      ],
+      "date": "2026-10-11"
+    },
+    {
+      "what": "Open-loop H1 at K = 5 (loop room)",
+      "status": "set_aside",
+      "number": "connectome lowest of 16, ~1.3 seed SDs",
+      "meaning": "Descriptive only, within seed noise, at the old point; the loop-room task is set aside (decision 24).",
+      "figure": "figures/E3_pilot/e3-openloop-k5-ego-96de8aa9cbfbd787/ego_corrected.png",
+      "reading": {
+        "see": "I minus I_ego for each of the 16 networks at K = 5 (the connectome shaded, then N5, N1, N3c instances and N6), nominal and T4.1, at the old operating point.",
+        "judge": "No registered criterion applies at K = 5. The connectome is lowest of all 16 (0.0442 on T4.1, 0.0465 nominal), about 1.3 seed SDs below the rung medians; N6 (front end only) sits highest.",
+        "means": "Descriptive only, within seed noise and at a superseded point; the loop-room task is set aside (decision 24), and the forecast is redone on the K = 19 rehearsal on T1 streams."
+      },
+      "record": "docs/decisions/wp3-d2-stats-k5-ego.md",
+      "also": [
+        "docs/decisions/wp1-poisson-seed-spread.md"
+      ],
+      "date": "2026-10-10"
+    },
+    {
+      "what": "Closed-loop pSPL at K = 5 (loop room)",
+      "status": "set_aside",
+      "number": "arm means 0.902-0.908 (decision 21)",
+      "meaning": "The route asks nothing of the brain: arms differ only by the two contact rooms. Set aside (decision 24).",
+      "figure": "figures/pi/closed_loop_setaside.png",
+      "detail": "figures/E3_closedloop/scores-2eefe33a5bbafaeb/criterion.png",
+      "reading": "figures/pi/closed_loop_setaside.png",
+      "record": "docs/decisions/wp3-pspl-reference.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "T1 scene set (parametric rooms)",
+      "status": "provisional",
+      "number": "path 10.1-24.3 m, median 13.8 (200 seeds)",
+      "meaning": "Built and tested on the CPU; every value is a proposal for the PI, not registered.",
+      "figure": "figures/pi/t1_room.png",
+      "detail": "figures/wp2-t1-scenes/t1_train_1000000.png",
+      "reading": "figures/pi/t1_room.png",
+      "record": "docs/decisions/wp2-t1-scenes.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Teacher quality bar on T1 rooms",
+      "status": "fail",
+      "number": "29e: train 6/16, eval 6/8 (need 95%); no contact; p5 0.63/0.68 m; 12 failures: 2 sealed in view, 6 open only through clutter, 4 open",
+      "meaning": "Contacts are gone and half the rooms arrive; a person turning back freed three of the five sealed rooms, the teacher's own back-off freed none; the clutter band beside the route is now the largest group of failures (decision 35), and two rooms were lost to churn.",
+      "figure": "figures/pi/teacher_bar.png",
+      "reading": "figures/pi/teacher_bar.png",
+      "record": "docs/decisions/wp2-backing-off.md",
+      "also": [
+        "docs/decisions/wp2-yield-hysteresis.md",
+        "docs/decisions/wp2-standing-person.md",
+        "docs/decisions/wp2-walkers-width.md",
+        "docs/decisions/wp2-teacher-clutter.md"
+      ],
+      "date": "2026-10-14"
+    },
+    {
+      "what": "Localisation readout (decision 24's diagnostic): in code, loop-room pipeline smoke only",
+      "status": "provisional",
+      "number": "smoke on the stale loop-room pilot, per-rung median R² of route progress with a 2 s window: connectome 0.21, N5 -0.08, N1 -0.01, N3c 0.14, N6 0.62; the clock alone 0.93",
+      "meaning": "The code runs end to end and the memory question reads off the table (window beside current state, clock beside both), but on the loop room elapsed time explains progress, so these numbers say nothing about the wiring; the diagnostic proper is the first T1 open-loop pilot. The definition is a proposal for you, nothing is a gate.",
+      "record": "docs/decisions/wp3-localisation-readout.md",
+      "date": "2026-10-15"
+    },
+    {
+      "what": "K = 5 open-loop pilot on T1 streams (GPU 0, 2026-10-17): the connectome against N5, N1, N3c and N6, nominal and camera loss",
+      "status": "fail",
+      "number": "raw I nominal: connectome 0.021, N3c median 0.012, N5 -0.112, N1 -0.095, N6 0.222; I minus I_ego nominal: connectome 0.067, N5 0.029, N1 0.028, N3c 0.086, N6 0.074; under T4.3 every core within 0.01 of zero; only T4.2 enters",
+      "meaning": "Every spiking core keeps close to nothing of the teacher's avoidance target at this operating point, while the front end alone keeps 0.22; the connectome beats the random and degree-preserving nulls but not the type-level null, all within a few hundredths of zero. Diagnostics point at the 1 Hz Poisson drive dominating the DN rates and the ridge at the top of its grid; a pilot at K = 5, not the test.",
+      "record": "docs/decisions/wp3-t1-pilot-k5.md",
+      "date": "2026-10-17"
+    },
+    {
+      "what": "Sixteen-room T1 twin batch (GPU 0, 2026-10-16): the first twin run under the current rules",
+      "status": "provisional",
+      "number": "clean rooms 2 of 8 arrive, no collision, people p5 0.60 m; noised rooms 4 of 8, one person contact; 6 of 16 arrive as in the rehearsal, clean paths within 0.34 m of it; 2.19 s per control step on a shared card, 2.74 h",
+      "meaning": "The CPU rehearsal was a faithful proxy of the twin (same rooms arrive, same stalls to within two seconds), so the teacher's gap to its bar is real, not an artefact of the rehearsal; the data are the open-loop pilot's input tonight.",
+      "record": "docs/decisions/wp2-t1-timing-batch.md",
+      "date": "2026-10-16"
+    },
+    {
+      "what": "Two-room T1 twin smoke (Isaac, GPU 0): pipeline test",
+      "status": "provisional",
+      "number": "e00 arrival 71.5 s, 19.6 m route, no contact; e01 (island) timeout; 0.505 s per step at 2 rooms (shared card)",
+      "meaning": "The Isaac path works on T1 rooms (spawn, ray casting, 90 s loop, ego re-render); it checks the pipeline, not the bar; the batch figure script needs T1 support.",
+      "figure": "figures/pi/smoke_two_rooms.png",
+      "reading": "figures/pi/smoke_two_rooms.png",
+      "record": "docs/decisions/wp2-teacher-drive.md",
+      "date": "2026-10-13"
+    },
+    {
+      "what": "Registration note (Stage 1, Paper A)",
+      "status": "open",
+      "number": "first draft, not filed",
+      "meaning": "Until it is filed no number on this page is a result.",
+      "figure": null,
+      "record": "docs/decisions/registration-note-draft.md",
+      "date": "2026-10-12"
+    },
+    {
+      "what": "Storage",
+      "status": "open",
+      "number": "340 of 400 GiB",
+      "meaning": "Under the line; the K = 19 rehearsal adds about 190 GiB, so it waits for the team's data drive (decision 33: the line stays at 400).",
+      "figure": null,
+      "record": "docs/decisions/storage-cleanup-2026-10-12.md",
+      "date": "2026-10-13"
+    }
+  ],
+  "publish": {
+    "A": {
+      "title": "Paper A: frozen male-CNS connectome against matched null networks (H1, H2)",
+      "brief": "not yet; submission target end of July 2027",
+      "verdict": "Not yet: no registered operating point carries the gates and the T1 flow has not run; nothing is registered, so no claim.",
+      "earliest": "not before the Stage 1 registration (plan: mid-March 2027); submission target end of July 2027",
+      "items": [
+        {
+          "item": "A registered operating point that carries the gates",
+          "status": "fail",
+          "note": "regime passes at g_fe 0.05; gates (b) and (c) fail everywhere"
+        },
+        {
+          "item": "The T1 flow with five arms",
+          "status": "open",
+          "note": "scenes and planner built; teacher bar not met; arms in sprints 29 and 30"
+        },
+        {
+          "item": "The K = 19 rehearsal on T1 streams",
+          "status": "not_run",
+          "note": "after the five-arm batch and the new disk"
+        },
+        {
+          "item": "The registration note filed",
+          "status": "open",
+          "note": "first draft, not filed"
+        },
+        {
+          "item": "The K = 99 campaign (open loop, FlyWire replication)",
+          "status": "not_run",
+          "note": "after Stage 1"
+        },
+        {
+          "item": "The real replay benchmark",
+          "status": "not_run",
+          "note": "not started; robot sessions not started; needs the platform owner's clearance"
+        }
+      ]
+    },
+    "B": {
+      "title": "Paper B: sim-to-real transfer and onboard execution (H4, H5)",
+      "brief": "not before the robot runs",
+      "verdict": "Not before the robot runs: no real session has started and the onboard route (D3) is due in May 2027.",
+      "earliest": "not before the Stage 2 registration (plan: end of July 2027); RA-L target end of November 2027",
+      "items": [
+        {
+          "item": "Real-robot recordings (phase 1)",
+          "status": "not_run",
+          "note": "not started"
+        },
+        {
+          "item": "Five-arm T1 flow in the twin (IL-GRU, Nav2 baselines)",
+          "status": "open",
+          "note": "sprints 29 and 30"
+        },
+        {
+          "item": "Onboard route (D3)",
+          "status": "not_run",
+          "note": "plan: May 2027"
+        },
+        {
+          "item": "Stage 2 registration (H4, H5)",
+          "status": "not_run",
+          "note": "plan: by the end of July 2027"
+        }
+      ]
+    },
+    "C": {
+      "title": "Paper C: looming pathways as an early-warning channel (H3)",
+      "verdict": "At risk: gate (b) fails at every point so far; the plan drops H3 if (b) fails in both front-end versions at every grid scale (docs/01 5.9, 10), neither of which has been run yet.",
+      "brief": "at risk (gate b fails so far)",
+      "earliest": "not before its registration (plan: November 2027); RA-L target end of April 2028",
+      "items": [
+        {
+          "item": "Gate (b) loom selectivity, LPLC2 and LC4",
+          "status": "fail",
+          "note": "20% and 0% on the connectome"
+        },
+        {
+          "item": "Gate (c) giant fibre and MDN",
+          "status": "fail",
+          "note": "GF tonic; MDN not loom-specific"
+        },
+        {
+          "item": "Gate (d) rotation (sub-check for the LPTC lesion)",
+          "status": "pass",
+          "note": "connectome only"
+        },
+        {
+          "item": "Per-instance scale factors on D1 stimuli (docs/01 5.9)",
+          "status": "fail",
+          "note": "fitted and the gates rerun (sprint 29a): (b) and (c) fail held out on every instance; (d) on the connectome survives; the other branch is the PI's"
+        },
+        {
+          "item": "Actor and dog sessions (ethics phases 2 and 3)",
+          "status": "not_run",
+          "note": "not started"
+        }
+      ]
+    },
+    "C1": {
+      "title": "C1: the pipeline as a released tool (stands if H1 fails)",
+      "brief": "possible, needs a release-rule amendment",
+      "verdict": "Possible: the pipeline runs end to end in simulation and the method findings are in hand, but the plan releases it with the Paper A preprint; an earlier tool paper needs that rule amended.",
+      "earliest": "not before the platform owner's clearance and an amendment of docs/01 section 11",
+      "items": [
+        {
+          "item": "Pipeline end to end in simulation",
+          "status": "pass",
+          "note": "twin, eye sampler, flyvis, male-CNS core, readout, goal controller"
+        },
+        {
+          "item": "Method findings (step and seed nuisance, pSPL artefact, steer-wrap bug)",
+          "status": "provisional",
+          "note": "recorded; smokes"
+        },
+        {
+          "item": "Platform owner's clearance",
+          "status": "open",
+          "note": "required before anything platform-related is released"
+        },
+        {
+          "item": "Amend the release rule (docs/01 section 11)",
+          "status": "open",
+          "note": "PI's call"
+        }
+      ]
+    }
+  },
+  "decisions_pending": [
+    {
+      "short": "the drive for the registration: A (decision 20's point), B (decision 62's point under decision 58), or both recorded and chosen by decision 20",
+      "question": "A passes decision 20 as written at 19 per rung and is the plan's own drive form; B removes the clock-like kicks, fails decision 20 at 19 per rung by one N1 instance (2 of 19 out of band, 10.5%, over the plan's 10% line above which a rung differs in regime, not in routing) and needs the dated amendment. The pilots give the same null at both; the SESOI is at the floor at both; the power at K = 99 is lower at B for N3c and higher for N1. Decision 58 stands until you say otherwise.",
+      "recommendation": "A for the registration, with B recorded in the note as the sensitivity drive and the amendment kept as a declared change: it keeps the plan's criterion met as written and the drive form the plan names.",
+      "cost": "none now; B as the registration drive needs the amendment accepted and a K = 19 point decision"
+    },
+    {
+      "short": "the note's other open items (its section 7): Paper A with (b) and (c) carried; an outcome class on I minus I_ego when raw I is below the constant predictor; the condition-entry reading; the formal D2 forecast on the stored K = 5 states before filing; the jitter reference for S; whether decision 58's drive change is declared as connectome-dependent if B is chosen; and, from the K = 5 record, the pilot's write-and-drop change before any K = 19 run",
+      "question": "Each is written out in docs/decisions/registration-note-draft.md section 7 with what it costs. None blocks your reading of the draft.",
+      "recommendation": "Read the draft first; answer the drive question; the rest in one batch when you have read it. My recommendations are in the draft.",
+      "cost": "the formal forecast is about an hour of CPU; the jitter reference one core block of card time per point; the write-and-drop change a small CPU sprint"
+    },
+    {
+      "short": "the loom-readout proposal: judge separately (no blocking)",
+      "question": "docs/decisions/loom-readout-proposal.md scores two candidate readouts post hoc on the stored gate rates: LC4's suppression (beats the recede and translate controls in every trial, loses to the dimming control) and LPLC2 by a time-course statistic against the recede. Neither can be the registered gate; carrying (b) and (c) as failing stands (decision 31).",
+      "recommendation": "Read when convenient; my recommendation is in the proposal. Nothing waits on it.",
+      "cost": "none; a chosen readout would need a 10 to 17 minute gate rerun and a note amendment"
+    }
+  ],
+  "figures": [
+    {
+      "caption": "At g_fe 0.05 the rotation gate holds on the connectome; the loom gates fail on every network",
+      "path": "figures/pi/gates.png",
+      "status": "fail",
+      "see": "Bars: the share of 30 trials meeting each readout at g_fe 0.05 for the connectome (blue), N1 (orange) and N3c (purple), one instance each; markers: the same readout at the sprint 26 point (diamonds) and the old point (dashes). Panels: (b) LPLC2 and LC4, (c) giant fibre and MDN on loom and on the worst control (shaded), (d) DNa01+02 at 15, 30 and 60 deg/s.",
+      "judge": "The lines are the bars: 80% of trials for (b) and for loom in (c), controls at most 10% in (c), 90% at each speed for (d). Connectome: LPLC2 20%, LC4 0%, giant fibre 0%, MDN 30% on loom against 27% on controls; (d) 100 / 100 / 100%. N1 reaches 15 / 12 / 22% on (d), N3c 60 / 72 / 83%.",
+      "means": "The point carries the regime and the rotation pathway but not the loom pathway, with or without the scale factors decision 27 asked for (sprint 29a: (b) and (c) fail held out on every instance; the connectome's (d) survives). The other branch, another readout, is the PI's call. One instance per rung, so N1 and N3c are descriptive.",
+      "record": "docs/decisions/wp1-relaxed-point.md"
+    },
+    {
+      "caption": "The network regime passes at g_fe 0.05: every rung 19 of 19, the connectome 22 of 25 superclasses in band",
+      "path": "figures/pi/regime.png",
+      "status": "pass",
+      "see": "Left: the connectome's mean rate per superclass (log scale) against the 0.5 to 10 Hz band, the old 0.5 to 5 Hz band dashed, the out-of-band superclasses in red, the panel title giving the count against the 20 needed. Right: instances passing per rung against the 18-of-19 rule, and each network's share of neurons above 100 Hz against the 2% bar (old 1% dashed).",
+      "judge": "Decision 20's criterion: at least 80% of superclasses in band (20 of 25), under 2% above 100 Hz, the connectome passing and 18 of 19 per rung. The connectome has 22 of 25 (out: efferent ascending 23.2 Hz, visual projection 18.3 Hz, one at 0.25 Hz) and 1.65%; N5, N1 and N3c pass 19 of 19, N3c closest to the bar (1.63 to 1.70%).",
+      "means": "The point is admitted, but as a drive-alone pass: the drive plus front end with no recurrence passes too (23 of 25, 0.83%) and 88.9 to 91.2% of neurons fire at the drive-alone rate, so it shows a sane drive, not that the wiring shapes activity. The caveat goes into the registration note; nothing waits on it.",
+      "record": "docs/decisions/wp1-relaxed-point.md"
+    },
+    {
+      "caption": "Every rung moves more than 30% of the input-to-DN weight",
+      "path": "figures/pi/ladder.png",
+      "status": "pass",
+      "see": "Male CNS, K = 99 instances per rung. Left: each rung's changed share of the effective VPN-to-DN weight against the 30% floor (FlyWire's 19 seeds in a note). Right: the share of edges changed per rung, with N1's 95% gate, N3c's block cap (solid) and the chance level of a random block-preserving graph (dashed).",
+      "judge": "The floor at 30% is the validity gate: N5 at 295%, N1 189%, N3c 83% (lowest 0.815), all 99 of 99 clear; on FlyWire N3c's median is 95% and all 19 clear. N1's edges-changed gate is 95%: 99 of 99 pass. N3c changes 68% of edges against a cap of 90% and chance at 69%: its edges-changed check (0.751 of the cap) is reported, not a gate (decision 14).",
+      "means": "The structure ladder is valid: the nulls differ enough from the connectome for a ranking against them to mean something; no instance needs regenerating, and the K = 99 ladder stands for the registered test.",
+      "record": "docs/decisions/wp3-ladder-report-decided.md"
+    },
+    {
+      "caption": "Both connectomes reproduce Shiu's predictions at their bar, carried by the 'none' rows",
+      "path": "figures/pi/replication.png",
+      "status": "pass",
+      "see": "Bars: the share of Shiu et al.'s activation and silencing predictions reproduced, for all scored predictions, for the directional rows (up, down) and for a silent engine that scores only the 'none' rows; the male CNS above, FlyWire v783 below, each with its bar.",
+      "judge": "Male CNS: 132 of 158 = 0.835 against the 0.8 bar on the mapped set; directional 40 of 57 = 0.702; a silent engine 101 of 158 = 0.639. FlyWire: 144 of 164 = 0.878 against its 0.85 bar; directional 46 of 57 = 0.807; a silent engine 107 of 164 = 0.652.",
+      "means": "The engine and the mapping are fit to run the ladder; the pass leans on the 'none' rows, so decision 16 keeps it and reports the directional 0.702 and the spread of activity beside it in the note. Nothing waits on it.",
+      "record": "docs/decisions/wp1-shiu-malecns-gate.md",
+      "also": [
+        "docs/decisions/d1-note-draft.md"
+      ]
+    },
+    {
+      "caption": "The teacher no longer collides and reaches half the rooms; a person turning back freed three sealed rooms, the count did not move, and the bar is 95%",
+      "path": "figures/pi/teacher_bar.png",
+      "status": "fail",
+      "see": "Eight teacher steps (the old teacher, sprints 28b, 28c, 28d, 29a, 29b, 29d and 29e; 29c was tried and reverted), each on the CPU kinematic rehearsal of 16 training rooms (blue) and 8 evaluation rooms (orange): success against the 95% bar, contacts split into static and person, and the 5th-percentile clearance to people against the 0.5 m line.",
+      "judge": "The bar: success at least 95%, no collision, people clearance p5 at least 0.5 m; no step meets all three. Sprint 29e: train 6 of 16, eval 6 of 8, no contact in 24 rooms, p5 0.63 and 0.68 m. The 12 failures: 2 rooms sealed within the teacher's 5 m view, 6 open only through the clutter band beside the route, 4 open.",
+      "means": "The teacher is safe among people (no contact, the clearance line held) and reaches half the rooms. Backing off on both sides (decision 34) moved rooms but not the count: the person turning back freed two of 29d's five sealed rooms (three before the review fix) and lost two to churn, and the teacher's own back-off freed none. The clutter band is now the largest group and is a scene question (decision 35); whether to tune the teacher further is this morning's question.",
+      "record": "docs/decisions/wp2-yield-hysteresis.md",
+      "also": [
+        "docs/decisions/wp2-yield-hysteresis.md",
+        "docs/decisions/wp2-standing-person.md",
+        "docs/decisions/wp2-walkers-width.md",
+        "docs/decisions/wp2-spin-walking.md",
+        "docs/decisions/wp2-people-pass.md",
+        "docs/decisions/wp2-people-yield.md",
+        "docs/decisions/wp2-teacher-clutter.md"
+      ]
+    },
+    {
+      "caption": "A T1 room: a planner route of 19.6 m among clutter and walkers (values proposed, not registered)",
+      "path": "figures/pi/t1_room.png",
+      "status": "provisional",
+      "see": "Training seed 1,000,000 drawn from the T1 generator as the code stands: walls (dark), clutter (grey), walkers' paths (dashed orange), the start (square), the goal (star), the planner route (blue) and its clutter-free corridor (green); the panel lists the room's values.",
+      "judge": "This room: a corridor L plan, a 19.6 m route (rule 10 to 25 m), 10 clutter items clear of the 0.58 m corridor, 2 walkers at 0.5 to 1.4 m/s. Over 200 training seeds the routes run 10.1 to 24.3 m (median 13.8, leaning short), with 10 to 30 clutter items and 1 to 6 people. Unlike the loop room, the route has to turn round obstacles.",
+      "means": "This is the kind of room the five arms will be compared on. Decision 29 accepts these values as the working set; they are registered only with the note and can change until then. Sprint 30's five-arm batch at K = 5 runs on such rooms.",
+      "record": "docs/decisions/wp2-t1-scenes.md"
+    },
+    {
+      "caption": "The Isaac path works on T1 rooms: one arrival, one hover (a pipeline test)",
+      "path": "figures/pi/smoke_two_rooms.png",
+      "status": "provisional",
+      "see": "The two rooms of the Isaac smoke (e00 corridor L plan, e01 laboratory island): walls, clutter, walkers' paths, the planner route (blue) and the path the teacher drove (purple) to its end point, with each room's outcome above it and its route, driven length and progress under it; no per-room verdict, as a pipeline test has no bar.",
+      "judge": "A pipeline test, not the bar: e00 arrived at 71.5 s on a 19.6 m route with no contact; e01 timed out after driving 12.5 m for 1.9 m of progress; the ray scans match the scene model on 0.9996 of rays; 0.505 s per control step at two rooms on the shared card.",
+      "means": "Spawn, ray casting, the 90 s loop and the ego re-render work on T1 rooms; the hovering is the teacher problem the bar shows, not a pipeline fault. A sixteen-room batch is timed on a free card before Wednesday's three twin batches (decision 26).",
+      "record": "docs/decisions/wp2-teacher-drive.md"
+    },
+    {
+      "caption": "The loop-room task asked nothing of the brain: every arrival scores near 1 (set aside, decision 24)",
+      "path": "figures/pi/closed_loop_setaside.png",
+      "status": "set_aside",
+      "see": "pSPL per episode for the connectome and the ten N1 and N3c instances at K = 5 on the loop room (16 rooms by nominal and T4.1), under decision 18's scoring (progress snapped at arrival): arrivals (grey dots), episodes ended by a contact (red diamonds), each arm's mean on T4.1 (bar).",
+      "judge": "308 of 352 episodes arrive and score 1; the 44 contacts, always rooms e01 and e09, score 0.21 to 0.26; every arm's mean sits at 0.9031 to 0.9043, so all differences between arms are those two contact rooms. Rescored under decision 21 (no snap) the arm means spread only to 0.902 to 0.908 against a within-arm SD of 0.007 to 0.009.",
+      "means": "The loop-room closed loop could not separate the arms: only the two contact rooms differ. Neither for nor against the wiring: on this route the goal controller alone does the work. Decision 24 set the loop room aside for the T1 task, and decision 21's reference replaced the snap; the panel stays so the reason is visible.",
+      "record": "docs/decisions/wp3-closed-loop-arrival.md",
+      "also": [
+        "docs/decisions/wp3-pspl-reference.md",
+        "docs/decisions/pragmatic-picture-2026-10-13.md"
+      ]
+    }
+  ],
+  "next": [
+    "Your reading of the note draft and the drive question. Nothing runs on the card before it. The evening report and the qualitative overview are refreshed today.",
+    "Parked unless you say otherwise: the closed-loop arms, DAgger, the localisation readout, the demonstration video and assets."
+  ]
+}

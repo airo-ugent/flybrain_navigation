@@ -1,0 +1,56 @@
+# E2 descriptors (docs/04 E2, docs/01 "Echo state and descriptors"): task-independent descriptors per
+# instance from DN-pool states of the core under one scalar random input through the VPN set.
+# Run with scripts/run_descriptors.py (see its docstring). Choices marked [design] are this config's;
+# records: docs/decisions/wp3-descriptors.md.
+run_id: e2-descriptors
+paper: A
+experiment: E2
+seed: 0                       # input, VPN signs, perturbed VPN, Poisson chunks and initial v all derive from it
+engine: torch_csr
+dt: 1.0                       # ms, the core step; s = 1 (s is open; 1 model ms = 1 robot ms)
+weights_variant: all          # no synapse threshold (open)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; supplies the VPN set and the DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+
+# Operating point: the regime-check stand-in (docs/decisions/wp1-regime-fallback.md), Poisson background
+# into every core neuron at the grid corner; not registered (PI decision open).
+gain_mv: 0.06875
+poisson_hz: 2.0
+
+# Input [design]: u i.i.d. uniform on [-1, 1], held for one 20 ms frame (the flyvis step), into every VPN
+# as amp x (+1 or -1 per VPN) x u through the 5 ms synaptic filter. amp is set on the VPNs alone (central
+# input cut) so that their mean rate is nearest vpn_target_hz, the g_fe stand-in of the D1 gates (30 Hz,
+# open), on calibration_frames of the input.
+frame_ms: 20.0
+chunk_frames: 500             # Poisson kicks are drawn per 10 s chunk
+vpn_target_hz: 30.0
+amplitude_grid_mv: [2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0]
+calibration_frames: 100
+
+# The 20 s run per instance (1,000 i.i.d. frames, 3 trials): frames 0-49 wash-out, 50-999 for the
+# capacities. Trial 1 starts from other initial states (echo state); trial 2 is trial 0 plus one extra
+# kick in one VPN at frame washout_frames (conditional Lyapunov exponent).
+washout_frames: 50
+iid_frames: 950
+# Kernel and generalisation rank [design; @legenstein2007edge]: 2 x rank_trials trials from one initial
+# state with the same Poisson kicks and the run's first washout_frames of input, then rank_frames of
+# i.i.d. input (one per trial, kernel) or of one template plus noise (generalisation); ranks of the
+# z-scored DN states at the last frame (centred, so at most rank_trials - 1).
+rank_trials: 25
+rank_frames: 25
+template_noise: 0.1
+rank_tol: 0.1                 # both ranks count singular values above 10% of the kernel matrix's largest
+                              # [design; set after the smoke spectra, docs/decisions/wp3-descriptors.md]
+null_delays: 10               # future inputs u(t + k), k = 1..10: capacity 0 by causality (estimator floor)
+short_max_delays: [50, 5, 5]  # held-out capacities: degree 1 to delay 50 (memory capacity), 2 and 3 to 5
+echo_window_ms: 1000.0        # docs/04 1.9 item 4 (1 s of robot time at s = 1)
+lyapunov_window_ms: 500.0
+power_iterations: 400
+
+# Full information processing capacity (Dambre 2012) on the --full-ipc instances: one trial of
+# full_frames i.i.d. frames (the first max(full_max_delays) frames wash-out), training-set capacities with
+# the finite-sample threshold at p, degree d searched to full_max_delays[d - 1].
+full_frames: 50000            # 1,000 s of model time
+full_max_delays: [200, 60, 30, 15, 10, 8, 6]
+full_p: 1.0e-6
+full_patience: 3

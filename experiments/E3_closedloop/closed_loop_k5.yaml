@@ -1,0 +1,49 @@
+# E3 closed-loop bundle for the K = 5 directional smoke (docs/04 E3; docs/06 3.1 mode 2): closed_loop.yaml with
+# the connectome and 5 ties_fixed instances each of N1 and N3c, each with its own RO-lin refit, the same law.
+# Validated by ClosedLoopConfig in sim/tasks/controller.py; the run itself is directional_k5.yaml.
+#   uv run --frozen --extra frontend python -m sim.tasks.controller experiments/E3_closedloop/closed_loop_k5.yaml
+# Record: docs/decisions/wp3-closed-loop-k5.md. Every value below is a stand-in for an open PI decision.
+run_id: e3-closedloop-k5
+paper: A
+experiment: E3
+seed: 0                       # core seed: the same Poisson events and initial state in every arm (common random numbers)
+engine: torch_csr
+dt: 1.0                       # ms (docs/05 1.2)
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+
+# The readouts: RO-lin refitted on all 16 nominal blocks of the K = 5 pilot (pilot_k5.yaml: its stored DN
+# states and the sprint 8 teacher labels; lambda by the inner scene-block CV rule), one per instance.
+pilot: data/derived/openloop_pilot/820e04cfee7f207d   # pilot_k5.yaml's output (hash of config and sources)
+weights_variant: all          # no synapse threshold (open)
+arms:                         # arm -> ladder instance (its core runs) and the pilot state name (its readout)
+  connectome: [data/derived/ladder/identity/abdbef8fd7035e0b, connectome]
+  N1-8b236d: [data/derived/ladder/N1/8b236d4a81471fd0, N1-8b236d]     # seed 0
+  N1-af82dc: [data/derived/ladder/N1/af82dc0027836858, N1-af82dc]     # seed 1
+  N1-c11471: [data/derived/ladder/N1/c11471884d0c87ec, N1-c11471]     # seed 2
+  N1-e9af50: [data/derived/ladder/N1/e9af504248e4542d, N1-e9af50]     # seed 3
+  N1-95ca00: [data/derived/ladder/N1/95ca00ab4a416b1c, N1-95ca00]     # seed 4
+  N3c-8a1dad: [data/derived/ladder/N3c/8a1dad6be2ceefc7, N3c-8a1dad]  # seed 0
+  N3c-6b2b2c: [data/derived/ladder/N3c/6b2b2ce3aa42bd2b, N3c-6b2b2c]  # seed 1
+  N3c-f8fe9c: [data/derived/ladder/N3c/f8fe9ca7a9475f22, N3c-f8fe9c]  # seed 2
+  N3c-02df61: [data/derived/ladder/N3c/02df611aed5c0077, N3c-02df61]  # seed 3
+  N3c-3dc1cb: [data/derived/ladder/N3c/3dc1cbc06e4b8c30, N3c-3dc1cb]  # seed 4
+
+# One shared operating point for every arm (stand-in). docs/04 1.3 sets gain and background per instance on
+# its grid; the front-end-on grid (wp1-operating-point-frontend.md) puts every best point at 1 Hz (0.5 to
+# 2 Hz), the drive-only grid at 2 Hz. Which grid sets it, and per instance or shared, is open for the PI.
+gain_mv: 0.06875              # Poisson background stand-in (wp1-regime-fallback.md)
+drive_hz: 2.0
+warmup_ms: 300.0              # under the grey steady-state currents, as in the pilot
+s: 1.0
+capacity: 2                   # spike and edge capacity multiple of the GPU step (batch 1)
+
+# The goal controller: the twist-free linear law of docs/05 6.4 on f_c (the online MPPI chain does not run in
+# the loop), fitted once on the pilot's y_free labels; lambda is open (wp3-readout-notes.md).
+law_lambda: 0.0001
+cmd_delay_s: 0.02             # the injection hook (docs/05 1.3): one control period, unmeasured
+conditions:                   # condition -> lost camera (docs/05 2.8)
+  nominal: null
+  T4.1: C01

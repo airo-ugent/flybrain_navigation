@@ -1,0 +1,34 @@
+# E1 item 4, failure branch: the regime check under the two docs/04 fallback drives, on the same gain grid
+# and run lengths as regime_check.yaml (whose constant-current grid failed; run f226dce771b0434b).
+# Run with scripts/run_regime_check.py grid --config <this file> (see its docstring).
+run_id: e1-regime-fallback
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+weights_variant: all          # no synapse threshold (the 5-synapse rule is open)
+input_map: data/derived/input_map/68d9cf1e77830221   # frozen; supplies the DN pool for the echo-state check
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+band_hz: [0.5, 5.0]           # placeholder per-superclass band (docs/04 1.3 "design"); the PI sets it
+gains_mv: [0.06875, 0.1375, 0.275, 0.55]   # the registered gain axis of regime_check.yaml
+warmup_ms: 200.0
+record_ms: 500.0
+
+# Drive axis [design, chosen here]: Poisson rates in Hz. Each event is Shiu's kick of w_syn x f_poi on v
+# (17 to 138 mV over the gains, above the 7 mV gap), so it fires its target unless refractory; events
+# are shared by the trials of a run (common random numbers) and the targets keep their refractory period.
+# poisson: into every core neuron, so the rates span the placeholder band from below.
+# afferent: onto the sensory afferents only (cb_sensory, vnc_sensory, sensory_ascending,
+# sensory_descending and their _tbc; 11,839 neurons), the rest of the core silent except through them,
+# as in the Shiu model; half-decade steps from 1 Hz to 30 Hz (Shiu stimulate at 20 to 220 Hz, but only
+# a few afferents), all under 100 Hz so the afferents never enter the share above 100 Hz.
+drive_rates_hz:
+  poisson: [0.25, 0.5, 1.0, 2.0]
+  afferent: [1.0, 3.0, 10.0, 30.0]
+
+# Echo state (docs/04 1.9 item 4, simplest form) at each network's best point per drive: two initial
+# states, the same Poisson events, 1 s window (s = 1 assumed until s is fixed), checked to 2 s.
+echo_run_ms: 2000.0
+echo_window_ms: 1000.0
+power_iterations: 400

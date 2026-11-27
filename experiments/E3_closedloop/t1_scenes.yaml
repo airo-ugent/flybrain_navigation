@@ -1,0 +1,79 @@
+# T1 scene set (PI decision 25; docs/04 section 1.4): the distribution sim/scenes/t1.py draws an
+# episode's room from. A SMOKE until the registration note is filed: nothing here is registered.
+# docs/04 says the T1 scene configuration is registered in October 2026; every value below marked
+# [design] is a proposal for the PI (record: docs/decisions/wp2-t1-scenes.md). Lengths in m, speeds in
+# m/s, times in s; the room frame is centred on the environment origin.
+
+seconds: 90.0                  # docs/04 1.4: the 90 s limit (the people's clearance checks span it)
+footprint_m: [[12.0, 18.0], [8.0, 12.0]]  # [design] inner x and y extent of one environment, uniform
+wall_m: [2.6, 0.1]             # height and thickness of walls, partitions and blocks, as the old rooms
+path_m: [10.0, 25.0]           # docs/04 1.4: planner path from start to goal; drawn uniform with the floor
+                               # plan, both redrawn until the plan offers it [design]
+path_tolerance_m: 0.5          # [design] goal cell within this of the drawn path length (inside path_m)
+min_passage_m: 1.2             # [design] docs/04 1.4 minimum passage width: circumscribed diameter of
+                               # the 0.727 x 0.632 m footprint (0.96) plus 0.12 each side; the placeholder
+                               # field set (sim/tasks/safety.py) is not the fitted one (docs/02 [verify])
+end_clear_m: 0.5               # [design] start and goal: bumper circle keeps this from walls and clutter
+
+families:                      # docs/04 1.4 names the four; shape weights and partitions are [design]
+  office: {shapes: {box: 1, corridor_room: 1, U: 1}, partitions: [1, 3]}
+  laboratory: {shapes: {island: 2, box: 1}, partitions: [0, 1]}
+  corridor: {shapes: {L: 1, U: 1}, partitions: [0, 0]}
+  home: {shapes: {corridor_room: 1, L: 1, box: 1}, partitions: [1, 2]}
+corridor_m: [1.8, 3.0]         # [design] width of L, U and corridor_room corridors (at least min_passage)
+corridor_share: [0.35, 0.6]    # [design] corridor_room: share of the footprint's x the corridor runs
+island_share: [0.3, 0.55]      # [design] island: x and y share of the footprint the central block takes
+partition_share: [0.25, 0.5]   # [design] a partition's length as a share of the extent it reaches into
+
+clutter:                       # docs/04 1.4: ten to 30 obstacles crossing the 0.197 m scan plane, no glass
+  n: [10, 30]                  # uniform integer
+  box_side_m: [0.3, 1.0]       # [design] as the old rooms
+  cyl_radius_m: [0.12, 0.3]    # [design] as the old rooms
+  height_m: [0.5, 1.3]         # [design] every item crosses the scan plane
+  gap_m: 0.3                   # [design] item to item and item to floor plan (circumscribed circles)
+  near_path_share: 0.5         # [design] share of items centred within near_path_m beyond the path's
+  near_path_m: 1.0             # [design] corridor (so the route meets clutter; the rest anywhere)
+  path_clear_m: 0.1            # [design] every item's circumscribed circle keeps the footprint's
+                               # circumscribed radius (0.48) plus this from the planner path's centreline,
+                               # so the route's own side stays passable (record: wp2-people-yield.md)
+
+people:                        # docs/04 1.4: up to six walking people; capsules of sim/scenes/people.py
+  n: [1, 6]                    # [design] uniform integer; a person whose path fails its checks is dropped,
+                               # a room left with nobody is redrawn (sim/scenes/t1.draw), except a plan
+                               # with no walkable section (min_width_m), which keeps zero walkers so the
+                               # narrow corridors stay in the set (PI decision 32; wp2-standing-person.md)
+  waypoints: [2, 4]            # [design] polyline corners, random free-space points, walked back and forth
+  leg_min_m: 2.0               # [design] shortest polyline segment
+  speed: [0.5, 1.4]            # [design] wp1-time-scaling.md's proposal (the old rooms used 0.8 to 1.5)
+  dwell: [1.0, 5.0]            # [design] standing at each end, as the old rooms
+  wall_clear_m: 0.35           # people.py: capsule axis to walls and clutter (capsule radius plus 0.1)
+  axis_gap_m: 0.7              # people.py: between capsule axes, every 0.1 s of the episode (and a detour's)
+  robot_clear_m: 0.25          # people.py: capsule to the bumper outline, here at the start and the goal
+                               # poses (any yaw); the checks above use the walk without the robot
+  min_width_m: 2.6             # [design] PI decision 28: every point of a person's polyline lies in a section
+                               # of the floor plan (walls, block, partitions; clutter excluded) at least this
+                               # wide: robot 0.96 + person 0.5 + two 0.5 clearances (the bar's) + 0.14
+                               # margin, so robot and person can pass; narrower sections stay, without
+                               # walkers (sim/scenes/t1.walkable; record: wp2-walkers-width.md)
+  yield:                       # people.Crowd: in an episode people yield to the robot (record:
+                               # docs/decisions/wp2-people-yield.md, wp2-people-pass.md, wp2-yield-hysteresis.md)
+    d_m: 1.5                   # [design] the outline within this of a person's axis, inside the cone
+    half_angle_deg: 60.0       # [design] cone half-angle about the person's heading
+    stop_s: 0.5                # [design] slowing to a stop (and regaining speed) takes this long
+    wait_s: 3.0                # [design] longest stand before walking round the robot (if a side is free)
+    side_m: 0.4                # [design] step aside once stopped, away from the robot, if wall_clear_m holds
+    pass_m: 0.5                # [design] capsule to the robot's outline on that detour: the bar's clearance;
+                               # also on every step back onto the path (wp2-yield-hysteresis.md)
+    hyst_m: 0.3                # [design] hysteresis: a yielding person keeps yielding while the outline
+    hyst_deg: 15.0             # [design] stays within d_m + hyst_m and half_angle_deg + hyst_deg, so they
+                               # do not flip at the cone's edge (record: wp2-yield-hysteresis.md)
+    turn_s: 6.0                # [design] PI decision 34: after wait_s with no free detour side for this
+                               # long, the person turns back along their path (record: wp2-backing-off.md)
+    back_m: 2.0                # [design] and waits at its last point at least this far (capsule to the
+                               # robot's outline) until the robot is clear
+
+seeds:                         # docs/04 1.4: one episode seed fixes layout, textures, lighting, agent
+  train: 1000000               # paths, start and goal; training seeds are train + i, evaluation seeds
+  eval: 2000000                # eval + i, for i below per_split: disjoint by construction [design]
+  per_split: 1000000
+tries: 200                     # rejection draws per room, item or person before giving up

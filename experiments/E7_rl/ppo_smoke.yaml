@@ -1,0 +1,49 @@
+# E7 PPO-GRU training smoke in the twin (docs/06 2.1 ppo_gru; docs/04 E7, A5): a smoke, not a result. Validated
+# by baselines.ppo_gru.load_config. Run (Isaac Lab, GPU 0, detached):
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t ppo-smoke -- env OMNI_KIT_ACCEPT_EULA=YES timeout 7200 \
+#     ~/data/flybrain/sim/isaaclab-3.0/.venv/bin/python baselines/ppo_gru/train.py experiments/E7_rl/ppo_smoke.yaml
+#   uv run --frozen --extra frontend python -m baselines.ppo_gru.log data/derived/ppo_gru/<run>
+# Record: docs/decisions/wp6-ppo-smoke.md. Every value below is a stand-in for an open PI decision.
+run_id: e7-rl-ppo-smoke
+paper: B
+experiment: E7
+seed: 0                       # projection, initial weights, minibatch order
+engine: torch_csr             # unused (no core in this arm); RunConfig asks for it
+dt: 1.0
+
+# Training material: the 16 rooms of the nominal batch (redrawn from their seeds, checked against the
+# manifests); u_goal is the closed-loop bundle's linear law on f_c (lambda 1e-4, g_hat zeroed).
+batch: data/derived/twin_batches/20261009T083448Z
+num_envs: 16
+bundle: data/derived/closed_loop_bundle/12939da8702f1ac1
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+spp: 64
+cmd_delay_s: 0.02             # whole control periods (one)
+
+sensor: lum                   # lum (docs/05 6.6 GRU arm), fv (pooled flyvis) or vpn (VPN currents, a control)
+size: matched                 # matched (11 units, 2,765 actor parameters) or standard (about one million)
+env_steps: 50000              # docs/04 A5: 20 M per seed, not run here
+eval_steps: 1500              # one 30 s episode per room, deterministic policy and u_goal alone
+
+reward:                       # per 20 ms step [stand-ins]
+  progress: 10.0              # per m along the route
+  clearance: 0.1              # times (1 - clearance / margin) under the margin, nearest of static and people
+  clearance_margin_m: 0.3
+  protective: 0.01            # per step with a lidar hit in the placeholder protective field
+  contact: 10.0               # once, the episode ends
+  smoothness: 0.1             # times |change of the saturated (v_x, omega)|^2 (1.0 swamped progress 10:1 in the preflight)
+
+ppo:                          # [stand-ins]; docs/04 allows 16 tuning evaluations, none spent here
+  gamma: 0.99
+  lam: 0.95
+  clip: 0.2
+  epochs: 4
+  minibatches: 4              # of environments, whole rollout sequences (BPTT over the rollout)
+  lr: 0.0003
+  value_coef: 0.5
+  entropy_coef: 0.0
+  max_grad_norm: 1.0
+  rollout_steps: 64           # x 16 environments = 1,024 steps per update
+  action_scale: [0.2, 1.0]    # residual units: m/s, rad/s

@@ -1,0 +1,68 @@
+# Operating-point check (scratch proposal, 2026-10-17; not a decided point): the K = 5 T1 pilot's settings
+# (experiments/E3_openloop/pilot_t1_k5_ego.yaml) on the room set "twelve" of the timing batch 20261016T083157Z
+# (five: clean arrivals e08, e14 and clean timeouts e00, e04, e06; twelve: every room whose teacher noise
+# ceiling is >= 0.9 on both outputs, i.e. all but e02, e03, e05, e09), nominal and T4.2 with
+# their ego re-renders (4 streams per room), the connectome and the median K = 5 instance of N5 (1c555d, seed 2)
+# and N3c (3dc1cb, seed 4) on nominal I - I_ego. Point: g_fe 0.2, Poisson 0 Hz at 0.06875 mV, s = 1,
+# deterministic GPU step. At least five rooms: the pilot's g_hat and RO-lin use 5 outer folds by room and
+# fit_g_hat fails on an empty fold. A diagnostic of the operating point, not a pilot of record.
+run_id: e3-oppoint-twelve-g02-d0-smoke
+paper: A
+experiment: E3
+seed: 0
+engine: torch_csr
+dt: 1.0
+step: deterministic
+device: cuda
+episodes:
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e08
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e00
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e01
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e04
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e06
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e07
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e10
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e11
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e12
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e13
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e14
+- data/derived/twin_batches/20261016T083157Z/20261016T083157Z-e15
+shifted: []
+ego:
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e08-ego-of-20261016T083157Z-e08
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e00-ego-of-20261016T083157Z-e00
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e01-ego-of-20261016T083157Z-e01
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e04-ego-of-20261016T083157Z-e04
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e06-ego-of-20261016T083157Z-e06
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e07-ego-of-20261016T083157Z-e07
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e10-ego-of-20261016T083157Z-e10
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e11-ego-of-20261016T083157Z-e11
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e12-ego-of-20261016T083157Z-e12
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e13-ego-of-20261016T083157Z-e13
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e14-ego-of-20261016T083157Z-e14
+- data/derived/twin_batches/20261016T112003Z/20261016T112003Z-e15-ego-of-20261016T083157Z-e15
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:
+  nominal: null
+  T4.2:
+  - C01
+  - C03
+weights_variant: all
+instances:
+- data/derived/ladder/identity/abdbef8fd7035e0b
+- data/derived/ladder/N5/1c555d1d29e6fced
+- data/derived/ladder/N3c/3dc1cbc06e4b8c30
+gain_mv: 0.06875
+drive_hz: 0.0
+warmup_ms: 300.0
+s: 1.0
+g_fe_target_hz: 30.0
+g_fe_grid:
+- 0.2
+teacher_seeds:
+- 0
+- 1
+label_lag_steps: 0
+baselines: []

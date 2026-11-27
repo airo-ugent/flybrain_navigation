@@ -1,0 +1,63 @@
+# D1 gate stimuli on the flyvis lattice (docs/04 E1 gate rows (a) to (d); stimulus hygiene, docs/04
+# section 1.9 item 5). Validated by flybrain.frontend.stimuli.D1StimulusConfig; run with
+#   scripts/polite_run.sh -c 16 -m 64G -t d1-stimuli -- uv run --frozen --extra frontend python -I \
+#       scripts/run_d1_stimuli.py --config experiments/D1_gates/stimuli.yaml
+# Model time at the flyvis native step; the time-scaling factor s is not applied (not fixed yet).
+# Angles in the lattice frame (0 deg along +x, 90 deg along +y), 5.8 deg per column; their mapping to
+# azimuth and elevation waits for the eye sampler (docs/05 section 2.2).
+run_id: d1-stimuli-lattice
+experiment: D1_gates
+mlflow_experiment: D1-stimuli
+dt_s: 0.02                  # flyvis native step (pinned member flow/0000/000)
+pre_s: 0.5                  # grey lead-in before every stimulus
+aperture_columns: 12        # grey surround outside 12 columns (69.6 deg) from the lattice centre
+
+gratings:                   # gate (a): same gratings as the flyvis wrapper's golden
+  period_deg: 30
+  contrast: 1.0
+  duration_s: 2.0
+  directions_deg: [0, 45, 90, 135, 180, 225, 270, 315]
+  speeds_deg_s: [15, 30, 60]
+  control_orientations_deg: [0, 90]   # static and counterphase controls along both lattice axes
+
+panoramas:                  # gate (d): full-field (no surround) gratings along the horizontal axis
+  period_deg: 30
+  contrast: 1.0
+  duration_s: 2.0
+  directions_deg: [0, 180]
+  speeds_deg_s: [15, 30, 60]
+
+looms:                      # gates (b) and (c): loom with receding, translating and dimming controls
+  l_over_v_s: [0.04]
+  start_deg: 5
+  max_deg: 60
+  hold_s: 0.2
+  centre_deg: [0, 0]
+  disc_level: 0.0           # dark disc on grey
+  translate_diameter_deg: 25    # largest per-frame loom energy must be reachable in one diameter of travel
+  translate_direction_deg: 0
+
+readouts:
+  # gate (a): the T4/T5 subtypes (docs/05 section 2.5)
+  direction_selective: [T4a, T4b, T4c, T4d, T5a, T5b, T5c, T5d]
+  # LPLC2's receptive field is built from its T4/T5 interface synapses (docs/05 section 3.2)
+  lplc2_feed: [T4a, T4b, T4c, T4d, T5a, T5b, T5c, T5d]
+  # LC4's from lobula columnar interface synapses (docs/05 section 3.2); the Tm and TmY types of
+  # docs/05 section 2.5 that exist in flyvis. The WP1 week-1 neuPrint query (docs/05 section 7) replaces
+  # this list with the measured LC4 inputs.
+  lc4_feed: [Tm1, Tm2, Tm3, Tm4, Tm5Y, Tm5a, Tm5b, Tm5c, Tm9, Tm16, Tm20, Tm28, Tm30,
+             TmY3, TmY4, TmY5a, TmY9, TmY10, TmY13, TmY14, TmY15, TmY18]
+  # lobula-projecting flyvis types not named in docs/05; reported, not in the LC4-feed proxy
+  lc4_feed_candidates: [T2, T2a, T3]
+
+dsi_threshold_fraction: 0.8   # docs/04 E1 (a): median DSI >= 0.8 of the flyvis reference
+dsi_skip_s: 0.5               # onset transient skipped before the peak (as the wrapper golden)
+reference_golden: tests/golden/goldens/flyvis/grating_t4t5.npz
+
+movies:
+  fps: 25                     # every 20 ms frame shown, so 0.5x real time
+  size: [1280, 720]
+  stimuli: [a_grating_d0_v30, a_grating_d180_v30, a_grating_d90_v30, a_static_o0,
+            a_counterphase_o0_v30, d_panorama_d0_v15, d_panorama_d0_v30, d_panorama_d0_v60,
+            d_panorama_d180_v30, d_counterphase_o0_v30, bc_loom_lv40ms, bc_recede_lv40ms,
+            bc_translate_lv40ms, bc_dim_lv40ms]

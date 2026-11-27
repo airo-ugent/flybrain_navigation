@@ -1,0 +1,28 @@
+# D1 gate (a) through the eye sampler (docs/04 E1 row (a): "T4/T5 direction selectivity through our
+# sampler: median DSI >= 0.8 of the flyvis reference"). Validated by ThroughSamplerConfig in
+# scripts/run_d1_stimuli.py; run with
+#   scripts/polite_run.sh -c 16 -m 64G -- uv run --frozen --extra frontend python -I \
+#       scripts/run_d1_stimuli.py --through-sampler --sampler-config experiments/D1_gates/through_sampler.yaml
+# The gate (a) gratings and controls of stimuli.yaml are laid on the sphere around each eye's central
+# column (azimuthal equidistant map; lattice +x = anterior, +y = dorsal; period, speed and the 12-column
+# aperture as angles), rendered through the four fisheye models at infinity and sampled with W onto the
+# lattice. References (which one is docs/04's "flyvis reference" is open for the PI): the same gratings
+# put on the lattice directly, and the same world gratings at the same column directions without the
+# sampler (the "direct" sets below), against which the ratio is the sampler's effect alone.
+run_id: d1-sampler
+stimuli_config: experiments/D1_gates/stimuli.yaml
+directions: [eyemap, analytic]  # first = the gate reading (eye map, run time only, GPL); analytic = control
+eyes: [R, L]                    # first = the gate reading; L is R mirrored (docs/05 1.1)
+direct: [eyemap]                # also run these directions without the sampler (no render, no W)
+supersample: 3                  # rays per pixel side in the fisheye render
+fwhm_deg: 5.0                   # sampler kernel (docs/05 2.3)
+centre_region_hex_radius: 2     # secondary readout: median DSI over the 19 central columns (covered only)
+check_frames: [0, 7, 33]        # frames after onset re-rendered one at a time against the quadrature frames
+figure_frame: 10                # frame after onset shown in a_sampler_stimulus_*
+
+movies:
+  directions: eyemap
+  eye: R
+  fps: 25                       # every 20 ms frame shown, so 0.5x real time
+  size: [1280, 720]
+  stimuli: [a_grating_d0_v30, a_grating_d180_v30, a_grating_d90_v30, a_static_o0, a_counterphase_o0_v30]

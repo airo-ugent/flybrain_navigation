@@ -1,0 +1,42 @@
+# E1 item 5, the D1 engine row: throughput options for the full male-cns core on the workstation GPU
+# (docs/decisions/wp1-engine-throughput.md). Each option's qRTF over points x dts x batches x front-end
+# filter (as regime_check_qrtf.yaml), its parity on the male-cns fixture against Brian2 at 0.1 ms, and on
+# the full core against the default engine at 0.1 ms. Run with scripts/run_regime_check.py qrtf --config
+# this file; GPU through polite_run -g.
+run_id: e1-engine-throughput
+paper: A
+experiment: E1
+seed: 0
+engine: torch_csr             # the default engine; the options below are measured beside it
+dt: 1.0                       # nominal; the timed steps are dts
+weights_variant: all
+device: cuda
+# The Poisson stand-in (the fallback grid's corner, docs/decisions/wp1-regime-fallback.md) first, then the
+# costly CPU bench point (about 34 Hz).
+points:
+  - {drive: poisson, gain_mv: 0.06875, value: 2.0}
+  - {drive: constant, gain_mv: 0.275, value: 7.7}
+dts: [1.0, 0.1]
+batches: [1, 8]
+warmup_ms: 100.0
+model_ms: 1000.0              # timed, model time (s = 1; s = 3 divides by 3)
+frame_ms: 20.0
+fe_current_sd_mv: 1.0
+options:
+  - {name: torch_csr, engine: torch_csr}
+  - {name: syncfree, engine: syncfree}
+  - {name: syncfree_graph, engine: syncfree, cuda_graph: true}
+  - {name: syncfree_compile_graph, engine: syncfree, cuda_graph: true, compile_step: true}
+  - {name: bf16_compile_graph, engine: syncfree, cuda_graph: true, compile_step: true, weight_dtype: bfloat16}
+  - {name: f16_compile_graph, engine: syncfree, cuda_graph: true, compile_step: true, weight_dtype: float16}
+  - {name: shadow_20ms, engine: rate_shadow, step_ms: 20.0}
+max_spikes: 512               # starting capacity per trial and step at dt 1 ms (scaled by dt), doubled on overflow
+max_edges: 131072
+fixture_trials: 10            # tests/unit/test_core_parity.py: the male-cns fixture, current U(4, 12) mV, 1 s
+fixture_ms: 1000.0
+fixture_current_mv: [4.0, 12.0]
+parity_point: {drive: poisson, gain_mv: 0.06875, value: 2.0}
+parity_batch: 4
+parity_record_ms: 4000.0
+shadow_settle_ms: 2000.0
+repeats: 3                    # consecutive timed windows per engine; the median is reported (shared GPU)

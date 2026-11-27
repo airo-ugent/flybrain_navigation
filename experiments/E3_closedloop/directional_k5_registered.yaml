@@ -1,0 +1,35 @@
+# E3 closed-loop directional run at K = 5 (docs/04 E3 closed-loop criterion; docs/06 3.1 mode 2) at the
+# operating point of PI decision 1 of 2026-10-12 (docs/decisions/pi-decisions-2026-10-12.md), as the sprint 24
+# sweep chose it (docs/decisions/wp1-operating-point-sweep.md): g_fe 0.0125, Poisson gain 0.06875 mV, rate
+# 1 Hz, deterministic GPU step (decision 3). A decision, not yet the OSF registration: every number this run
+# gives is a smoke until the registration note is filed; descriptive at K = 5 (the criterion needs K = 49).
+# Two caveats the PI has not answered: (1) the visual drive is weak (VPNs about 5 Hz, 4.6 Hz on the
+# connectome, against the old 30 Hz target of the g_fe stand-in); (2) the point is a drive-alone pass (the
+# Poisson drive plus the front end, no recurrence, pass the regime criterion by themselves).
+# Form: directional_k5.yaml (the batched loop over the 16 rooms, 30 s, the connectome and 5 ties_fixed
+# instances each of N1 and N3c, nominal and T4.1, one batch per arm and condition) on the bundle of
+# closed_loop_k5_registered.yaml, with the goal-controller-only arm as the floor (24 batches), each episode
+# ending at its first contact or goal-region arrival (decision 6; sprint 25 task 1,
+# docs/decisions/wp3-closed-loop-arrival.md), pSPL as registered. Read by sim/tasks/closed_loop_batch.py (--config this file --arm A
+# --condition C --bundle B); scored by scripts/score_closed_loop.py. Chain (sprint 27): pilot_k19_ego.yaml
+# (states) -> closed_loop_k5_registered.yaml (bundle) -> the batches -> score. About 5 to 6 GPU-hours on the
+# shared card (24 batches with the goal arm; docs/decisions/wp1-registered-point-configs.md). Since sprint
+# 30a 36 batches (N5 seeds 0 to 4 and N6 added; not costed). The twin batch below is the loop-room batch,
+# which the runner refuses since decision 26: a T1 twin batch replaces it after the data drive.
+closed_loop: experiments/E3_closedloop/closed_loop_k5_registered.yaml   # arms, operating point, law, delay
+bundle: null                  # the bundle of closed_loop_k5_registered.yaml; its hash follows the pilot (--bundle)
+twin_batch: data/derived/twin_batches/20261009T083448Z    # the 16 rooms (nominal, seed 100)
+envs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+arms: [connectome, N5-a9f549, N5-695045, N5-1c555d, N5-bc57d5, N5-46984d,
+       N1-8b236d, N1-af82dc, N1-c11471, N1-e9af50, N1-95ca00,
+       N3c-8a1dad, N3c-6b2b2c, N3c-f8fe9c, N3c-02df61, N3c-3dc1cb,
+       goal, N6]              # goal: u_goal alone (the connectome's core runs, zero readout; PI decision 6);
+                              # N5 and N6 since sprint 30a (N6: no core, docs/decisions/wp3-arms-in-code.md)
+conditions: [nominal, T4.1]
+arm: null                     # one batch's arm and condition (--arm, --condition)
+condition: null
+seconds: 30.0
+step: deterministic           # the core's GPU step (PI decision 3); the bundle config sets the same
+poisson_seed: 0               # the core's one registered Poisson kick seed (PI decision 3)
+flyvis_device: cuda:0
+cams: 4                       # camera frames saved for the first 4 environments only (scoring reads streams)

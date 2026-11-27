@@ -1,0 +1,67 @@
+# E1 item 1: Shiu et al. 2024 replication on FlyWire v783 with the Brian2 reference on CPU
+# (docs/04 E1, docs/06 section 8). Validated by flybrain.config.E1ShiuConfig; run with
+#   scripts/polite_run.sh -c 16 -m 96G -t e1-shiu -- uv run python -I scripts/run_e1_shiu.py \
+#       --config experiments/E1_engine_gate/shiu_v783_brian2.yaml
+# Neuron ids are FlyWire root ids copied from the pinned Shiu code (figures.ipynb, example.ipynb at
+# commit 91bdd1e7); they were proofread on v630, and ids absent from v783 are dropped and reported.
+run_id: e1-shiu-v783-brian2   # "-full" (--full) or "-dryrun" is appended per run
+paper: A
+experiment: E1
+seed: 0
+engine: brian2_reference
+dt: 0.1                     # ms; Shiu never sets defaultclock.dt (Brian2 default)
+dataset: flywire_v783
+shiu_commit: 91bdd1e7dcf193f3e7ca5a8933497fcef63b7960
+t_run_ms: 1000.0            # Shiu t_run
+n_trials: 5                 # smoke run
+n_trials_full: 30           # docs/04 E1: thirty 1 s trials per Shiu condition
+full_trials: false          # set true (or pass --full) for the registered 30-trial set
+workers: 5                  # trials in parallel, one process each
+codegen_target: cython
+progress_chunk_ms: 50.0
+active_hz: 1.0              # design: a neuron is active at >= 1 Hz trial mean (open for the PI)
+
+neuron_sets:
+  # Labellar sugar-sensing GRNs, right hemisphere (figures.ipynb, Figure 1D; 21 ids on v630).
+  sugar_R:
+    - 720575940624963786
+    - 720575940630233916
+    - 720575940637568838
+    - 720575940638202345
+    - 720575940617000768
+    - 720575940630797113
+    - 720575940632889389
+    - 720575940621754367
+    - 720575940621502051
+    - 720575940640649691
+    - 720575940639332736
+    - 720575940616885538
+    - 720575940639198653
+    - 720575940620900446
+    - 720575940617937543
+    - 720575940632425919
+    - 720575940633143833
+    - 720575940612670570
+    - 720575940628853239
+    - 720575940629176663
+    - 720575940611875570
+  # MN9 (proboscis motor neuron) read out in Figure 1E; the left id is the Figure 1 readout.
+  MN9_L: [720575940660219265]
+  MN9_R: [720575940645521262]
+
+conditions:
+  # The registered order: the first condition is the one a dry run uses.
+  # Primary (PI decision 2026-10-07, docs/decisions/wp1-e1-replication-signs.md): Shiu's own signs.
+  - name: sugarR_200Hz_shiu
+    stimulate: {sugar_R: 200.0}
+    readout: [MN9_L, MN9_R]
+    sign_source: shiu_table         # presynaptic signs from Shiu's Connectivity_783 'Excitatory' column
+    reference: results/example/sugarR.parquet   # Shiu's published example output (v630, 30 trials)
+    reference_rate_hz: 200.0
+  # Secondary: the docs/05 sign rule, reported beside the primary.
+  - name: sugarR_200Hz_loader
+    stimulate: {sugar_R: 200.0}
+    readout: [MN9_L, MN9_R]
+    sign_source: loader             # per-neuron signs from flybrain.connectome.flywire (docs/05 rule)
+    reference: results/example/sugarR.parquet
+    reference_rate_hz: 200.0

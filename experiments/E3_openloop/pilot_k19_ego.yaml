@@ -1,0 +1,160 @@
+# E3 open-loop pilot at K = 19 per rung (N5, N1, N3c) with the ego streams, at the operating point of PI
+# decision 1 of 2026-10-12 (docs/decisions/pi-decisions-2026-10-12.md), as the sprint 24 sweep chose it
+# (docs/decisions/wp1-operating-point-sweep.md): g_fe 0.0125, Poisson gain 0.06875 mV, rate 1 Hz,
+# deterministic GPU step (decision 3). The K = 19 rehearsal of decision 4 (sprint 27). A decision, not yet
+# the OSF registration: every number this run gives is a smoke until the registration note is filed. Two
+# caveats the PI has not answered: (1) the visual drive is weak (VPNs about 5 Hz, 4.6 Hz on the connectome,
+# against the old 30 Hz target of the g_fe stand-in); (2) the point is a drive-alone pass (the Poisson drive
+# plus the front end, no recurrence, pass the regime criterion by themselves).
+# Form: pilot_k5_ego.yaml (sprint 20) with seeds 0 to 18 of each rung and the decided point. Its outputs are
+# the readout source of the closed loop (decision 5: closed_loop_k5_registered.yaml) and the reference pilot
+# of the seed sweep (gpu_step_seed_spread_registered.yaml), so this run goes first. Listed in
+# docs/decisions/wp1-registered-point-configs.md. Run detached on GPU 0, lock taken first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t pilot-k19-ego -- uv run --frozen --extra frontend python -I \
+#       scripts/run_openloop_pilot.py --config experiments/E3_openloop/pilot_k19_ego.yaml
+# Cost (wp1-deterministic-step.md): states 5.7 to 9.0 GPU-hours on these 16 blocks (58 instances x 16 blocks
+# x 22 to 35.1 s); with decision 5's per-rung replay, up to 34 h at 1,800 s and 102 h at the 5,400 s cap.
+# Disk: about 29 GB of states on these blocks (sprint 20: about 8 GB for 16 instances x 4 streams).
+# Stored-state reuse: only inside this config's own output directory (a resumed run); no earlier pilot's
+# states are reused (other point, other directory). Teacher labels are read back from
+# data/derived/teacher_labels/ as in pilot_k5_ego.yaml.
+run_id: e3-openloop-k19-ego-registered-smoke
+paper: A
+experiment: E3
+seed: 0                       # the one registered Poisson kick seed (decision 3); block i uses seed + i
+engine: torch_csr
+dt: 1.0                       # ms (docs/05 1.2)
+step: deterministic           # PI decision 3: the uncompiled deterministic GPU step
+device: cuda                  # one chunk per 20 ms frame
+
+# Scene blocks: one nominal episode each (16 rooms x 30 s, twin batch 20261009T083448Z).
+episodes:
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e00
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e01
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e02
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e03
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e04
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e05
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e06
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e07
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e08
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e09
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e10
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e11
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e12
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e13
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e14
+  - data/derived/twin_batches/20261009T083448Z/20261009T083448Z-e15
+shifted: []                   # no shifted lighting stream: the conditions on nominal and ego renders only
+# The ego-motion-only re-renders of the same episodes (clutter and people hidden; paired by room and people
+# seeds): ego/nominal and ego/T4.1 per block, so I - I_ego is formed (docs/04 1.9 item 7c).
+ego:
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e00-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e01-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e02-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e03-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e04-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e05-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e06-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e07-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e08-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e09-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e10-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e11-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e12-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e13-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e14-ego
+  - data/derived/twin_batches/20261009T131417Z/20261009T083448Z-e15-ego
+# Replay per rung (decision 5: the reliability rule with the 5,400 s cap) is PilotConfig.replay_s (sprint 25
+# task 2, landed in parallel in the working tree): rung -> s, or "default". Left at its default (unset: every
+# instance runs all 16 blocks above, 480 s; the config hash and key are the same as with the field absent).
+# Lengths above 480 s need more distinct scene blocks listed under episodes and ego (another twin batch);
+# the script refuses to repeat blocks. Set it once the rule's per-rung lengths are known, for example:
+# replay_s: {default: 480.0}
+
+input_map: data/derived/input_map/68d9cf1e77830221
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+conditions:                   # condition -> lost camera (docs/04 1.7; docs/05 2.8), on nominal and ego renders
+  nominal: null
+  T4.1: C01
+
+# Instances: ladder/0.3, ties_fixed (decision 11): the identity (the connectome, listed first; g_fe is set on
+# the VPN-to-VPN interface block, identical in every instance, read from the first listed instance) and
+# seeds 0 to 18 of N5, N1 and N3c (N3c the type-level rung, decision 2), the regime check's 58 networks.
+weights_variant: all          # no synapse threshold (decision 11)
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N5/a9f549648f7e40d5
+  - data/derived/ladder/N5/695045d3bf22fafb
+  - data/derived/ladder/N5/1c555d1d29e6fced
+  - data/derived/ladder/N5/bc57d59a7a362bc2
+  - data/derived/ladder/N5/46984d959c54bee8
+  - data/derived/ladder/N5/c938c54c2ea57f4e
+  - data/derived/ladder/N5/f377d387cc490ba2
+  - data/derived/ladder/N5/3d3c95b58fbbf645
+  - data/derived/ladder/N5/c5326991583a8981
+  - data/derived/ladder/N5/4cb72ab48fb02932
+  - data/derived/ladder/N5/d536745b5950a3f6
+  - data/derived/ladder/N5/13d2206c07481cae
+  - data/derived/ladder/N5/74323dbabdad764c
+  - data/derived/ladder/N5/457c2f179087b6a9
+  - data/derived/ladder/N5/00bb6d16f28a3c33
+  - data/derived/ladder/N5/09eb777bc017b74c
+  - data/derived/ladder/N5/29408f345bd7a2a9
+  - data/derived/ladder/N5/15e89499901b1242
+  - data/derived/ladder/N5/8c5576daa77eda51
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N1/af82dc0027836858
+  - data/derived/ladder/N1/c11471884d0c87ec
+  - data/derived/ladder/N1/e9af504248e4542d
+  - data/derived/ladder/N1/95ca00ab4a416b1c
+  - data/derived/ladder/N1/825f674e019ceb7d
+  - data/derived/ladder/N1/c64a848b8c504fcd
+  - data/derived/ladder/N1/6204ad0bab1d1218
+  - data/derived/ladder/N1/503591426733c5dd
+  - data/derived/ladder/N1/39f8ea6922afbedd
+  - data/derived/ladder/N1/0c3667d3b898b808
+  - data/derived/ladder/N1/44bbf9556b2ea10a
+  - data/derived/ladder/N1/5ac93a559d62b117
+  - data/derived/ladder/N1/a6d01df6d52b6d04
+  - data/derived/ladder/N1/963cc1414a614a5d
+  - data/derived/ladder/N1/25fed1947f6aaa69
+  - data/derived/ladder/N1/b89220828fa27312
+  - data/derived/ladder/N1/e2b3703c882c8078
+  - data/derived/ladder/N1/41e21c7291b47543
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+  - data/derived/ladder/N3c/6b2b2ce3aa42bd2b
+  - data/derived/ladder/N3c/f8fe9ca7a9475f22
+  - data/derived/ladder/N3c/02df611aed5c0077
+  - data/derived/ladder/N3c/3dc1cbc06e4b8c30
+  - data/derived/ladder/N3c/127b4ad29c66f0a4
+  - data/derived/ladder/N3c/8dff4f7e2c8bc9d1
+  - data/derived/ladder/N3c/b18cf2e6c679a5a4
+  - data/derived/ladder/N3c/1eb44c9f51d6a727
+  - data/derived/ladder/N3c/475c464697cb7b3f
+  - data/derived/ladder/N3c/2530f25c22daeea3
+  - data/derived/ladder/N3c/3b4a17d3b9d6c9ff
+  - data/derived/ladder/N3c/b41d385c5731f32e
+  - data/derived/ladder/N3c/97f29d54758f215c
+  - data/derived/ladder/N3c/1e9502b6908d964b
+  - data/derived/ladder/N3c/391a0c07178a6aea
+  - data/derived/ladder/N3c/67d028277ff31ea6
+  - data/derived/ladder/N3c/6e8a6e6a0efc3875
+  - data/derived/ladder/N3c/595279d7a88f4a00
+
+# The decided drive (decision 1): Poisson background 1 Hz into every core neuron at gain 0.06875 mV.
+gain_mv: 0.06875
+drive_hz: 1.0
+warmup_ms: 300.0              # under the grey steady-state currents
+s: 1.0                        # decision 10
+
+# g_fe fixed at the decided 0.0125: the script picks the grid value whose VPN rate (central-to-VPN edges cut,
+# first block's nominal currents) is nearest the target, so a one-point grid fixes it whatever the target.
+# The target is inert here; it keeps the stand-in value so no new target is implied.
+g_fe_target_hz: 30.0
+g_fe_grid: [0.0125]
+
+teacher_seeds: [0, 1]         # labels from seed 0; seed 1 for the noise ceiling
+label_lag_steps: 0            # stand-in until E1 measures the lag (docs/04 1.13)
+baselines: []                 # N6 always; no other baseline (the states are what the closed loop needs)

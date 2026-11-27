@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "flybrain_navigation"
+type: software
+version: 0.1.0
+date-released: 2026-10-07
+license: Apache-2.0
+authors:
+  - family-names: wyffels
+    given-names: Francis
+    affiliation: "Ghent University"
+    # orcid: add after verification (docs/06 section 7)
+# Paper A and the real replay benchmark DOI are added as "preferred-citation" and
+# "references" entries at the Paper A preprint (docs/06 section 7).

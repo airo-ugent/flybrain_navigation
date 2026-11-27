@@ -1,0 +1,15 @@
+.DS_Store
+# data: only manifests are tracked (docs/06 section 1, principle 3)
+data/*
+!data/manifests/
+# local, never tracked
+private/
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+out/
+mlflow.db

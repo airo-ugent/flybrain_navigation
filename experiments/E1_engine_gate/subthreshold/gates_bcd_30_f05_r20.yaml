@@ -1,0 +1,59 @@
+# D1 gates (b) to (d) at 30 trials at the candidate sub-threshold point of PI decision 58 of 2026-10-19
+# (record docs/decisions/wp1-subthreshold-drive.md): g_fe 0.05, gain 0.06875 mV, Poisson kicks of 0.5 of the
+# 7 mV from rest to threshold at 20 Hz, the one candidate point passing decision 20's criterion in the run of
+# 2026-10-19 11:12 (E1_regime_check/ef03794397b01b9e). A candidate, not a decided point and not the
+# registration: every number this run gives is a smoke until the registration note is filed; not a gate
+# decision. Form: gates_abcd_30_registered.yaml but for run_id, drive_hz and kick_frac; no scale factors
+# (a fit made with Shiu's kick does not apply here, POINT_FIELDS). Run (about 10 min GPU), GPU 0 lock first:
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t d1-gates-sub -- uv run --frozen --extra frontend python -I \
+#       scripts/run_d1_gates.py --config experiments/E1_engine_gate/subthreshold/gates_bcd_30_f05_r20.yaml
+run_id: d1-gates-bcd-30-subthreshold-f05-r20-smoke
+paper: A
+experiment: E1
+seed: 0                       # the one registered Poisson kick seed (decision 3): core initial states and the
+                              # Poisson events; trial i starts from the same state for every stimulus
+engine: torch_csr
+step: deterministic           # PI decision 3: the uncompiled deterministic GPU step
+device: cuda                  # flyvis and the core on GPU 0
+max_rows: 90                  # engine batch rows (stimuli x trials), as gates_bcd_30.yaml (peak 2.02 GB there)
+dt: 1.0                       # ms, the core step (docs/05 1.2)
+trials: 30                    # docs/04 E1: thirty 1 s trials
+
+stimuli_config: experiments/D1_gates/stimuli.yaml   # registered set; the gate (b)/(c) and (d) stimuli are used
+supersample: 3                # rays per pixel side in the fisheye render
+
+input_map: data/derived/input_map/68d9cf1e77830221  # frozen; W, column directions, column_to_vpn, DN pool
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+ol_units: data/derived/ol_units/bc1d85f8e6f52494    # LPi and Li units (docs/05 2.5), frozen
+ol_units_sha256: bc1d85f8e6f52494afc5f2b789c307d619576b0c9195d47d904edf767fa4a99f
+unit_multiples: []            # units off (decision 11; the unit variants stay an E1 sensitivity row)
+
+# Core instances, ladder/0.3, ties_fixed (decision 11), male-cns: the connectome (identity) and the first
+# pilot instance of N1 and of N3c (N3c the type-level rung, decision 2), as the sprint 14 and 23 runs.
+weights_variant: all          # no synapse threshold (decision 11)
+instances:
+  - data/derived/ladder/identity/abdbef8fd7035e0b
+  - data/derived/ladder/N1/8b236d4a81471fd0
+  - data/derived/ladder/N3c/8a1dad6be2ceefc7
+
+# The candidate sub-threshold drive (decision 58): Poisson kicks of 0.5 of the 7 mV from rest to threshold
+# (3.5 mV, gain-independent) at 20 Hz into every core neuron; the gain sets only the recurrent weights.
+gain_mv: 0.06875
+drive: poisson
+drive_hz: 20.0
+kick_frac: 0.5
+warmup_ms: 300.0              # core under the grey-steady-state currents before the stimulus timeline
+baseline_ms: 300.0            # end of the 0.5 s grey lead-in; a response is window mean minus this
+
+# g_fe fixed at the decided 0.05 (PI decision 20; mV per synapse per unit of f(V)): the script picks the
+# grid value whose VPN rate (central-to-VPN edges cut) is nearest the target, so a one-point grid fixes it
+# whatever the target. The target below is inert here; it keeps the stand-in value so no new target is
+# implied, and the run's g_fe_calibration figure and log line report the VPN rate at 0.05 beside it.
+g_fe_target_hz: 30.0
+g_fe_grid: [0.05]
+
+movie_fps: 25                 # every 20 ms frame shown, so 0.5x real time
+movie_size: [1280, 720]
+movies: [bc_loom_lv40ms, bc_recede_lv40ms, bc_translate_lv40ms, bc_dim_lv40ms, d_panorama_d0_v30,
+         d_static_o0, d_counterphase_o0_v30]

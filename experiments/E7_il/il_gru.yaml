@@ -1,0 +1,24 @@
+# E7 IL-GRU smoke (docs/04 E7 and E7-lite; docs/05 6.4; docs/06 2.1 baselines/il_gru): a smoke, not a result.
+# Round 0, imitation on the stored teacher labels of the 16 nominal episodes (project env, GPU 0):
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t il-gru -- uv run --frozen --extra frontend \
+#     python -m baselines.il_gru.run experiments/E7_il/il_gru.yaml
+# One DAgger round on T1 rooms (sim/tasks/dagger.py, sprint 30a): a bundle config naming the driver as an arm
+# `il_gru: [il_gru, data/derived/il_gru/<round 0>/policy_lum-matched.npz]` (the scorer's reference name),
+# built with `python -m sim.tasks.controller <it>`, then the batched runner's IL-GRU arm on a T1 twin batch (Isaac venv, GPU 0):
+#   scripts/polite_run.sh -c 6 -m 48G -g 0 -t dagger -- env OMNI_KIT_ACCEPT_EULA=YES \
+#     ~/data/flybrain/sim/isaaclab-3.0/.venv/bin/python sim/tasks/closed_loop_batch.py --envs 0 1 2 3 \
+#     --config <run config naming the T1 twin batch> --arm il_gru --condition nominal --bundle <bundle>
+# Round 1, offline teacher labels of the visited states (run_labels per episode), aggregation, refit:
+#   ... python -m baselines.il_gru.run experiments/E7_il/il_gru.yaml --dagger data/derived/closed_loop_batch/<run> ...
+# Not yet run on T1: the pilot and bundle below are the loop room's (stale under PI decision 26).
+# Record: docs/decisions/wp6-il-gru-smoke.md. Every value is a stand-in for an open PI decision.
+run_id: e7-il-gru-smoke
+paper: B
+experiment: E7
+seed: 0
+pilot: data/derived/openloop_pilot/5a875502d72c72ad          # its 16 nominal episodes, caches and seed-0 labels
+bundle: data/derived/closed_loop_bundle/12939da8702f1ac1     # u_goal: the docs/05 linear law (lambda 1e-4)
+input_map: data/derived/input_map/68d9cf1e77830221           # column directions for the sectors
+input_map_anatomy: 33fd758b455a82537d70ed532139bed61012f574af1a730ebf965f440641f6d0
+input_map_calibration: c1d0ea745698e99d0c9709e8953d790bdd397d5b7f289ef375b8995536bb3bc2
+driver: lum-matched                                          # the policy that drives the DAgger round (docs/05 6.6)
