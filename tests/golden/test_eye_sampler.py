@@ -8,6 +8,7 @@ FLYBRAIN_REGENERATE_GOLDENS=1 in a reviewed pull request.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -226,7 +227,7 @@ def _golden_payload(sm, d) -> dict:
     return {
         "note": "analytic placeholder directions only; nothing from the GPL eye map",
         "directions_source": d.source,
-        "directions_sha256": d.sha256(),
+        "directions_sha256": _rounded_sha256(d),
         "calibration_sha256": sm.calibration_sha256,
         "w_sha256_informational": sm.sha256(),
         "params": sm.params.as_dict(),
@@ -236,6 +237,14 @@ def _golden_payload(sm, d) -> dict:
         "scene_seed": GOLDEN_SCENE_SEED,
         "scene_columns": np.round(p, 12).tolist(),
     }
+
+
+def _rounded_sha256(d) -> str:
+    """Directions hashed at 1e-10, so the last bit of the platform's trigonometry does not count."""
+    dirs = np.round(np.where(d.valid[..., None], d.dirs, 0.0), 10) + 0.0  # + 0.0 folds -0.0 into 0.0
+    h = hashlib.sha256(np.ascontiguousarray(dirs, dtype="<f8").tobytes())
+    h.update(np.ascontiguousarray(d.valid, dtype=np.uint8).tobytes())
+    return h.hexdigest()
 
 
 def test_analytic_golden_values(regenerate_goldens):

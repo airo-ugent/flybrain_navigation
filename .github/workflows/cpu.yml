@@ -21,9 +21,10 @@ jobs:
           uvx ruff@0.16.10 check .
           uvx ruff@0.16.10 format --check .
       - name: gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz \
+            | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
       - name: disclosure guard
         env:
           DISCLOSURE_DENYLIST_CONTENT: ${{ secrets.DISCLOSURE_DENYLIST }}

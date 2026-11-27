@@ -1,7 +1,7 @@
 {
  "note": "analytic placeholder directions only; nothing from the GPL eye map",
  "directions_source": "analytic(az=-70.0,spacing=5.8)",
- "directions_sha256": "11df4ec00a3ff05e059d8b68df1e8199e78551a50044823ed92ff9306a096175",
+ "directions_sha256": "d3fa796cc34d34f828fc095fa2b9eabcb4596e671bb3dd89a8e746f1d7653e42",
  "calibration_sha256": "6bd2402f9490fd5a9d87f2f8154ee5c821f4df29bee4774b36cc7b887f3e7cd3",
  "w_sha256_informational": "15adcda5ca04c1b3ee174b7c10a2393ed3b67da69015faec39bb669024becb17",
  "params": {
